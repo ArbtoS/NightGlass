@@ -13,7 +13,7 @@ RUN = f"https://github.com/{REPO}/actions/runs/" + os.environ.get("GITHUB_RUN_ID
 KEYS = ['8dc02c332477f77994e21e3bb4f6c4103c7a8c01d8e2ce49d27373109af71e06','de5a64f49b11994e1b9b0e5af35f8ce9fce81b60dba9af55817c480cf8159ff0']
 HASH = r"[0-9a-f]{64}"
 FILES = ["build.py", "build_hub.py", "hub.sh", "source.sha256", "remote_ui.sha256",
-         "remote_ui.en.sha256", *[n+s+".md" for n in ("GUIDE","README","HUB","ROOMS") for s in ("",".de")]]
+         "remote_ui.en.sha256", *[n+s+".md" for n in ("BUILD","GUIDE","README","HUB","ROOMS") for s in ("",".de")]]
 
 def check(condition, message):
     if not condition:
