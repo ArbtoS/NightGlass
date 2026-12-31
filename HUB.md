@@ -1,6 +1,6 @@
 [English](HUB.md) · [Deutsch](HUB.de.md) · [NightGlas](README.md)
 
-Upgrading from 0.2 or 0.21? Restore the original hub files using the previous version’s recovery guide before installing. Verify and archive the previous recovery folder outside the hub before reusing its path. Keep your slot map. Rebuild the Elite UI only when coming from 0.2. The 0.21 Elite UI is unchanged. The theme files are unchanged.
+Upgrading from 0.2, 0.21 or 0.22? Restore the original hub files using the previous version’s recovery guide before installing. Verify and archive the previous recovery folder outside the hub before reusing its path. Keep your slot map. Rebuild the Elite UI only when coming from 0.2. The 0.21 Elite UI is unchanged. The theme files are unchanged.
 
 # Hub and web app
 
@@ -19,9 +19,9 @@ echo "bc4529aec62251d2dc59215944354b571dd8a66c4cfb17a552663f50a6d9e290  tc.xz" |
 tar xJf tc.xz --strip-components=1 -C tc
 python3 build_hub.py tc/bin/mips-linux-gcc backup/index.html.gz
 cp hub.sh out/hub/
-(cd out/hub && sha256sum hub.sh hub_rf index.html.gz nightglas-022.js.gz > SHA256SUMS)
+(cd out/hub && sha256sum hub.sh hub_rf index.html.gz nightglas-023.js.gz > SHA256SUMS)
 ssh harmony-hub 'umask 077 && mkdir /tmp/nightglas-02'
-scp -O out/hub/{SHA256SUMS,hub.sh,hub_rf,index.html.gz,nightglas-022.js.gz} harmony-hub:/tmp/nightglas-02/
+scp -O out/hub/{SHA256SUMS,hub.sh,hub_rf,index.html.gz,nightglas-023.js.gz} harmony-hub:/tmp/nightglas-02/
 ssh harmony-hub 'cd /tmp/nightglas-02 && sha256sum -c SHA256SUMS && sh -n hub.sh && sh hub.sh install'
 ```
 

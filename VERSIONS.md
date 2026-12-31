@@ -9,6 +9,7 @@
 | NightGlas 0.2 | Web editor and radio service send optional per-slot metadata | Integrated UI uses your devices, up to eight rooms or six devices per page. |
 | NightGlas 0.21 | Global shortcut, nine editor languages, per-slot switch and saved page titles | List mode without losing room assignments. Default room heading follows the Elite language. |
 | NightGlas 0.22 | Global slot picker, reset per slot, native device visibility | Same Elite executable as 0.21. |
+| NightGlas 0.23 · Harmony-NG 4.1.3 | The button and editor display the base source tag after the mod version. | Same Elite executable as 0.21. |
 
 ## Selecting a theme
 

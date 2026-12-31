@@ -429,7 +429,10 @@ entry.type="button";entry.textContent="NightGlas";
 entry.style.cssText="display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px;min-height:60px;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid #ffffff14;cursor:pointer";
 const arrow=document.createElement("span");arrow.textContent="›";arrow.setAttribute("aria-hidden","true");arrow.style.cssText="font-size:24px;opacity:.65";entry.append(arrow);
 entry.onclick=()=>launch.click();
-launch.textContent="NightGlas · β 0.22";
+// Die Basis wird bei der Erstellung aus dem Harmony-NG-Quelltag übernommen.
+const version="NightGlas · β 0.23",base="Harmony-NG @HARMONY_BASE@";
+launch.textContent=version;
+const badge=document.createElement("span");badge.textContent=" · "+base;launch.append(badge);
 launch.style.cssText="margin-right:auto;min-height:48px;flex-shrink:0;background:#082339;color:#acf4ff;border:1px solid #4386a8;border-radius:22px;padding:10px 16px;cursor:pointer";
 document.body.append(dialog);
 function slot(){return location.hash.match(/^#\/settings\/remotes\/(\d+)(?:[/?]|$)/)?.[1]}
@@ -439,8 +442,16 @@ launch.type="button";launch.id="nightglas-global";
 function dock(){
  const bar=document.querySelector("#app .save-bar");
  const host=bar||document.querySelector("#app .shell__content")||document.body;
- const small=bar && bar.clientWidth>0 && bar.clientWidth<510;
+ const small=bar && bar.clientWidth>0 && bar.clientWidth<670;
  launch.classList.toggle("ng-floating",!bar||small);
+ // Auf der schmalen Navigationsleiste steht die Basis in der zweiten Zeile.
+ const compact=!bar||small;
+ if(badge.style.display!==(compact?"block":"inline")){
+  badge.style.display=compact?"block":"inline";
+  badge.style.fontSize=compact?"12px":"inherit";
+  badge.textContent=compact?base:" · "+base;
+  launch.style.padding=compact?"4px 10px":"9px 16px";
+ }
  if(launch.parentNode!==host){if(bar)bar.prepend(launch);else host.append(launch)}
  const title=slot()&&Array.from(document.querySelectorAll("#app .list-row .title")).find(x=>anchors.includes(x.textContent.trim()));
  const row=title&&title.closest(".list-row");
@@ -485,7 +496,7 @@ async function openEditor(wanted){
 
  dialog.onclose=()=>{if(refreshOnClose)location.reload()};
  const close=el(dialog,"button",t("close"));close.style.float="right";close.onclick=()=>{if(!busy&&(!dirty||confirm(t("discard"))))dialog.close()};
- el(dialog,"h2","NightGlas");
+ el(dialog,"h2",version+" · "+base);
  const status=el(dialog,"p",t("loading"));
  try{
  const statusData=await request("rf/status");

@@ -8,6 +8,14 @@ DEST=ROOT/'out/hub'
 URL='https://codeload.github.com/Harmony-NG/harmony-ng/tar.gz/refs/tags/v4.1.3'
 STOCK="ab66ee99cfc7f4d42efad7908aaace0784ee4e2ed21d1ff20f8ed755a0f77d88"
 WEB="aaa2acf4823f0432c0b5c56f0ab40f092978f7277f45ac7c47c16c8a2e62b069"
+def web_script():
+    """Die angezeigte Basis folgt dem geprüften Quelltag, auch nach einem späteren Hub-Update."""
+    tag=URL.rsplit('/v',1)[-1]
+    script=(ROOT/'nightglass.js').read_text('utf8')
+    if not re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+',tag) or script.count('@HARMONY_BASE@')!=1:
+        sys.exit("Invalid Harmony-NG base")
+    return script.replace('@HARMONY_BASE@',tag).encode('utf8')
+
 def verify(file,expected):
     """Stoppt bei unbekannter Basis vor der Erstellung eines Installationspakets."""
     if hashlib.sha256(file.read_bytes()).hexdigest()!=expected:
@@ -42,8 +50,8 @@ def main(cc,web):
         (DEST/'hub_rf').write_bytes((base/'hub_rf').read_bytes())
     html=gzip.decompress(web.read_bytes())
     if html.count(b'</body>')!=1:sys.exit("Unexpected HTML")
-    html=html.replace(b'</body>',b'<script src="./assets/nightglas-022.js"></script></body>')
+    html=html.replace(b'</body>',b'<script src="./assets/nightglas-023.js"></script></body>')
     (DEST/'index.html.gz').write_bytes(gzip.compress(html,mtime=0))
-    (DEST/'nightglas-022.js.gz').write_bytes(gzip.compress((ROOT/'nightglass.js').read_bytes(),mtime=0))
+    (DEST/'nightglas-023.js.gz').write_bytes(gzip.compress(web_script(),mtime=0))
 if __name__=='__main__':
     main(str(Path(sys.argv[1]).absolute()),Path(sys.argv[2]))
