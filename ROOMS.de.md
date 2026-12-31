@@ -17,3 +17,7 @@
 5. **Zuordnung speichern**, Bestätigung abwarten, Dialog schließen und nach dem Neuladen **An Fernbedienung senden** wählen. Elite in Hubnähe aufwecken. Prüfe die neue Konfigurationsnummer und beide Wischrichtungen. Bei fehlender Übertragung bleibt die letzte Belegung aktiv.
 
 Eigene Räume sind Ansichten von Geräten. HAOS-Bereiche werden nicht automatisch importiert. Für die normale Geräteliste ein anderes Design wählen. Auch im Theme kannst du das Raster für Räume und Geräte abschalten. Sind alle Kacheln ausgeblendet, greift die normale Liste. Ausblenden ist keine Zugriffssperre.
+
+## Symbole
+
+Entpacke das ZIP-Archiv. Importiere die gewünschten PNG-Dateien einzeln in Harmony-NG und ordne sie deinen Geräten oder Befehlen zu. Synchronisiere die Elite und prüfe das Symbol am Gerät.

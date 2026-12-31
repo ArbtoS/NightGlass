@@ -17,3 +17,7 @@ Open NightGlas below Home layout in the remote display settings. The global badg
 5. **Save layout**, wait for confirmation, close and after reload select **Send to remote**. Wake the Elite near the hub. Check the configuration number and swipe both ways. A failed transfer leaves the previous layout active.
 
 Rooms are device views. HAOS areas are not imported automatically. Choose a different theme for the normal list. You can also turn off the room and device grid inside NightGlas. Hiding every tile restores the normal list. Hiding is not access control.
+
+## Icons
+
+Extract the ZIP file. Import the PNG files you want individually in Harmony-NG and assign them to your devices or commands. Sync the Elite and check the icon on the device.
