@@ -1,0 +1,36 @@
+[English](HUB.md) · [Deutsch](HUB.de.md) · [NightGlas](README.de.md)
+
+# Hub und Weboberfläche
+
+Nur Harmony-NG 4.1.3, Plattform v4-time64. Verwende Linux x86-64 mit Bash, Python 3.13, OpenSSH, curl und xz. Starte im entpackten Projekt. Prüfe den SSH-Alias `harmony-hub` mit Administratorzugang. Sichere vorher Hub-Konfiguration, Symbole und Zugangsdaten privat. Halte den Wiederherstellungszugang bereit. Stoppe bei laufenden Aktivitäten, anderen Updates, fehlendem Speicher oder abweichenden Prüfsummen. Führe die Zeilen einzeln aus und vergleiche die Sicherung mit dem Original vor dem Build.
+
+```bash
+set -eu
+umask 077
+mkdir backup tc
+ssh harmony-hub 'cd /data/harmony && cat VERSION platform && df -k /data && sha256sum bin/hub_rf www/app/index.html.gz'
+scp -O harmony-hub:/data/harmony/bin/hub_rf backup/
+scp -O harmony-hub:/data/harmony/www/app/index.html.gz backup/
+sha256sum backup/*
+curl --fail -L https://toolchains.bootlin.com/downloads/releases/toolchains/mips32/tarballs/mips32--uclibc--stable-2026.08-1.tar.xz -o tc.xz
+echo "bc4529aec62251d2dc59215944354b571dd8a66c4cfb17a552663f50a6d9e290  tc.xz" | sha256sum -c -
+tar xJf tc.xz --strip-components=1 -C tc
+python3 build_hub.py tc/bin/mips-linux-gcc backup/index.html.gz
+cp hub.sh out/hub/
+(cd out/hub && sha256sum hub.sh hub_rf index.html.gz nightglas-02.js.gz > SHA256SUMS)
+ssh harmony-hub 'umask 077 && mkdir /tmp/nightglas-02'
+scp -O out/hub/{SHA256SUMS,hub.sh,hub_rf,index.html.gz,nightglas-02.js.gz} harmony-hub:/tmp/nightglas-02/
+ssh harmony-hub 'cd /tmp/nightglas-02 && sha256sum -c SHA256SUMS && sh -n hub.sh && sh hub.sh install'
+```
+
+[Build](build_hub.py) prüft den Originaldienst vor der Änderung. [Installation](hub.sh) ersetzt den Funkdienst und bindet den [Editor](nightglass.js) in die Weboberfläche ein. Die Belegung bleibt unangetastet. Warte auf ACTIVE, lade die Weboberfläche ohne Cache und prüfe den NightGlas-Button bei der Elite. Vergleiche die Geräte mit der Sicherung. Weiter zur [Elite](GUIDE.de.md), danach [Räume zuordnen](ROOMS.de.md).
+
+## Rückbau
+
+Stelle zuerst die Elite wieder her. Auf derselben Basis mit dem unveränderten Installationspaket ausführen. Nach einem Neustart bei leerem temporärem Verzeichnis die beiden Übertragungsschritte erneut ausführen. Bei fehlender Verbindung den gesicherten Wiederherstellungsweg nutzen.
+
+```bash
+ssh harmony-hub 'cd /tmp/nightglas-02 && sha256sum -c SHA256SUMS && sh hub.sh restore'
+```
+
+Erwarte RESTORED. Vergleiche Dienst und Index mit der Sicherung. Die Originale in `.nightglas-02-original` bleiben erhalten. Bei einem abgebrochenen Wechsel erst die Prüfsummen untersuchen. Nicht blind erneut starten.

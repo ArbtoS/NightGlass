@@ -1,0 +1,15 @@
+[English](ROOMS.md) · [Deutsch](ROOMS.de.md) · [NightGlas](README.md)
+
+# Your first grid
+
+**Just watching TV?** Set up a TV and player in Harmony-NG. Match the input to the actual HDMI port, route volume to the TV and navigation to the player. Skip receiver and matrix commands for direct connections. Test each device and the activity. The device pages require no profile.
+
+**One room with a light?** Add a device with a Light screen button, for example via [MQTT](HA.md). Select its icon in Harmony-NG. Save pending button edits first.
+
+1. Reload the local web app. Open Settings → Remotes → Elite. In `/app/#/settings/remotes/1`, 1 denotes the first slot. Click **NightGlas · β 0.2** at the left of the bottom save bar.
+2. Edit the two page titles if desired. Blank restores defaults. Limit each to 14 characters and 28 UTF-8 bytes. Expand a device. Choose **Room**, enter Office and order 1. Lower numbers come first. Blank labels use the device name. **Device** puts it on the device pages. **Hide** only affects the overview.
+3. To split a device between two rooms, assign 2–32 screen buttons in the slot first. Enter a second name and check its buttons. For example, leave Lamp in Living room and assign four controls to Balcony. The first checked command supplies the second icon. Recheck after moving or deleting buttons because positions matter.
+4. Choose **Group** for a parent device. Set other devices to **Child** and select that group. One level is supported. Commands plus children share six slots.
+5. **Save layout**, wait for confirmation, close and after reload select **Send to remote**. Wake the Elite near the hub. Check the configuration number and swipe both ways. A failed transfer leaves the previous layout active.
+
+Rooms are device views. HAOS areas are not imported automatically. Choose a different theme for the normal list. There is no separate toggle within this theme. Hiding every tile restores the normal list. Hiding is not access control.

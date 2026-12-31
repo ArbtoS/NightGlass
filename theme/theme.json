@@ -1,0 +1,28 @@
+{
+  "rows": "flat",
+  "name": "NightGlas",
+  "assets": "colourful",
+  "palette": {
+    "outline": "#404656",
+    "on_accent": "#000000",
+    "info": "#72CCFF",
+    "text_muted": "#CCD3DF",
+    "header": "#000000",
+    "accent": "#82D9FF",
+    "success": "#6CF4AA",
+    "icon_well": "#000000",
+    "card": "#000000",
+    "bg": "#000000",
+    "card_sel": "#142539",
+    "card_border": "#20252D",
+    "icon_outline": "#303949",
+    "divider": "#222630",
+    "danger": "#FF6D69",
+    "icon_well_sel": "#142539",
+    "icon_well_border": "#202730",
+    "text": "#FFFFFF",
+    "status_bg": "#000000"
+  },
+  "wallpaper": "none",
+  "layout": "grid"
+}

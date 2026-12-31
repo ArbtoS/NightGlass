@@ -1,0 +1,10 @@
+{
+  "id": "nachtglas",
+  "theme_api": 1,
+  "min_harmony_version": "4.1.0",
+  "target": "remote",
+  "name": "NightGlas",
+  "version": "0.2.0",
+  "api": 1,
+  "type": "theme"
+}

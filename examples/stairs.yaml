@@ -1,0 +1,14 @@
+# Alternative zum Test. Vor Aktivierung Ziel und Basistopic ersetzen.
+alias: Nachtglas - Treppenhaus
+triggers:
+  - trigger: mqtt
+    topic: "nachtglas/button/treppenhaus/Licht"
+    payload: "1"
+conditions:
+  - condition: template
+    value_template: "{{ states('switch.example_stairs') in ['on', 'off'] }}"
+actions:
+  - action: switch.toggle
+    target:
+      entity_id: switch.example_stairs
+mode: single

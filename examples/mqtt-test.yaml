@@ -1,0 +1,13 @@
+# Einzelne Automation für den YAML-Editor. Erst nur die Meldung testen.
+alias: Nachtglas - MQTT test
+triggers:
+  - trigger: mqtt
+    topic: "nachtglas/button/treppenhaus/Licht"
+    payload: "1"
+conditions: []
+actions:
+  - action: persistent_notification.create
+    data:
+      title: Nachtglas
+      message: "{{ trigger.topic }} = {{ trigger.payload }}"
+mode: single

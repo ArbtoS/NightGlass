@@ -1,0 +1,23 @@
+[English](VERSIONS.md) · [Deutsch](VERSIONS.de.md) · [NightGlas](README.md)
+
+# What changes?
+
+| Version | Hub and web app | Elite |
+|---|---|---|
+| Harmony-NG 4.1.3 | Existing devices, commands and activities | Already includes the activity grid. |
+| Nachtglas 0.101 | Manual mapping | Hardcoded rooms. The earlier standalone app required a separate launch. |
+| NightGlas 0.2 | Web editor and radio service send optional per-slot metadata | Integrated UI uses your devices, up to eight rooms or six devices per page. |
+
+## Selecting a theme
+
+Select NightGlas in the theme menu. It uses the activity grid automatically unless navigation keys lock the list. Your saved layout remains unchanged. Another theme restores normal navigation. Return to NightGlas to reuse the mapping. The web editor remains available.
+
+The [editor](nightglass.js) adds `nachtglas2` to the current mapping. The [radio service](hub_patch.py) sends metadata in name fragments. The [Elite](nachtglas.inc) reads them when drawing. Unassigned devices appear automatically. [Swipe previews and touch targets](raster.inc) share page boundaries. No app launcher is needed.
+
+## Updates
+
+The [updater](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/scripts/update.sh) requires a [signed manifest](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/source/ota_verify.c). The URL selects a mirror. Keep the official source. NightGlas has no signing key recognized by stock firmware. Official updates may overwrite these changes. Back up your mapping and restore stock files before upgrading. Revalidate source, checksums, web module, radio format and hardware before installing on a new base. The private USB watcher is excluded.
+
+## Tests
+
+German UI on Elite v4 and hub v4-time64, 15 entries verified over radio. English build compiled. Public hub installer tested with simulated process replacement and recovery. Other configurations and newer versions remain untested.
