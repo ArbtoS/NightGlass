@@ -1,0 +1,12 @@
+{
+  "engine": {
+    "file": "engine.tar.gz",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13866/llama-b13866-bin-ubuntu-x64.tar.gz",
+    "sha256": "d08b17a5361a6588b59d56caddc4d4677d2cb86c7857328612577e095db7e243"
+  },
+  "model": {
+    "file": "model.gguf",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
+  }
+}

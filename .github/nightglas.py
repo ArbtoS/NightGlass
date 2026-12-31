@@ -68,7 +68,7 @@ def scan():
     """Nur neue offizielle Stände bauen. Der Probelauf erzeugt keinen Tag."""
     v=manifest()["version"]
     current=version(v)
-    test=os.getenv("MODE")=="test"
+    test=os.getenv("MODE") in ("test","repair-test")
     if not test and current<=version(BASE):
         return
     check(current[:2]==version(BASE)[:2] and current>=version(BASE),"New series needs manual review: "+v)
@@ -156,8 +156,20 @@ def publish():
     else:
         git("push","origin","HEAD:refs/tags/"+ref)
     gh("releases","POST",tag_name=ref,name=f"NightGlas {MOD} · Harmony-NG {v} · Untested",
-       prerelease=True,make_latest="false",body=f"Source only. Hardware test pending.\n\nCommit {head}\n\n{RUN}")
+       prerelease=True,make_latest="false",body=f"NightGlas {MOD} · Harmony-NG {BASE} → {v}. Hub and Elite (DE/EN) built. Source only. Hardware test pending.\n\nCommit {head}\n\n{RUN}")
     notify("Untested",ref,head)
+
+def review():
+    """Nur den Besitzer informieren. Das Artefakt bleibt im privaten Lauf."""
+    v=os.environ["V"]
+    version(v)
+    title=f"NightGlas {MOD} · Harmony-NG {v} · Entwurf prüfen"
+    if any(i["title"]==title for i in gh("issues?state=open&per_page=100")):
+        return
+    hashes="\n".join(f"- {k} {os.environ[k]}" for k in ("RF","DE","EN"))
+    gh("issues","POST",title=title,assignees=[OWNER],
+       body=f"@{OWNER} Hub und Elite DE/EN gebaut. Hardwaretest offen. Kein Release. "
+            f"[Entwurf und Release-Notizen im Lauf]({RUN}) · nightglas-review · 14 Tage\n\n{hashes}")
 
 def stable():
     """Der Eigentümer bestätigt genau den getesteten Commit, ohne Neubau."""
@@ -191,5 +203,5 @@ def test():
 
 if __name__=="__main__":
     check(gh("")["private"] and os.environ["GITHUB_REF"]=="refs/heads/main","Private main only")
-    {"test":test,"scan":scan,"hub":hub,"elite":elite,"publish":publish,"stable":stable,
+    {"review":review,"test":test,"scan":scan,"hub":hub,"elite":elite,"publish":publish,"stable":stable,
      "failure":lambda:notify("Prüfung fehlgeschlagen")}[sys.argv[1]]()
