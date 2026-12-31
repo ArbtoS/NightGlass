@@ -4,6 +4,11 @@
 
 I wanted to swipe through rooms and devices on my Harmony Elite as smoothly as I could through activities. At first, every change to the grid meant editing the source code. Now NightGlas reads my devices directly from Harmony-NG. I choose how to group them and name the pages in my browser.
 
+<p align="center">
+  <a href="media/NightGlas-Elite.mp4"><img src="media/activities.jpg" width="29%" alt="Activities"> <img src="media/rooms.jpg" width="29%" alt="Rooms"> <img src="media/devices.jpg" width="29%" alt="Devices"></a><br>
+  <a href="media/NightGlas-Elite.mp4"><strong>▶ NightGlas on the Harmony Elite · 18 seconds</strong></a>
+</p>
+
 ## Availability
 
 **Private test build for Harmony Elite (v4) and hub (v4-time64) with Harmony-NG 4.1.3.** Official integration is pending. No NightGlas [update source](HUB.md) is available. Keep the official feed.

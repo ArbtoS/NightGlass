@@ -4,6 +4,11 @@
 
 Ich wollte auf meiner Harmony Elite durch Räume und Geräte genauso flüssig wischen wie durch die Aktivitäten. Anfangs musste ich für jede Änderung am Raster den Quellcode anpassen. Heute übernimmt NightGlas die Geräte direkt aus Harmony-NG. Wie ich sie aufteile und wie die Seiten heißen, lege ich im Browser fest.
 
+<p align="center">
+  <a href="media/NightGlas-Elite.mp4"><img src="media/activities.jpg" width="29%" alt="Aktivitäten"> <img src="media/rooms.jpg" width="29%" alt="Räume"> <img src="media/devices.jpg" width="29%" alt="Geräte"></a><br>
+  <a href="media/NightGlas-Elite.mp4"><strong>▶ NightGlas auf der Harmony Elite · 18 Sekunden</strong></a>
+</p>
+
 ## Verfügbarkeit
 
 **Private Testversion für Harmony Elite (v4) und Hub (v4-time64) mit Harmony-NG 4.1.3.** Eine offizielle Integration steht noch aus. Es gibt derzeit keine NightGlas-Adresse für die [Update-Quelle](HUB.de.md). Die offizielle Quelle beibehalten.
