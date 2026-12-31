@@ -139,10 +139,24 @@ bool ng_rooms_title(bool preview){
     return i>=0&&i<rooms;
 }
 /* Nur Übersichten und deren Vorschau verwenden die benutzerdefinierten Titel. */
+#include "remote_i18n.h"
+/* Eigene Namen bleiben bei jeder Systemsprachwahl unverändert. */
+static const char *ng_room_heading(void){
+    if(room_title[0])return room_title;
+    switch(g_language){
+        case REMOTE_LANG_DE:return "Räume";
+        case REMOTE_LANG_FR:return "Pièces";
+        case REMOTE_LANG_NL:return "Kamers";
+        case REMOTE_LANG_ES:return "Salas";
+        case REMOTE_LANG_IT:return "Stanze";
+        case REMOTE_LANG_HE:return "חדרים";
+        default:return "Rooms";
+    }
+}
 const char *ng_title(bool preview){
     int i=preview?ng_preview_start():ng_grid() && g_browse_dev<0?ng_first():-1;
     if(i<0)return tr(STR_DEVICES);
-    if(i<rooms)return room_title[0]?room_title:"Räume";
+    if(i<rooms)return ng_room_heading();
     return device_title[0]?device_title:tr(STR_DEVICES);
 }
 static bool ng_preview(void){
@@ -166,7 +180,7 @@ static bool ng_test_slide(int dx) {
     if(dx==0){if(g_current_view==VIEW_SETTINGS)ng_open_last();else open_device_browser();}
     else if(!ng_turn(dx))ok=false;
     ng_render(-1);
-    ok=ok && isroom==(ng_first()<rooms) && !strcmp(ui_page_title(),isroom?(room_title[0]?room_title:"Räume"):(device_title[0]?device_title:tr(STR_DEVICES)));
+    ok=ok && isroom==(ng_first()<rooms) && !strcmp(ui_page_title(),isroom?(ng_room_heading()):(device_title[0]?device_title:tr(STR_DEVICES)));
     ok=ok && !screen_place_same(before,screen_place()) && !memcmp(pixels,g_backbuffer+off,bytes);
     free(pixels);
     return ok;
@@ -186,7 +200,12 @@ static bool ng_footer_clear(void) {
 }
 int ng_test(void){
     load_settings_conf();if(getenv("NG_SAMPLE"))g_fs_root="/tmp/ng-test";load_rf_config();
-    if(!ng_ready())return 21;
+    if(!ng_ready()){
+        for(int i=0;i<g_rf_device_count;i++)if(!strcmp(g_rf_devices[i].ng,"X|0||||!|OFF")){
+            g_current_view=VIEW_ACTIVITIES;render_activities_screen();ng_frame();return 0;
+        }
+        return 21;
+    }
     g_current_view=VIEW_ACTIVITIES;
     render_activities_screen();ng_frame();
     if(!ng_test_slide(0))return 46;

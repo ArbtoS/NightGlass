@@ -1,6 +1,6 @@
 [English](README.md) · [Deutsch](README.de.md)
 
-# NightGlas · Beta 0.2
+# NightGlas · Beta 0.21
 
 **Quellpaket für Harmony-NG 4.1.3.** Lass die offizielle Update-Adresse stehen. Das Theme allein kann die Funkübertragung nicht erweitern. [Warum?](VERSIONS.de.md)
 

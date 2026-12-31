@@ -7,6 +7,7 @@
 | Harmony-NG 4.1.3 | Bestehende Geräte, Befehle und Aktivitäten | Das Aktivitätenraster gehört schon zur Basis. |
 | Nachtglas 0.101 | Manuelle Belegung | Feste Raumzuordnung im Programm. Die frühere App musste separat geöffnet werden. |
 | NightGlas 0.2 | Webeditor und Funkdienst übertragen optionale Angaben je Slot | Die integrierte Oberfläche nutzt die eigenen Geräte und verteilt bis zu acht Räume oder sechs Geräte je Seite. |
+| NightGlas 0.21 | Globaler Zugang, neun Editorsprachen, Rasterschalter je Slot und gespeicherte Seitentitel | Listenansicht ohne Verlust der Zuordnung. Der Standardtitel für Räume folgt der Elite-Sprache. |
 
 ## So funktioniert die Auswahl
 

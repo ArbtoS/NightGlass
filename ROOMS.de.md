@@ -6,10 +6,14 @@
 
 **Ein Raum mit Licht?** Lege ein Steuergerät mit der Bildschirmtaste Licht an, zum Beispiel per [MQTT](HA.de.md). Wähle das gewünschte Symbol in Harmony-NG. Speichere zuerst alle offenen Tastenänderungen.
 
-1. Lade die lokale Weboberfläche neu. Öffne Einstellungen → Fernbedienungen → Elite. Unter `/app/#/settings/remotes/1` steht 1 für den ersten Slot. Klicke links in der unteren Speicherleiste auf **NightGlas · β 0.2**.
+## NightGlas · 0.21
+
+Öffne NightGlas unter Startbildschirm-Layout in den Anzeigeeinstellungen der Fernbedienung. Auf anderen Seiten führt der globale Button zur Fernbedienungsauswahl. Speichere vorher offene Änderungen. Schaltest du das Raster ab, bleibt die Zuordnung auf dem Hub erhalten. Nach dem Funkabgleich erscheint die normale Geräteliste. Das Aktivitätenraster bleibt davon unabhängig. Schließen ohne Speichern verwirft Änderungen. Der Editor übernimmt beim Öffnen automatisch die Sprache der Weboberfläche. Standardtitel folgen der Elite-Sprache, eigene Titel bleiben unverändert.
+
+1. Lade die lokale Weboberfläche neu. Öffne Einstellungen → Fernbedienungen → Elite. Unter `/app/#/settings/remotes/1` steht 1 für den ersten Slot. Klicke links in der unteren Speicherleiste auf **NightGlas · β 0.21**.
 2. Oben lassen sich „Räume“ und „Geräte“ umbenennen. Leer nutzt den Standard. Je Titel gelten maximal 14 Zeichen und 28 UTF-8-Bytes. Klappe das Gerät auf. Wähle **Raum**, gib „Büro“ als Anzeigenamen und 1 als Reihenfolge ein. Kleinere Zahlen erscheinen zuerst. Ein leerer Name übernimmt den Gerätenamen. **Gerät** zeigt es auf den Einzelgeräteseiten. **Ausblenden** betrifft nur die Übersicht.
 3. Für zwei Räume auf einem Gerät zuerst 2 bis 32 Bildschirmtasten im Slot anlegen. Den zweiten Namen eintragen und dessen Tasten markieren. Beispielsweise bleibt „Lampe“ beim Wohnzimmer und die vier Balkontasten wandern zu „Balkon“. Die erste markierte Taste liefert das zweite Symbol. Nach Umsortieren oder Löschen von Tasten die Auswahl erneut prüfen, da ihre Position zählt.
 4. Für Unterseiten ein Gerät als **Gruppe** markieren. Bei den übrigen Geräten **Untergerät** und diese Gruppe wählen. Eine Ebene ist möglich. Befehle und Untergeräte gemeinsam dürfen sechs Plätze belegen.
 5. **Zuordnung speichern**, Bestätigung abwarten, Dialog schließen und nach dem Neuladen **An Fernbedienung senden** wählen. Elite in Hubnähe aufwecken. Prüfe die neue Konfigurationsnummer und beide Wischrichtungen. Bei fehlender Übertragung bleibt die letzte Belegung aktiv.
 
-Eigene Räume sind Ansichten von Geräten. HAOS-Bereiche werden nicht automatisch importiert. Für die normale Geräteliste ein anderes Design wählen. Ein eigener Umschalter innerhalb des Designs fehlt. Sind alle Kacheln ausgeblendet, greift die normale Liste. Ausblenden ist keine Zugriffssperre.
+Eigene Räume sind Ansichten von Geräten. HAOS-Bereiche werden nicht automatisch importiert. Für die normale Geräteliste ein anderes Design wählen. Auch im Theme kannst du das Raster für Räume und Geräte abschalten. Sind alle Kacheln ausgeblendet, greift die normale Liste. Ausblenden ist keine Zugriffssperre.

@@ -16,7 +16,7 @@ def translate(name, text):
         for de, en in LABELS.items():
             text = text.replace('label="'+de+'"', 'label="'+en+'"')
         text = text.replace('?"Balkon":', '?"Balcony":')
-    return text.replace('"Räume"', '"Rooms"')
+    return text
 
 def main():
     parser = argparse.ArgumentParser()

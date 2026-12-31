@@ -26,6 +26,8 @@ static void ng_load(void){
     saved_count=g_rf_device_count;
     memcpy(snapshot,g_rf_devices,sizeof snapshot);
     used=rooms=total=0;selected=-1;room_title[0]=device_title[0]=0;
+    /* Die Slot-Einstellung gilt auch bei eingeblendetem Home-Assistant-Eintrag. */
+    for(int i=0;i<saved_count;i++)if(!strcmp(snapshot[i].ng,"X|0||||!|OFF"))return;
     bool ha=false;
     for(int i=0;i<saved_count;i++){
         rf_device_t *d=&snapshot[i];

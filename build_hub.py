@@ -42,8 +42,8 @@ def main(cc,web):
         (DEST/'hub_rf').write_bytes((base/'hub_rf').read_bytes())
     html=gzip.decompress(web.read_bytes())
     if html.count(b'</body>')!=1:sys.exit("Unexpected HTML")
-    html=html.replace(b'</body>',b'<script src="./assets/nightglas-02.js"></script></body>')
+    html=html.replace(b'</body>',b'<script src="./assets/nightglas-021a.js"></script></body>')
     (DEST/'index.html.gz').write_bytes(gzip.compress(html,mtime=0))
-    (DEST/'nightglas-02.js.gz').write_bytes(gzip.compress((ROOT/'nightglass.js').read_bytes(),mtime=0))
+    (DEST/'nightglas-021a.js.gz').write_bytes(gzip.compress((ROOT/'nightglass.js').read_bytes(),mtime=0))
 if __name__=='__main__':
     main(str(Path(sys.argv[1]).absolute()),Path(sys.argv[2]))

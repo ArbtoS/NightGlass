@@ -7,6 +7,7 @@
 | Harmony-NG 4.1.3 | Existing devices, commands and activities | Already includes the activity grid. |
 | Nachtglas 0.101 | Manual mapping | Hardcoded rooms. The earlier standalone app required a separate launch. |
 | NightGlas 0.2 | Web editor and radio service send optional per-slot metadata | Integrated UI uses your devices, up to eight rooms or six devices per page. |
+| NightGlas 0.21 | Global shortcut, nine editor languages, per-slot switch and saved page titles | List mode without losing room assignments. Default room heading follows the Elite language. |
 
 ## Selecting a theme
 
