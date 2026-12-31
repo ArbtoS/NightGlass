@@ -24,3 +24,14 @@ The [updater](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/scrip
 ## Tests
 
 German UI on Elite v4 and hub v4-time64, 15 entries verified over radio. English build compiled. Public hub installer tested with simulated process replacement and recovery. Other configurations and newer versions remain untested.
+
+## Recovery
+
+To keep Harmony-NG, follow the [Elite](GUIDE.md) and [hub](BUILD.md) rollback procedures. If access is lost, check the device-specific recovery instructions before proceeding.
+
+The [Harmony-NG installer](https://github.com/Harmony-NG/harmony-ng/tree/v4.1.3/app/installer) can save original files during initial setup. To return to Logitech, locate the backup for that exact device. On the hub, select the option to return to stock firmware in the web interface and check the target and warnings. If the interface is unavailable, follow the [hub stock recovery instructions](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/FIRST_INSTALL_HUB.md). The [Elite has a separate recovery procedure](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/FIRST_INSTALL_REMOTE.md). A factory reset can erase the setup. Stop if the required original backup is missing.
+
+
+## GitHub checks
+
+The daily [workflow](.github/workflows/nightglas.yml) compares the signed manifest with the stable release. It builds compatible newer 4.1.x versions for hub and Elite. New series, changed web clients or failed builds block release. **Untested** marks source after a successful build. For **Stable**, use Actions → NightGlas → Run workflow on main, select stable, enter the tag and full commit ID and confirm the successful hardware test. GitHub assigns an issue for each release or failure. No devices are updated.

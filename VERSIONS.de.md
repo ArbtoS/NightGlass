@@ -24,3 +24,14 @@ Die [Updateprüfung](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payloa
 ## Prüfstand
 
 Deutsche Oberfläche auf Elite v4, Hub v4-time64 und Funkabgleich mit 15 Einträgen geprüft. Englische Variante kompiliert. Den öffentlichen Hub-Installer mit simuliertem Prozesswechsel und Rückbau getestet. Andere Gerätekombinationen und neuere Versionen sind offen.
+
+## Rückkehr
+
+Vor dem Rückbau den gewünschten Zielzustand festlegen. Für den Wechsel zur normalen Harmony-NG-Oberfläche genügt der Rückbau auf [Elite](GUIDE.de.md) und [Hub](BUILD.de.md). Bei fehlendem Zugriff zuerst die gerätespezifischen Wiederherstellungsanweisungen prüfen.
+
+Der [Harmony-NG-Installer](https://github.com/Harmony-NG/harmony-ng/tree/v4.1.3/app/installer) kann bei der Erstinstallation die Originaldateien sichern. Für die Rückkehr zu Logitech die zum Gerät gehörende Sicherung bereithalten. Beim Hub in der Weboberfläche „Zur Originalfirmware zurückkehren“ auswählen, Zielgerät und Warnhinweise prüfen. Bei fehlender Oberfläche die [Hub-Anleitung zur Originalfirmware](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/FIRST_INSTALL_HUB.md) verwenden. Für die Elite gilt der [separate Rückweg](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/FIRST_INSTALL_REMOTE.md). Ein Werksreset kann die Einrichtung löschen. Ohne passende Originalsicherung abbrechen.
+
+
+## GitHub-Prüfung
+
+Täglich gleicht der [Workflow](.github/workflows/nightglas.yml) das signierte Manifest mit dem stabilen Release ab. Kompatible neuere 4.1.x-Stände werden für Hub und Elite gebaut. Eine neue Versionsreihe, ein geänderter Webclient oder ein fehlgeschlagener Bau stoppen die Freigabe. **Untested** bezeichnet den Quellstand nach erfolgreichem Bau. Für **Stable** unter Actions → NightGlas → Run workflow auf main den Modus stable, den Tag und die vollständige Commit-ID angeben und den bestandenen Hardwaretest bestätigen. GitHub meldet beide Stände und Fehler als zugewiesenes Issue. Es erfolgt keine Geräteinstallation.

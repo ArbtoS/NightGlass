@@ -4,30 +4,39 @@
 
 I wanted to swipe through rooms and devices on my Harmony Elite as smoothly as I could through activities. At first, every change to the grid meant editing the source code. Now NightGlas reads my devices directly from Harmony-NG. I choose how to group them and name the pages in my browser.
 
-## What do I need?
+## Availability
 
-- A Logitech Harmony Elite (v4) and a hub (v4-time64) running [Harmony-NG 4.1.3](https://github.com/Harmony-NG/harmony-ng/tree/v4.1.3).
-- SSH access to both devices, Linux for the hub build and Windows for the Elite build.
+**Private test build for Harmony Elite (v4) and hub (v4-time64) with Harmony-NG 4.1.3.** Official integration is pending. No NightGlas [update source](HUB.md) is available. Keep the official feed.
 
-**NightGlas is a beta you build from source.** The extension runs on both the hub and the Elite. The package contains no firmware binaries. Keep the official update URL.
+Before making changes, download the configuration under **Settings → Backup** and separately back up the original files on both devices.
 
-## Getting started
+## Using the installed test build
 
-| Step | Guide |
+Select **NightGlas** on the Elite. Open **Settings → Remotes → Harmony Elite** in the hub web interface. Select **NightGlas** below **Home screen layout**. Alternatively, use the **NightGlas** button at the bottom left of any page.
+
+| Setting | Function |
 | --- | --- |
-| 1. Prepare | [Check compatibility and see how the devices communicate](VERSIONS.md) |
-| 2. Install | [Back up and configure the hub and web interface](HUB.md), then [set up the Elite](GUIDE.md) |
-| 3. Try it | [Select NightGlas and check one existing device under DEVICES](ROOMS.md) |
+| Slot | Select a configured remote. Deleting its mapping affects only NightGlas on that slot. |
+| Grid | Switch between tiles and the device list while keeping assignments. |
+| Page titles | Rename Rooms and Devices. Empty fields follow the system language. |
+| Mapping | Sort or hide devices, split them across rooms or group them with child devices. |
 
-## What can I customize?
+**Functional check** · Assign an existing device, save the mapping and select **Send to remote**. Open **DEVICES** on the Elite and swipe both ways. The tile should appear on the assigned page.
 
-Open **NightGlas** in the web interface and select the slot for your Elite. You can [assign rooms, rename pages and turn off the grid](ROOMS.md). Switching themes keeps your assignments.
+[Room setup and limits](ROOMS.md) · [Home Assistant and MQTT](HA.md) · [Icon gallery](icons/README.md) · [37 PNG icons as ZIP](https://github.com/ArbtoS/NightGlas/releases/download/v0.2-beta/NightGlas-Icons-0.2.zip) · [Icon import](ROOMS.md#icons)
 
-- [Download 37 optional icons](https://github.com/ArbtoS/NightGlas/releases/download/v0.2-beta/NightGlas-Icons-0.2.zip) · [Import icons](ROOMS.md#icons)
-- [Connect Home Assistant over MQTT](HA.md) · Optional for the device grid.
+## Recovery
+
+- **Remove NightGlas** · Restore the original files for the same Harmony-NG version on the [Elite](GUIDE.md) first, then on the [hub](BUILD.md).
+- **Restore settings** · Select the configuration file under **Settings → Backup → Restore**.
+- **Logitech firmware** · The hub requires the original firmware backup made during installation. A configuration backup alone is insufficient. [Recovery with Harmony-NG tools](VERSIONS.md#recovery)
+
+## Development
+
+[Hub and web interface](BUILD.md) · [Elite](GUIDE.md) · [Versions](VERSIONS.md)
 
 ## Credits and licenses
 
-Thanks to the [Harmony-NG team](https://github.com/Harmony-NG/harmony-ng) for the foundation of this independent project by ArbtoS.
+Thanks to [iranl and the Harmony-NG team](https://github.com/Harmony-NG/harmony-ng) for the technical foundation. NightGlas is an independent project by ArbtoS.
 
-[Original code](https://polyformproject.org/licenses/noncommercial/1.0.0) · [Guides and icons](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en) · [Harmony-NG (MIT)](LICENSE.upstream) · [License notices](LICENSE.md)
+[Software · PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) · [Documentation and icons · CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en) · [License information including Harmony-NG](LICENSE.md)
