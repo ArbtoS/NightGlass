@@ -1,6 +1,6 @@
 [English](README.md) · [Deutsch](README.de.md)
 
-# NightGlas · Beta 0.21
+# NightGlas · Beta 0.22
 
 **Source build for Harmony-NG 4.1.3.** Keep the official update URL. Installing a theme alone cannot add the radio protocol. [Why?](VERSIONS.md)
 

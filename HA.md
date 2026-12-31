@@ -1,5 +1,7 @@
 [NightGlas](README.md)
 
+Harmony-NG 4.1.3 already supports MQTT devices, topic templates and button mappings. Your topics, broker and Home Assistant automations belong to your setup. NightGlas only changes presentation.
+
 # Home Assistant · MQTT · One office light button
 
 The [hub](HUB.md) sends MQTT messages. These automations use a shared broker and Home Assistant with MQTT. Back up your settings and collect your own values first.

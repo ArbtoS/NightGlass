@@ -40,7 +40,15 @@ const translations={
   "grid": "Raster für Räume und Geräte",
   "slot": "Slot",
   "help": "Wähle auf der Elite NightGlas. Beim Ausschalten des Rasters bleibt die Zuordnung gespeichert.",
-  "error": "Hub nicht erreichbar."
+  "error": "Hub nicht erreichbar.",
+  "auto": "Automatisch",
+  "empty": "Leer",
+  "screen": "Kein Display",
+  "clear": "NightGlas für diesen Slot löschen",
+  "confirm": "Nur die NightGlas-Zuordnung und Seitentitel für diesen Slot löschen? Geräte, Aktionen und Tasten bleiben erhalten.",
+  "discard": "Ungespeicherte Änderungen verwerfen?",
+  "cleared": "Gelöscht. Schließen und diesen Slot synchronisieren.",
+  "choose": "Fernbedienung auswählen"
  },
  "en": {
   "device": "Device",
@@ -78,7 +86,15 @@ const translations={
   "grid": "Room and device grid",
   "slot": "Slot",
   "help": "Select NightGlas on the Elite. Turning off the grid keeps your assignments.",
-  "error": "Cannot reach the hub."
+  "error": "Cannot reach the hub.",
+  "auto": "Automatic",
+  "empty": "Empty",
+  "screen": "No display",
+  "clear": "Clear NightGlas for this slot",
+  "confirm": "Clear only the NightGlas layout and titles for this slot? Devices, activities and buttons are kept.",
+  "discard": "Discard unsaved changes?",
+  "cleared": "Cleared. Close and sync this slot.",
+  "choose": "Select a remote"
  },
  "fr": {
   "device": "Appareil",
@@ -116,7 +132,15 @@ const translations={
   "grid": "Grille des pièces et appareils",
   "slot": "Emplacement",
   "help": "Sélectionnez le thème NightGlas sur la télécommande. Désactiver la grille conserve les affectations.",
-  "error": "Impossible de joindre le hub."
+  "error": "Impossible de joindre le hub.",
+  "auto": "Automatique",
+  "empty": "Vide",
+  "screen": "Sans écran",
+  "clear": "Effacer NightGlas pour cet emplacement",
+  "confirm": "Effacer uniquement la disposition et les titres NightGlas de cet emplacement ? Les appareils, activités et touches sont conservés.",
+  "discard": "Abandonner les modifications non enregistrées ?",
+  "cleared": "Effacé. Fermez et synchronisez cet emplacement.",
+  "choose": "Sélectionnez une télécommande"
  },
  "es": {
   "device": "Dispositivo",
@@ -154,7 +178,15 @@ const translations={
   "grid": "Cuadrícula de habitaciones y dispositivos",
   "slot": "Ranura",
   "help": "Elige el tema NightGlas en el mando. Desactivar la cuadrícula conserva las asignaciones.",
-  "error": "No se pudo contactar con el hub."
+  "error": "No se pudo contactar con el hub.",
+  "auto": "Automático",
+  "empty": "Vacía",
+  "screen": "Sin pantalla",
+  "clear": "Borrar NightGlas de esta ranura",
+  "confirm": "¿Borrar solo el diseño y los títulos de NightGlas de esta ranura? Se conservan dispositivos, actividades y botones.",
+  "discard": "¿Descartar cambios sin guardar?",
+  "cleared": "Borrado. Cierra y sincroniza esta ranura.",
+  "choose": "Selecciona un mando"
  },
  "it": {
   "device": "Dispositivo",
@@ -192,7 +224,15 @@ const translations={
   "grid": "Griglia di stanze e dispositivi",
   "slot": "Slot",
   "help": "Scegli il tema NightGlas sul telecomando. Disattivando la griglia mantieni le assegnazioni.",
-  "error": "Hub non raggiungibile."
+  "error": "Hub non raggiungibile.",
+  "auto": "Automatico",
+  "empty": "Vuoto",
+  "screen": "Senza schermo",
+  "clear": "Cancella NightGlas per questo slot",
+  "confirm": "Cancellare solo disposizione e titoli NightGlas di questo slot? Dispositivi, attività e pulsanti restano invariati.",
+  "discard": "Scartare le modifiche non salvate?",
+  "cleared": "Cancellato. Chiudi e sincronizza lo slot.",
+  "choose": "Seleziona un telecomando"
  },
  "nl": {
   "device": "Apparaat",
@@ -230,7 +270,15 @@ const translations={
   "grid": "Raster voor ruimtes en apparaten",
   "slot": "Slot",
   "help": "Kies het thema NightGlas op de afstandsbediening. Bij uitschakelen blijven de toewijzingen bewaard.",
-  "error": "Hub niet bereikbaar."
+  "error": "Hub niet bereikbaar.",
+  "auto": "Automatisch",
+  "empty": "Leeg",
+  "screen": "Geen scherm",
+  "clear": "NightGlas voor dit slot wissen",
+  "confirm": "Alleen de indeling en titels van NightGlas voor dit slot wissen? Apparaten, activiteiten en knoppen blijven behouden.",
+  "discard": "Niet-opgeslagen wijzigingen weggooien?",
+  "cleared": "Gewist. Sluit en synchroniseer dit slot.",
+  "choose": "Kies een afstandsbediening"
  },
  "nb": {
   "device": "Enhet",
@@ -268,7 +316,15 @@ const translations={
   "grid": "Rutenett for rom og enheter",
   "slot": "Plass",
   "help": "Velg NightGlas på fjernkontrollen. Tilordningene beholdes når rutenettet slås av.",
-  "error": "Kan ikke nå huben."
+  "error": "Kan ikke nå huben.",
+  "auto": "Automatisk",
+  "empty": "Tom",
+  "screen": "Uten skjerm",
+  "clear": "Slett NightGlas fra denne plassen",
+  "confirm": "Slett bare oppsettet og titlene for NightGlas på denne plassen? Enheter, aktiviteter og knapper beholdes.",
+  "discard": "Forkast ulagrede endringer?",
+  "cleared": "Slettet. Lukk og synkroniser denne plassen.",
+  "choose": "Velg en fjernkontroll"
  },
  "nn": {
   "device": "Eining",
@@ -306,7 +362,15 @@ const translations={
   "grid": "Rutenett for rom og einingar",
   "slot": "Plass",
   "help": "Vel NightGlas på fjernkontrollen. Tilordningane blir verande når du slår av rutenettet.",
-  "error": "Får ikkje kontakt med huben."
+  "error": "Får ikkje kontakt med huben.",
+  "auto": "Automatisk",
+  "empty": "Tom",
+  "screen": "Utan skjerm",
+  "clear": "Slett NightGlas frå denne plassen",
+  "confirm": "Slett berre oppsettet og titlane til NightGlas på denne plassen? Einingar, aktivitetar og knappar blir verande.",
+  "discard": "Forkast ulagra endringar?",
+  "cleared": "Sletta. Lukk og synkroniser denne plassen.",
+  "choose": "Vel ei fjernkontroll"
  },
  "he": {
   "device": "מכשיר",
@@ -344,7 +408,15 @@ const translations={
   "grid": "רשת חדרים ומכשירים",
   "slot": "מיקום",
   "help": "בחרו בערכת NightGlas בשלט. כיבוי הרשת שומר את ההקצאות.",
-  "error": "אין אפשרות להתחבר לרכזת."
+  "error": "אין אפשרות להתחבר לרכזת.",
+  "auto": "אוטומטי",
+  "empty": "ריק",
+  "screen": "ללא מסך",
+  "clear": "מחיקת NightGlas במיקום זה",
+  "confirm": "למחוק רק את פריסת NightGlas ואת הכותרות במיקום זה? המכשירים, הפעילויות והלחצנים יישמרו.",
+  "discard": "לוותר על שינויים שלא נשמרו?",
+  "cleared": "נמחק. יש לסגור ולסנכרן את המיקום הזה.",
+  "choose": "בחירת שלט"
  }
 };
 const language=()=>document.documentElement.lang.split("-")[0].toLowerCase();
@@ -357,7 +429,7 @@ entry.type="button";entry.textContent="NightGlas";
 entry.style.cssText="display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px;min-height:60px;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid #ffffff14;cursor:pointer";
 const arrow=document.createElement("span");arrow.textContent="›";arrow.setAttribute("aria-hidden","true");arrow.style.cssText="font-size:24px;opacity:.65";entry.append(arrow);
 entry.onclick=()=>launch.click();
-launch.textContent="NightGlas · β 0.21";
+launch.textContent="NightGlas · β 0.22";
 launch.style.cssText="margin-right:auto;min-height:48px;flex-shrink:0;background:#082339;color:#acf4ff;border:1px solid #4386a8;border-radius:22px;padding:10px 16px;cursor:pointer";
 document.body.append(dialog);
 function slot(){return location.hash.match(/^#\/settings\/remotes\/(\d+)(?:[/?]|$)/)?.[1]}
@@ -395,21 +467,46 @@ async function request(path,data){
  const {Ea:client}=await import("./shared-Bu4fWcWg.js");
  return data?client.post("/api/"+path,data):client.get("/api/"+path)
 }
-launch.onclick=async()=>{
- const id=slot();if(!id){location.hash="#/settings/remotes";return}
+// Jede Auswahl hat eine eigene Generation. Verspätete Antworten dürfen keinen anderen Slot füllen.
+let generation=0,refreshOnClose=false;
+const eligible=r=>r?.active && r.has_screen!==false && r.model!=="usb_dongle";
+const identity=r=>JSON.stringify([r.slot,r.address,r.rf_address,r.model,r.equad_id]);
+launch.onclick=()=>openEditor(slot());
+async function openEditor(wanted){
+ const token=++generation;
+ let dirty=false,busy=false;
+ dialog.oninput=null;
+ dialog.oncancel=e=>{if(busy || (dirty && !confirm(t("discard"))))e.preventDefault()};
  dialog.replaceChildren();
  locale=Object.hasOwn(translations,language())?language():"en";
  dialog.lang=locale;dialog.dir=locale==="he"?"rtl":"ltr";
  if(!dialog.open)dialog.showModal();
  const kinds=[["D",t("device")],["R",t("room")],["G",t("group")],["C",t("child")],["X",t("hide")]];
 
- dialog.onclose=null;
- const close=el(dialog,"button",t("close"));close.style.float="right";close.onclick=()=>dialog.close();
- el(dialog,"h2","NightGlas · "+t("slot")+" "+id);
+ dialog.onclose=()=>{if(refreshOnClose)location.reload()};
+ const close=el(dialog,"button",t("close"));close.style.float="right";close.onclick=()=>{if(!busy&&(!dirty||confirm(t("discard"))))dialog.close()};
+ el(dialog,"h2","NightGlas");
  const status=el(dialog,"p",t("loading"));
  try{
+ const statusData=await request("rf/status");
+ if(token!==generation||!dialog.open)return;
+ const slots=Array.from({length:6},(_,i)=>statusData.slots.find(x=>x.slot===i+1)||{slot:i+1});
+ const enabled=slots.filter(eligible);
+ const active=enabled.find(x=>String(x.slot)===wanted)||(enabled.length===1?enabled[0]:null);
+ const id=active?String(active.slot):"";
+ const options=[["",t("choose")],...slots.map(r=>[String(r.slot),t("slot")+" "+r.slot+" · "+(!r.active?t("empty"):eligible(r)?r.name||r.model_name||r.model||"Harmony":t("screen"))])];
+ const pick=field(dialog,t("slot"),id,options);
+ for(const option of pick.options)option.disabled=!eligible(slots[Number(option.value)-1]);
+ pick.onchange=()=>{
+  if(busy||(dirty&&!confirm(t("discard")))){pick.value=id;return}
+  openEditor(pick.value)
+ };
+ if(!active){status.textContent=t("choose");return}
  const get=()=>request("rf-mapping?slot="+id), map=await get(), inv=await request("inventory");
- const devices=(inv.devices||inv).filter(x=>x.id!=null), rows=new Map();
+ if(token!==generation||!dialog.open)return;
+ dialog.oninput=e=>{if(e.target!==pick)dirty=true};
+ // Gleiche Auswahl wie Harmony-NG 4.1.3 in device-order.ts. Verborgene Hub-Helfer unverändert lassen.
+ const devices=(inv.devices||inv).filter(x=>x.id!=null && x.hideOnRemote!==true && !(x.type==="HomeAssistant"&&x.ha?.key)), rows=new Map();
  if(!map.devices||!devices.length)throw Error(t("configure"));
  status.textContent=t("intro");
  const profile=map.nightglasPaused??map.nachtglas2??{};
@@ -417,7 +514,7 @@ launch.onclick=async()=>{
  grid.checked=map.nightglasPaused==null;grid.style.cssText="width:42px;height:24px;accent-color:#36c4f7;cursor:pointer";
  el(dialog,"p",t("help"));
  // Die Titel reisen als optionaler Anhang der Geräteeinträge mit dem Slot.
- const encoded=Object.values(profile).find(v=>typeof v==="string"&&v.includes("|!|"));
+ const encoded=devices.map(x=>profile[String(x.id)]).find(v=>typeof v==="string"&&v.includes("|!|"));
  const titles=encoded?.split("|").slice(6,8)||[];
  el(dialog,"h3",t("headings"));
  const roomTitle=field(dialog,t("rooms"),titles[0]||"");
@@ -429,7 +526,7 @@ launch.onclick=async()=>{
   const key=String(dev.id), original=profile[key]||"", [k,rank,title,param,second]=original.split("|");
   const box=el(dialog,"details"), caption=el(box,"summary");
   const type=field(box,t("display"),k||"D",kinds);
-  const order=field(box,t("order"),rank||"999");order.type="number";order.min=0;order.max=999;order.style.width="6em";
+  const order=field(box,t("order"),rank==="999"?"":rank||"");order.placeholder=t("auto");order.type="number";order.min=0;order.max=999;order.style.width="10em";
   const label=field(box,t("label"),title||"");label.placeholder=dev.name;
   const parent=field(box,t("parent"),k==="C"?param:"",[["","–"],...devices.filter(x=>String(x.id)!==key).map(x=>[String(x.id),x.name])]);
   const split=el(box,"div"),extra=field(split,t("extra"),second||"");
@@ -440,12 +537,12 @@ launch.onclick=async()=>{
    cmds.forEach((c,j)=>{const a=field(split,c.label||c.command||String(j+1),"");a.type="checkbox";a.checked=k==="R"&&!!(parseInt(param,16)&(1<<j));checks.push(a)});
   }else{extra.disabled=true;el(split,"p",t("assign"))}
   function update(){
-   caption.textContent=(label.value.trim()||dev.name)+"  ·  "+type.selectedOptions[0].textContent+"  ·  "+order.value;
+   caption.textContent=(label.value.trim()||dev.name)+"  ·  "+type.selectedOptions[0].textContent+"  ·  "+(!order.value||order.value==="999"?t("auto"):order.value);
    parent.parentNode.style.display=type.value==="C"?"inline-flex":"none";split.hidden=type.value!=="R"
   }
   box.oninput=update;update();
   rows.set(key,{type,cmds,dev,make(){
-   const role=type.value,n=order.valueAsNumber,alias=label.value.trim(),alt=role==="R"?extra.value.trim():"";
+   const role=type.value,n=order.value===""?999:order.valueAsNumber,alias=label.value.trim(),alt=role==="R"?extra.value.trim():"";
    if(!Number.isInteger(n)||n<0||n>999||/[|\x00-\x1f]/.test(alias+alt))throw Error(dev.name+" · "+t("invalid"));
    let arg="";
    if(role==="C"){
@@ -464,13 +561,40 @@ launch.onclick=async()=>{
   }});
  }
  const foot=el(dialog,"footer"),msg=el(foot,"div"),save=el(foot,"button",t("save"));
- save.onclick=async()=>{
-  save.disabled=true;
+ const clear=el(foot,"button",t("clear"));clear.style.color="#ffaba8";
+ const hasProfile=Object.hasOwn(map,"nachtglas2")||Object.hasOwn(map,"nightglasPaused");
+ clear.disabled=!hasProfile;
+ // Funkadresse und aktuelle Belegung vor jedem Schreibvorgang erneut abgleichen.
+ async function commit(data,removing){
+   const current=(await request("rf/status")).slots.find(r=>String(r.slot)===id);
+   if(!eligible(current)||identity(current)!==identity(active)||JSON.stringify(await get())!==JSON.stringify(map)||
+      token!==generation||!dialog.open||pick.value!==id)throw Error(t("changed"));
+   if(new TextEncoder().encode(JSON.stringify(data)).length>=262144)throw Error(t("large"));
+   const result=await request("rf-mapping-save?slot="+id,data);
+   const actual=await get();
+   if(result?.ok===false||JSON.stringify(actual)!==JSON.stringify(data))throw Error(t("check"));
+   dirty=false;
+   msg.textContent=t(removing?"cleared":"saved");
+   if(slot()===id)refreshOnClose=true;
+   // Nach einer Änderung erst die Werte erneut vom Hub laden.
+   for(const input of dialog.querySelectorAll("input,select,details button"))if(input!==pick)input.disabled=true;
+ }
+ clear.onclick=()=>write(true);
+ save.onclick=()=>write(false);
+ async function write(removing){
+  if(busy)return;
+  if(removing&&!confirm(t("slot")+" "+id+" · "+(active.name||active.model_name||"Harmony")+" — "+t("confirm")))return;
+  busy=save.disabled=clear.disabled=pick.disabled=close.disabled=true;
   try{
+   if(removing){
+    const data={...map};
+    delete data.nachtglas2;delete data.nightglasPaused;
+    await commit(data,true);return;
+   }
    const next={};
    const a=roomTitle.value.trim(),b=deviceTitle.value.trim();
    if(/[|\x00-\x1f]/.test(a+b)||[a,b].some(v=>new TextEncoder().encode(v).length>28))throw Error(t("invalidTitle"));
-   for(const [key,val] of Object.entries(profile))if(!rows.has(key))next[key]=val.split("|").slice(0,6).join("|");
+   for(const [key,val] of Object.entries(profile))if(!rows.has(key))next[key]=val;
    for(const [key,row] of rows){
     const value=row.make();if(value)next[key]=value;else delete next[key];
    }
@@ -487,7 +611,7 @@ launch.onclick=async()=>{
      next[key]=v;
     }
    }
-   if(!dialog.open||id!==slot()||JSON.stringify(await get())!==JSON.stringify(map))throw Error(t("changed"));
+
    // Pausierte Zuordnung bleibt auf dem Hub. Der Marker erzwingt die normale Geräteliste.
    const data={...map,nachtglas2:next};
    delete data.nightglasPaused;
@@ -495,13 +619,9 @@ launch.onclick=async()=>{
     data.nightglasPaused=next;
     data.nachtglas2=Object.fromEntries([...rows.keys()].map(key=>[key,"X|0||||!|OFF"]));
    }
-   if(new TextEncoder().encode(JSON.stringify(data)).length>=262144)throw Error(t("large"));
-   const result=await request("rf-mapping-save?slot="+id,data);
-   const actual=await get();
-   if(result?.ok===false||["nachtglas2","nightglasPaused"].some(k=>JSON.stringify(actual[k])!==JSON.stringify(data[k])))throw Error(t("check"));
-   msg.textContent=t("saved");
-   dialog.onclose=()=>location.reload();
-  }catch(e){msg.textContent=Object.values(translations[locale]).some(x=>e.message?.endsWith(x))?e.message:t("error");save.disabled=false}
+   await commit(data,false);
+  }catch(e){msg.textContent=Object.values(translations[locale]).some(x=>e.message?.endsWith(x))?e.message:t("error");save.disabled=false;clear.disabled=!hasProfile}
+  finally{busy=pick.disabled=close.disabled=false}
  }
  }catch(e){status.textContent=e.message===t("configure")?e.message:t("error")}
 };

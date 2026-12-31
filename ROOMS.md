@@ -6,11 +6,11 @@
 
 **One room with a light?** Add a device with a Light screen button, for example via [MQTT](HA.md). Select its icon in Harmony-NG. Save pending button edits first.
 
-## NightGlas · 0.21
+## NightGlas · 0.22
 
-Open NightGlas below Home layout in the remote display settings. The global badge takes you to the remote selector from other pages. Save any outstanding edits first. Switching off the grid keeps your assignments on the hub and restores the standard device list after sync. The activity layout remains separate. Closing without saving discards changes. The editor automatically follows the web app language when opened. Default page titles follow the Elite language. Custom titles remain literal.
+Open NightGlas below Home layout in the remote display settings. The global badge opens the editor on any page. Pick an active touchscreen slot. Empty slots are disabled. Automatic means priority 999, after lower numbers. Devices hidden by Harmony-NG stay out of the editor. Clear NightGlas for this slot asks for confirmation and removes only NightGlas assignments, titles and grid preferences for this slot, including any paused layout. The default grid returns after sync. To use the standard device list, switch the grid off instead. Save any outstanding edits first. Switching off the grid keeps your assignments on the hub and restores the standard device list after sync. The activity layout remains separate. Closing without saving discards changes. The editor automatically follows the web app language when opened. Default page titles follow the Elite language. Custom titles remain literal.
 
-1. Reload the local web app. Open Settings → Remotes → Elite. In `/app/#/settings/remotes/1`, 1 denotes the first slot. Click **NightGlas · β 0.21** at the left of the bottom save bar.
+1. Reload the local web app. Open Settings → Remotes → Elite. In `/app/#/settings/remotes/1`, 1 denotes the first slot. Click **NightGlas · β 0.22** at the left of the bottom save bar.
 2. Edit the two page titles if desired. Blank restores defaults. Limit each to 14 characters and 28 UTF-8 bytes. Expand a device. Choose **Room**, enter Office and order 1. Lower numbers come first. Blank labels use the device name. **Device** puts it on the device pages. **Hide** only affects the overview.
 3. To split a device between two rooms, assign 2–32 screen buttons in the slot first. Enter a second name and check its buttons. For example, leave Lamp in Living room and assign four controls to Balcony. The first checked command supplies the second icon. Recheck after moving or deleting buttons because positions matter.
 4. Choose **Group** for a parent device. Set other devices to **Child** and select that group. One level is supported. Commands plus children share six slots.

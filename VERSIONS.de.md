@@ -8,6 +8,7 @@
 | Nachtglas 0.101 | Manuelle Belegung | Feste Raumzuordnung im Programm. Die frühere App musste separat geöffnet werden. |
 | NightGlas 0.2 | Webeditor und Funkdienst übertragen optionale Angaben je Slot | Die integrierte Oberfläche nutzt die eigenen Geräte und verteilt bis zu acht Räume oder sechs Geräte je Seite. |
 | NightGlas 0.21 | Globaler Zugang, neun Editorsprachen, Rasterschalter je Slot und gespeicherte Seitentitel | Listenansicht ohne Verlust der Zuordnung. Der Standardtitel für Räume folgt der Elite-Sprache. |
+| NightGlas 0.22 | Globale Slotwahl, Zurücksetzen je Slot, originaler Gerätefilter | Elite-Programm unverändert gegenüber 0.21. |
 
 ## So funktioniert die Auswahl
 

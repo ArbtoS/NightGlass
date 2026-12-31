@@ -1,5 +1,7 @@
 [NightGlas](README.de.md)
 
+MQTT-Geräte, Topic-Vorlagen und Tastenbelegung gehören bereits zu Harmony-NG 4.1.3. Broker, konkrete Topics und Home-Assistant-Automationen gehören zur jeweiligen Einrichtung. NightGlas ergänzt die Darstellung.
+
 # Home Assistant · MQTT · Eine Lichttaste im Büro
 
 Hier übernimmt ein [Hub](HUB.de.md) mit MQTT das Senden. Du brauchst einen gemeinsamen Broker und für die folgenden Automationen Home Assistant mit MQTT. Sichere die Einstellungen. Notiere deine Werte vor dem Anlegen der Taste.

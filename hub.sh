@@ -5,7 +5,7 @@ cd /data/harmony
 test "$(cat VERSION)" = 4.1.3
 test "$(cat platform)" = v4-time64
 app=www/app
-asset=$app/assets/nightglas-021a.js.gz
+asset=$app/assets/nightglas-022.js.gz
 index=$app/index.html.gz
 rf=bin/hub_rf
 save=.nightglas-02-original
@@ -59,7 +59,7 @@ cp "$stage/hub_rf" "$rf.ng"
 chmod 755 "$rf.ng"
 check "$rf.ng" "$new"
 cp "$stage/index.html.gz" "$index.ng"
-cp "$stage/nightglas-021a.js.gz" "$asset"
+cp "$stage/nightglas-022.js.gz" "$asset"
 chmod 644 "$asset" "$index.ng"
 # Erst nach vollständiger Bereitstellung umschalten.
 trap 'trap - EXIT; restore; exit 1' EXIT
