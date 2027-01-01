@@ -1,6 +1,6 @@
-[English](HA.md) · [Deutsch](HA.de.md) · [NightGlas](README.md)
+[English](HA.md) · [Deutsch](HA.de.md) · [NightGlass](README.md)
 
-Harmony-NG 4.1.3 already supports MQTT devices, topic templates and button mappings. Your topics, broker and Home Assistant automations belong to your setup. NightGlas only changes presentation.
+Harmony-NG 4.1.3 already supports MQTT devices, topic templates and button mappings. Your topics, broker and Home Assistant automations belong to your setup. NightGlass only changes presentation.
 
 # Home Assistant · MQTT · One office light button
 

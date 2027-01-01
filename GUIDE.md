@@ -1,8 +1,8 @@
-[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlas](README.md)
+[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlass](README.md)
 
 # From source to the Elite
 
-[Hub](HUB.md) · [NightGlas](ROOMS.md)
+[Hub](HUB.md) · [NightGlass](ROOMS.md)
 
 ## 1. Build the reference
 
@@ -50,7 +50,7 @@ if ($LASTEXITCODE) { throw 'SCP' }
 ssh harmony-remote 'cd /data/themes && mkdir nachtglas && cd nachtglas && tar xzf /tmp/nachtglas.tar.gz && ls'
 ```
 
-Expect manifest.json and theme.json. Select the NightGlas theme on the remote. Sync the mapping, wake the remote and wait for a stable RF connection. Investigate any existing work directory first. The test runs from temporary storage.
+Expect manifest.json and theme.json. Select the NightGlass theme on the remote. Sync the mapping, wake the remote and wait for a stable RF connection. Investigate any existing work directory first. The test runs from temporary storage.
 
 ```powershell
 ssh harmony-remote 'mkdir /tmp/nachtglas-usb && grep -E "^(slot|theme|layout)=" /data/remote_settings.conf'

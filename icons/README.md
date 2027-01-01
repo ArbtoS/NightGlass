@@ -1,8 +1,8 @@
-[English](README.md) · [Deutsch](README.de.md) · [NightGlas](../README.md)
+[English](README.md) · [Deutsch](README.de.md) · [NightGlass](../README.md)
 
-# NightGlas · 37 icons
+# NightGlass · 37 icons
 
-[ZIP](https://github.com/ArbtoS/NightGlas/releases/download/v0.2-beta/NightGlas-Icons-0.2.zip) · [Import](../ROOMS.md#icons) · [ArbtoS · CC BY-NC-SA 4.0](../LICENSE.md)
+[ZIP](https://github.com/ArbtoS/NightGlass/releases/download/v0.2-beta/NightGlas-Icons-0.2.zip) · [Import](../ROOMS.md#icons) · [ArbtoS · CC BY-NC-SA 4.0](../LICENSE.md)
 
 | 1 | 2 | 3 | 4 |
 |:---:|:---:|:---:|:---:|

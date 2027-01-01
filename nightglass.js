@@ -1,4 +1,4 @@
-/* NightGlas 0.2 – optionale Slot-Belegung in der lokalen Harmony-NG-Weboberfläche. */
+/* NightGlass 0.2 – optionale Slot-Belegung in der lokalen Harmony-NG-Weboberfläche. */
 (()=>{
 "use strict";
 const launch=document.createElement("button"), dialog=document.createElement("dialog");
@@ -39,13 +39,13 @@ const translations={
   "saved": "Gespeichert. Seite neu laden und über Harmony-NG synchronisieren.",
   "grid": "Raster für Räume und Geräte",
   "slot": "Slot",
-  "help": "Wähle auf der Elite NightGlas. Beim Ausschalten des Rasters bleibt die Zuordnung gespeichert.",
+  "help": "Wähle auf der Elite NightGlass. Beim Ausschalten des Rasters bleibt die Zuordnung gespeichert.",
   "error": "Hub nicht erreichbar.",
   "auto": "Automatisch",
   "empty": "Leer",
   "screen": "Kein Display",
-  "clear": "NightGlas für diesen Slot löschen",
-  "confirm": "Nur die NightGlas-Zuordnung und Seitentitel für diesen Slot löschen? Geräte, Aktionen und Tasten bleiben erhalten.",
+  "clear": "NightGlass für diesen Slot löschen",
+  "confirm": "Nur die NightGlass-Zuordnung und Seitentitel für diesen Slot löschen? Geräte, Aktionen und Tasten bleiben erhalten.",
   "discard": "Ungespeicherte Änderungen verwerfen?",
   "cleared": "Gelöscht. Schließen und diesen Slot synchronisieren.",
   "choose": "Fernbedienung auswählen"
@@ -85,13 +85,13 @@ const translations={
   "saved": "Saved. Reload the page and sync in Harmony-NG.",
   "grid": "Room and device grid",
   "slot": "Slot",
-  "help": "Select NightGlas on the Elite. Turning off the grid keeps your assignments.",
+  "help": "Select NightGlass on the Elite. Turning off the grid keeps your assignments.",
   "error": "Cannot reach the hub.",
   "auto": "Automatic",
   "empty": "Empty",
   "screen": "No display",
-  "clear": "Clear NightGlas for this slot",
-  "confirm": "Clear only the NightGlas layout and titles for this slot? Devices, activities and buttons are kept.",
+  "clear": "Clear NightGlass for this slot",
+  "confirm": "Clear only the NightGlass layout and titles for this slot? Devices, activities and buttons are kept.",
   "discard": "Discard unsaved changes?",
   "cleared": "Cleared. Close and sync this slot.",
   "choose": "Select a remote"
@@ -131,13 +131,13 @@ const translations={
   "saved": "Enregistré. Rechargez la page et synchronisez via Harmony-NG.",
   "grid": "Grille des pièces et appareils",
   "slot": "Emplacement",
-  "help": "Sélectionnez le thème NightGlas sur la télécommande. Désactiver la grille conserve les affectations.",
+  "help": "Sélectionnez le thème NightGlass sur la télécommande. Désactiver la grille conserve les affectations.",
   "error": "Impossible de joindre le hub.",
   "auto": "Automatique",
   "empty": "Vide",
   "screen": "Sans écran",
-  "clear": "Effacer NightGlas pour cet emplacement",
-  "confirm": "Effacer uniquement la disposition et les titres NightGlas de cet emplacement ? Les appareils, activités et touches sont conservés.",
+  "clear": "Effacer NightGlass pour cet emplacement",
+  "confirm": "Effacer uniquement la disposition et les titres NightGlass de cet emplacement ? Les appareils, activités et touches sont conservés.",
   "discard": "Abandonner les modifications non enregistrées ?",
   "cleared": "Effacé. Fermez et synchronisez cet emplacement.",
   "choose": "Sélectionnez une télécommande"
@@ -177,13 +177,13 @@ const translations={
   "saved": "Guardado. Recarga la página y sincroniza con Harmony-NG.",
   "grid": "Cuadrícula de habitaciones y dispositivos",
   "slot": "Ranura",
-  "help": "Elige el tema NightGlas en el mando. Desactivar la cuadrícula conserva las asignaciones.",
+  "help": "Elige el tema NightGlass en el mando. Desactivar la cuadrícula conserva las asignaciones.",
   "error": "No se pudo contactar con el hub.",
   "auto": "Automático",
   "empty": "Vacía",
   "screen": "Sin pantalla",
-  "clear": "Borrar NightGlas de esta ranura",
-  "confirm": "¿Borrar solo el diseño y los títulos de NightGlas de esta ranura? Se conservan dispositivos, actividades y botones.",
+  "clear": "Borrar NightGlass de esta ranura",
+  "confirm": "¿Borrar solo el diseño y los títulos de NightGlass de esta ranura? Se conservan dispositivos, actividades y botones.",
   "discard": "¿Descartar cambios sin guardar?",
   "cleared": "Borrado. Cierra y sincroniza esta ranura.",
   "choose": "Selecciona un mando"
@@ -223,13 +223,13 @@ const translations={
   "saved": "Salvato. Ricarica la pagina e sincronizza con Harmony-NG.",
   "grid": "Griglia di stanze e dispositivi",
   "slot": "Slot",
-  "help": "Scegli il tema NightGlas sul telecomando. Disattivando la griglia mantieni le assegnazioni.",
+  "help": "Scegli il tema NightGlass sul telecomando. Disattivando la griglia mantieni le assegnazioni.",
   "error": "Hub non raggiungibile.",
   "auto": "Automatico",
   "empty": "Vuoto",
   "screen": "Senza schermo",
-  "clear": "Cancella NightGlas per questo slot",
-  "confirm": "Cancellare solo disposizione e titoli NightGlas di questo slot? Dispositivi, attività e pulsanti restano invariati.",
+  "clear": "Cancella NightGlass per questo slot",
+  "confirm": "Cancellare solo disposizione e titoli NightGlass di questo slot? Dispositivi, attività e pulsanti restano invariati.",
   "discard": "Scartare le modifiche non salvate?",
   "cleared": "Cancellato. Chiudi e sincronizza lo slot.",
   "choose": "Seleziona un telecomando"
@@ -269,13 +269,13 @@ const translations={
   "saved": "Opgeslagen. Herlaad de pagina en synchroniseer via Harmony-NG.",
   "grid": "Raster voor ruimtes en apparaten",
   "slot": "Slot",
-  "help": "Kies het thema NightGlas op de afstandsbediening. Bij uitschakelen blijven de toewijzingen bewaard.",
+  "help": "Kies het thema NightGlass op de afstandsbediening. Bij uitschakelen blijven de toewijzingen bewaard.",
   "error": "Hub niet bereikbaar.",
   "auto": "Automatisch",
   "empty": "Leeg",
   "screen": "Geen scherm",
-  "clear": "NightGlas voor dit slot wissen",
-  "confirm": "Alleen de indeling en titels van NightGlas voor dit slot wissen? Apparaten, activiteiten en knoppen blijven behouden.",
+  "clear": "NightGlass voor dit slot wissen",
+  "confirm": "Alleen de indeling en titels van NightGlass voor dit slot wissen? Apparaten, activiteiten en knoppen blijven behouden.",
   "discard": "Niet-opgeslagen wijzigingen weggooien?",
   "cleared": "Gewist. Sluit en synchroniseer dit slot.",
   "choose": "Kies een afstandsbediening"
@@ -315,13 +315,13 @@ const translations={
   "saved": "Lagret. Last inn siden på nytt og synkroniser via Harmony-NG.",
   "grid": "Rutenett for rom og enheter",
   "slot": "Plass",
-  "help": "Velg NightGlas på fjernkontrollen. Tilordningene beholdes når rutenettet slås av.",
+  "help": "Velg NightGlass på fjernkontrollen. Tilordningene beholdes når rutenettet slås av.",
   "error": "Kan ikke nå huben.",
   "auto": "Automatisk",
   "empty": "Tom",
   "screen": "Uten skjerm",
-  "clear": "Slett NightGlas fra denne plassen",
-  "confirm": "Slett bare oppsettet og titlene for NightGlas på denne plassen? Enheter, aktiviteter og knapper beholdes.",
+  "clear": "Slett NightGlass fra denne plassen",
+  "confirm": "Slett bare oppsettet og titlene for NightGlass på denne plassen? Enheter, aktiviteter og knapper beholdes.",
   "discard": "Forkast ulagrede endringer?",
   "cleared": "Slettet. Lukk og synkroniser denne plassen.",
   "choose": "Velg en fjernkontroll"
@@ -361,13 +361,13 @@ const translations={
   "saved": "Lagra. Last inn sida på nytt og synkroniser via Harmony-NG.",
   "grid": "Rutenett for rom og einingar",
   "slot": "Plass",
-  "help": "Vel NightGlas på fjernkontrollen. Tilordningane blir verande når du slår av rutenettet.",
+  "help": "Vel NightGlass på fjernkontrollen. Tilordningane blir verande når du slår av rutenettet.",
   "error": "Får ikkje kontakt med huben.",
   "auto": "Automatisk",
   "empty": "Tom",
   "screen": "Utan skjerm",
-  "clear": "Slett NightGlas frå denne plassen",
-  "confirm": "Slett berre oppsettet og titlane til NightGlas på denne plassen? Einingar, aktivitetar og knappar blir verande.",
+  "clear": "Slett NightGlass frå denne plassen",
+  "confirm": "Slett berre oppsettet og titlane til NightGlass på denne plassen? Einingar, aktivitetar og knappar blir verande.",
   "discard": "Forkast ulagra endringar?",
   "cleared": "Sletta. Lukk og synkroniser denne plassen.",
   "choose": "Vel ei fjernkontroll"
@@ -407,13 +407,13 @@ const translations={
   "saved": "נשמר. טענו מחדש את הדף וסנכרנו דרך Harmony-NG.",
   "grid": "רשת חדרים ומכשירים",
   "slot": "מיקום",
-  "help": "בחרו בערכת NightGlas בשלט. כיבוי הרשת שומר את ההקצאות.",
+  "help": "בחרו בערכת NightGlass בשלט. כיבוי הרשת שומר את ההקצאות.",
   "error": "אין אפשרות להתחבר לרכזת.",
   "auto": "אוטומטי",
   "empty": "ריק",
   "screen": "ללא מסך",
-  "clear": "מחיקת NightGlas במיקום זה",
-  "confirm": "למחוק רק את פריסת NightGlas ואת הכותרות במיקום זה? המכשירים, הפעילויות והלחצנים יישמרו.",
+  "clear": "מחיקת NightGlass במיקום זה",
+  "confirm": "למחוק רק את פריסת NightGlass ואת הכותרות במיקום זה? המכשירים, הפעילויות והלחצנים יישמרו.",
   "discard": "לוותר על שינויים שלא נשמרו?",
   "cleared": "נמחק. יש לסגור ולסנכרן את המיקום הזה.",
   "choose": "בחירת שלט"
@@ -425,12 +425,12 @@ const t=key=>translations[locale][key];
 // Die Originalzeile ist in 4.1.3 je Sprache eindeutig. Bei unbekannter Ansicht bleibt der Zugang über die Leiste.
 const anchors=["Startbildschirm-Layout","Home layout","Diseño de inicio","Disposition de l’accueil","Layout della home","Indeling van het beginscherm","Oppsett for startskjermen"];
 const entry=document.createElement("button");
-entry.type="button";entry.textContent="NightGlas";
+entry.type="button";entry.textContent="NightGlass";
 entry.style.cssText="display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px;min-height:60px;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid #ffffff14;cursor:pointer";
 const arrow=document.createElement("span");arrow.textContent="›";arrow.setAttribute("aria-hidden","true");arrow.style.cssText="font-size:24px;opacity:.65";entry.append(arrow);
 entry.onclick=()=>launch.click();
 // Die Basis wird bei der Erstellung aus dem Harmony-NG-Quelltag übernommen.
-const version="NightGlas · β 0.23",base="Harmony-NG @HARMONY_BASE@";
+const version="NightGlass · β 0.23",base="Harmony-NG @HARMONY_BASE@";
 launch.textContent=version;
 const badge=document.createElement("span");badge.textContent=" · "+base;launch.append(badge);
 launch.style.cssText="margin-right:auto;min-height:48px;flex-shrink:0;background:#082339;color:#acf4ff;border:1px solid #4386a8;border-radius:22px;padding:10px 16px;cursor:pointer";

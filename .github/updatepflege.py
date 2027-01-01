@@ -1,4 +1,4 @@
-"""NightGlas-Updatepflege. Nur begrenzte Quelltextanpassungen in einem isolierten CI-Checkout."""
+"""NightGlass-Updatepflege. Nur begrenzte Quelltextanpassungen in einem isolierten CI-Checkout."""
 import ast
 import difflib
 import hashlib
@@ -191,7 +191,7 @@ def main():
         if not TEST:
             (OUT/"NightGlas.patch").write_bytes(sp.check_output(["git","diff","--",*TARGETS]))
         files=", ".join(sorted(set(x["source"] for x in changes)))
-        notes=(f"NightGlas {ng.MOD} · Harmony-NG {ng.BASE} → {v}\n\n"
+        notes=(f"NightGlass {ng.MOD} · Harmony-NG {ng.BASE} → {v}\n\n"
                f"Entwurf · {files} · {len(changes)} geänderte Suchstellen. Quelltextprüfung bestanden. "
                "Build-Ergebnisse im zugehörigen Lauf prüfen. Hardwaretest und Freigabe offen.\n\n"
                f"Draft · {files} · {len(changes)} revised patch anchors. Source checks passed. "

@@ -1,4 +1,4 @@
-[English](VERSIONS.md) · [Deutsch](VERSIONS.de.md) · [NightGlas](README.de.md)
+[English](VERSIONS.md) · [Deutsch](VERSIONS.de.md) · [NightGlass](README.de.md)
 
 # Was ändert sich?
 
@@ -6,20 +6,20 @@
 |---|---|---|
 | Harmony-NG 4.1.3 | Bestehende Geräte, Befehle und Aktivitäten | Das Aktivitätenraster gehört schon zur Basis. |
 | Nachtglas 0.101 | Manuelle Belegung | Feste Raumzuordnung im Programm. Die frühere App musste separat geöffnet werden. |
-| NightGlas 0.2 | Webeditor und Funkdienst übertragen optionale Angaben je Slot | Die integrierte Oberfläche nutzt die eigenen Geräte und verteilt bis zu acht Räume oder sechs Geräte je Seite. |
-| NightGlas 0.21 | Globaler Zugang, neun Editorsprachen, Rasterschalter je Slot und gespeicherte Seitentitel | Listenansicht ohne Verlust der Zuordnung. Der Standardtitel für Räume folgt der Elite-Sprache. |
-| NightGlas 0.22 | Globale Slotwahl, Zurücksetzen je Slot, originaler Gerätefilter | Elite-Programm unverändert gegenüber 0.21. |
-| NightGlas 0.23 · Harmony-NG 4.1.3 | Button und Editor zeigen nach der Mod-Version den beim Bau verwendeten Quellstand. | Elite-Programm unverändert gegenüber 0.21. |
+| NightGlass 0.2 | Webeditor und Funkdienst übertragen optionale Angaben je Slot | Die integrierte Oberfläche nutzt die eigenen Geräte und verteilt bis zu acht Räume oder sechs Geräte je Seite. |
+| NightGlass 0.21 | Globaler Zugang, neun Editorsprachen, Rasterschalter je Slot und gespeicherte Seitentitel | Listenansicht ohne Verlust der Zuordnung. Der Standardtitel für Räume folgt der Elite-Sprache. |
+| NightGlass 0.22 | Globale Slotwahl, Zurücksetzen je Slot, originaler Gerätefilter | Elite-Programm unverändert gegenüber 0.21. |
+| NightGlass 0.23 · Harmony-NG 4.1.3 | Button und Editor zeigen nach der Mod-Version den beim Bau verwendeten Quellstand. | Elite-Programm unverändert gegenüber 0.21. |
 
 ## So funktioniert die Auswahl
 
-Wähle NightGlas direkt im Theme-Menü. Die normale Startansicht bleibt gespeichert. NightGlas nutzt automatisch das Aktivitätenraster, außer wenn die Navigationstasten eine Liste erzwingen. Ein anderes Theme stellt die normale Darstellung wieder her. Beim Zurückwechseln stehen die gespeicherten Zuordnungen wieder bereit. Der Editor bleibt unabhängig vom Theme verfügbar.
+Wähle NightGlass direkt im Theme-Menü. Die normale Startansicht bleibt gespeichert. NightGlass nutzt automatisch das Aktivitätenraster, außer wenn die Navigationstasten eine Liste erzwingen. Ein anderes Theme stellt die normale Darstellung wieder her. Beim Zurückwechseln stehen die gespeicherten Zuordnungen wieder bereit. Der Editor bleibt unabhängig vom Theme verfügbar.
 
 Der [Editor](nightglass.js) ergänzt die bestehende Zuordnung um `nachtglas2`. Der [Funkdienst](hub_patch.py) überträgt die Daten in Abschnitten der Namensübertragung. Die [Elite](nachtglas.inc) wertet diese beim Zeichnen aus. Ohne Zuordnung erscheinen die synchronisierten Geräte. [Vorschau und Berührung](raster.inc) verwenden dieselben Seitengrenzen. Es ist kein App-Autostart nötig.
 
 ## Updates
 
-Die [Updateprüfung](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/scripts/update.sh) verlangt ein [signiertes Manifest](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/source/ota_verify.c). Die Adresse wählt einen Spiegel. Lasse die offizielle Quelle eingestellt. NightGlas hat keinen von der Originalversion akzeptierten Signaturschlüssel. Ein offizielles Update kann Änderungen ersetzen. Vor einem Versionswechsel die Originale wiederherstellen und die Zuordnung sichern. Auf neuer Basis erst nach erneutem Abgleich von Quellstand, Prüfsummen, Webmodul, Funkformat und Gerätetest installieren. Der private USB-Prüfdienst ist kein Teil des Downloads.
+Die [Updateprüfung](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/scripts/update.sh) verlangt ein [signiertes Manifest](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/source/ota_verify.c). Die Adresse wählt einen Spiegel. Lasse die offizielle Quelle eingestellt. NightGlass hat keinen von der Originalversion akzeptierten Signaturschlüssel. Ein offizielles Update kann Änderungen ersetzen. Vor einem Versionswechsel die Originale wiederherstellen und die Zuordnung sichern. Auf neuer Basis erst nach erneutem Abgleich von Quellstand, Prüfsummen, Webmodul, Funkformat und Gerätetest installieren. Der private USB-Prüfdienst ist kein Teil des Downloads.
 
 ## Prüfstand
 
@@ -34,12 +34,12 @@ Der [Harmony-NG-Installer](https://github.com/Harmony-NG/harmony-ng/tree/v4.1.3/
 
 ## GitHub-Prüfung
 
-Täglich gleicht der [Workflow](.github/workflows/nightglas.yml) das signierte Manifest mit dem stabilen Release ab. Kompatible neuere 4.1.x-Stände werden für Hub und Elite gebaut. Eine neue Versionsreihe, ein geänderter Webclient oder ein fehlgeschlagener Bau stoppen die Freigabe. **Untested** bezeichnet den Quellstand nach erfolgreichem Bau. Für **Stable** unter Actions → NightGlas → Run workflow auf main den Modus stable, den Tag und die vollständige Commit-ID angeben und den bestandenen Hardwaretest bestätigen. GitHub meldet beide Stände und Fehler als zugewiesenes Issue. Es erfolgt keine Geräteinstallation.
+Täglich gleicht der [Workflow](.github/workflows/nightglas.yml) das signierte Manifest mit dem stabilen Release ab. Kompatible neuere 4.1.x-Stände werden für Hub und Elite gebaut. Eine neue Versionsreihe, ein geänderter Webclient oder ein fehlgeschlagener Bau stoppen die Freigabe. **Untested** bezeichnet den Quellstand nach erfolgreichem Bau. Für **Stable** unter Actions → NightGlass → Run workflow auf main den Modus stable, den Tag und die vollständige Commit-ID angeben und den bestandenen Hardwaretest bestätigen. GitHub meldet beide Stände und Fehler als zugewiesenes Issue. Es erfolgt keine Geräteinstallation.
 
 ## Automatische Updatepflege
 
 Bei neuen 4.1.x-Versionen prüft der [Workflow](.github/workflows/nightglas.yml) zunächst beide Patcher. Fehlt eine einzelne Suchzeile, kann die [Updatepflege](.github/updatepflege.py) bis zu drei eindeutige Ersetzungen vorschlagen. Das Modell wählt auf dem isolierten GitHub-Runner aus vorhandenen Quellzeilen. Die [geprüften Downloads](.github/inference.json) stammen von [llama.cpp](https://github.com/ggml-org/llama.cpp) und [Qwen](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF). Die Inferenz läuft ohne externen KI-Dienst.
 
-Nach einer Korrektur entstehen nur ein Entwurf und getrennte Prüfbauten. Unter **Actions → NightGlas → Lauf → Artifacts → nightglas-review** stehen Änderungsvorschlag und zweisprachige Release-Notizen 14 Tage bereit. Nach erfolgreichem Bau meldet ein Issue die Prüfsummen. Ein offener Entwurf pausiert weitere Versuche für diese Version. Nach Prüfung und Übernahme das Issue schließen und **scan** erneut starten. Mehrdeutige Treffer, größere Umbauten, neue Webmodule und Signaturfehler erfordern eine separate Prüfung.
+Nach einer Korrektur entstehen nur ein Entwurf und getrennte Prüfbauten. Unter **Actions → NightGlass → Lauf → Artifacts → nightglas-review** stehen Änderungsvorschlag und zweisprachige Release-Notizen 14 Tage bereit. Nach erfolgreichem Bau meldet ein Issue die Prüfsummen. Ein offener Entwurf pausiert weitere Versuche für diese Version. Nach Prüfung und Übernahme das Issue schließen und **scan** erneut starten. Mehrdeutige Treffer, größere Umbauten, neue Webmodule und Signaturfehler erfordern eine separate Prüfung.
 
 **repair-test** simuliert eine veraltete Deklaration. Auf Basis 4.1.3 müssen nach der Reparatur die drei Referenzprüfsummen übereinstimmen. Der Test erzeugt keinen Release.

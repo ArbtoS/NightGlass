@@ -1,4 +1,4 @@
-name: NightGlas
+name: NightGlass
 on:
   schedule:
     - cron: '37 5 * * *'
@@ -193,3 +193,38 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 .github/nightglas.py failure
+
+  monitor:
+    needs: [scan, updatepflege, hub, elite, publish, review, report]
+    if: always() && github.event.repository.private && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'scan')
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      issues: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      # Eigener Zweig ohne Quellbaum. Die VM liest nur Statusdaten und Issue-Nummern.
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          set -eu
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '.[] | select(.user.login=="github-actions[bot]" and (.title|startswith("NightGlas"))) | .number' > "$RUNNER_TEMP/issues"
+          python3 - <<'PY' > "$RUNNER_TEMP/status"
+          import json,os,time,pathlib
+          data=json.loads(os.environ["RESULTS"])
+          issues=pathlib.Path(os.environ["RUNNER_TEMP"],"issues").read_text().split()
+          print(json.dumps(dict(run=int(os.environ["GITHUB_RUN_ID"]),at=int(time.time()),
+              jobs={k:v["result"] for k,v in data.items()},issues=list(map(int,issues)),
+              version=data["scan"]["outputs"].get("v",""))))
+          PY
+          branch=refs/heads/maintenance-status
+          parent=()
+          if [ -n "$(git ls-remote origin "$branch")" ]; then
+            git fetch --depth=1 origin "$branch"
+            parent=(-p FETCH_HEAD)
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/status")
+          tree=$(printf '100644 blob %s\tstatus.json\n' "$blob" | git mktree)
+          commit=$(git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit-tree "$tree" "${parent[@]}" -m "NightGlass check $GITHUB_RUN_ID")
+          git push origin "$commit:$branch"

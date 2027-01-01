@@ -1,4 +1,4 @@
-[English](VERSIONS.md) · [Deutsch](VERSIONS.de.md) · [NightGlas](README.md)
+[English](VERSIONS.md) · [Deutsch](VERSIONS.de.md) · [NightGlass](README.md)
 
 # What changes?
 
@@ -6,20 +6,20 @@
 |---|---|---|
 | Harmony-NG 4.1.3 | Existing devices, commands and activities | Already includes the activity grid. |
 | Nachtglas 0.101 | Manual mapping | Hardcoded rooms. The earlier standalone app required a separate launch. |
-| NightGlas 0.2 | Web editor and radio service send optional per-slot metadata | Integrated UI uses your devices, up to eight rooms or six devices per page. |
-| NightGlas 0.21 | Global shortcut, nine editor languages, per-slot switch and saved page titles | List mode without losing room assignments. Default room heading follows the Elite language. |
-| NightGlas 0.22 | Global slot picker, reset per slot, native device visibility | Same Elite executable as 0.21. |
-| NightGlas 0.23 · Harmony-NG 4.1.3 | The button and editor display the base source tag after the mod version. | Same Elite executable as 0.21. |
+| NightGlass 0.2 | Web editor and radio service send optional per-slot metadata | Integrated UI uses your devices, up to eight rooms or six devices per page. |
+| NightGlass 0.21 | Global shortcut, nine editor languages, per-slot switch and saved page titles | List mode without losing room assignments. Default room heading follows the Elite language. |
+| NightGlass 0.22 | Global slot picker, reset per slot, native device visibility | Same Elite executable as 0.21. |
+| NightGlass 0.23 · Harmony-NG 4.1.3 | The button and editor display the base source tag after the mod version. | Same Elite executable as 0.21. |
 
 ## Selecting a theme
 
-Select NightGlas in the theme menu. It uses the activity grid automatically unless navigation keys lock the list. Your saved layout remains unchanged. Another theme restores normal navigation. Return to NightGlas to reuse the mapping. The web editor remains available.
+Select NightGlass in the theme menu. It uses the activity grid automatically unless navigation keys lock the list. Your saved layout remains unchanged. Another theme restores normal navigation. Return to NightGlass to reuse the mapping. The web editor remains available.
 
 The [editor](nightglass.js) adds `nachtglas2` to the current mapping. The [radio service](hub_patch.py) sends metadata in name fragments. The [Elite](nachtglas.inc) reads them when drawing. Unassigned devices appear automatically. [Swipe previews and touch targets](raster.inc) share page boundaries. No app launcher is needed.
 
 ## Updates
 
-The [updater](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/scripts/update.sh) requires a [signed manifest](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/source/ota_verify.c). The URL selects a mirror. Keep the official source. NightGlas has no signing key recognized by stock firmware. Official updates may overwrite these changes. Back up your mapping and restore stock files before upgrading. Revalidate source, checksums, web module, radio format and hardware before installing on a new base. The private USB watcher is excluded.
+The [updater](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/scripts/update.sh) requires a [signed manifest](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/payload/source/ota_verify.c). The URL selects a mirror. Keep the official source. NightGlass has no signing key recognized by stock firmware. Official updates may overwrite these changes. Back up your mapping and restore stock files before upgrading. Revalidate source, checksums, web module, radio format and hardware before installing on a new base. The private USB watcher is excluded.
 
 ## Tests
 
@@ -34,12 +34,12 @@ The [Harmony-NG installer](https://github.com/Harmony-NG/harmony-ng/tree/v4.1.3/
 
 ## GitHub checks
 
-The daily [workflow](.github/workflows/nightglas.yml) compares the signed manifest with the stable release. It builds compatible newer 4.1.x versions for hub and Elite. New series, changed web clients or failed builds block release. **Untested** marks source after a successful build. For **Stable**, use Actions → NightGlas → Run workflow on main, select stable, enter the tag and full commit ID and confirm the successful hardware test. GitHub assigns an issue for each release or failure. No devices are updated.
+The daily [workflow](.github/workflows/nightglas.yml) compares the signed manifest with the stable release. It builds compatible newer 4.1.x versions for hub and Elite. New series, changed web clients or failed builds block release. **Untested** marks source after a successful build. For **Stable**, use Actions → NightGlass → Run workflow on main, select stable, enter the tag and full commit ID and confirm the successful hardware test. GitHub assigns an issue for each release or failure. No devices are updated.
 
 ## Automated maintenance
 
 For new 4.1.x versions the [workflow](.github/workflows/nightglas.yml) checks both patchers first. For missing single-line anchors the [maintenance job](.github/updatepflege.py) can propose up to three unique replacements. The model selects existing source lines on an isolated GitHub runner. [Verified downloads](.github/inference.json) come from [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Qwen](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF). Inference runs without an external AI service.
 
-A repair produces only a draft and separate test builds. **Actions → NightGlas → run → Artifacts → nightglas-review** holds the proposed changes and bilingual release notes for 14 days. After successful builds an issue reports checksums. An open draft pauses retries for that version. After review and integration, close the issue and run **scan** again. Ambiguous matches, broader changes, new web modules and signature failures need separate review.
+A repair produces only a draft and separate test builds. **Actions → NightGlass → run → Artifacts → nightglas-review** holds the proposed changes and bilingual release notes for 14 days. After successful builds an issue reports checksums. An open draft pauses retries for that version. After review and integration, close the issue and run **scan** again. Ambiguous matches, broader changes, new web modules and signature failures need separate review.
 
 **repair-test** simulates an outdated declaration. On 4.1.3 all three reference checksums must match after repair. This test creates no release.

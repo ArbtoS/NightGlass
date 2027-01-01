@@ -1,8 +1,8 @@
-[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlas](README.de.md)
+[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlass](README.de.md)
 
 # Vom Quellcode zur Elite
 
-[Hub](HUB.de.md) · [NightGlas](ROOMS.de.md)
+[Hub](HUB.de.md) · [NightGlass](ROOMS.de.md)
 
 ## 1. Referenz bauen
 
@@ -50,7 +50,7 @@ if ($LASTEXITCODE) { throw 'SCP' }
 ssh harmony-remote 'cd /data/themes && mkdir nachtglas && cd nachtglas && tar xzf /tmp/nachtglas.tar.gz && ls'
 ```
 
-Erwartet werden manifest.json und theme.json. Wähle auf der Elite das Design NightGlas. Synchronisiere die Belegung, wecke die Elite auf und warte auf einen stabilen Funkkontakt. Gibt es bereits einen Arbeitsordner, kläre erst dessen Herkunft. Die Programme bleiben für den Test im temporären Speicher.
+Erwartet werden manifest.json und theme.json. Wähle auf der Elite das Design NightGlass. Synchronisiere die Belegung, wecke die Elite auf und warte auf einen stabilen Funkkontakt. Gibt es bereits einen Arbeitsordner, kläre erst dessen Herkunft. Die Programme bleiben für den Test im temporären Speicher.
 
 ```powershell
 ssh harmony-remote 'mkdir /tmp/nachtglas-usb && grep -E "^(slot|theme|layout)=" /data/remote_settings.conf'

@@ -159,12 +159,12 @@ def publish():
         head=git("rev-parse","FETCH_HEAD")
     else:
         git("push","origin","HEAD:refs/tags/"+ref)
-    gh("releases","POST",tag_name=ref,name=f"NightGlas {MOD} · Harmony-NG {v} · Untested",
-       prerelease=True,make_latest="false",body=f"NightGlas {MOD} · Harmony-NG {BASE} → {v}. Hub and Elite (DE/EN) built. Source only. Hardware test pending.\n\nCommit {head}\n\n{RUN}")
+    gh("releases","POST",tag_name=ref,name=f"NightGlass {MOD} · Harmony-NG {v} · Untested",
+       prerelease=True,make_latest="false",body=f"NightGlass {MOD} · Harmony-NG {BASE} → {v}. Hub and Elite (DE/EN) built. Source only. Hardware test pending.\n\nCommit {head}\n\n{RUN}")
     notify("Untested",ref,head)
 
 def review_title(v):
-    return f"NightGlas {MOD} · Harmony-NG {v} · Entwurf prüfen"
+    return f"NightGlass {MOD} · Harmony-NG {v} · Entwurf prüfen"
 
 def pending(v):
     """Offene Entwürfe der eigenen Automatik ermitteln, auch nach mehr als 100 Issues."""
@@ -192,16 +192,16 @@ def stable():
     v=ref.split("-hng-")[-1]
     check(ref==tag(v) and re.fullmatch("[0-9a-f]{40}",head),"Release identity")
     r=gh("releases/tags/"+ref)
-    check(r["prerelease"] and not r["draft"] and r["name"]==f"NightGlas {MOD} · Harmony-NG {v} · Untested"
+    check(r["prerelease"] and not r["draft"] and r["name"]==f"NightGlass {MOD} · Harmony-NG {v} · Untested"
           and r["author"]["login"]=="github-actions[bot]" and "Commit "+head in r["body"]
           and gh("git/ref/tags/"+ref)["object"]["sha"]==head,"Tag or commit mismatch")
     gh("releases/"+str(r["id"]),"PATCH",prerelease=False,make_latest="legacy",
-       name=f"NightGlas {MOD} · Harmony-NG {v} · Stable",body=f"Hardware test confirmed by @{OWNER}.\n\nCommit {head}\n\n{RUN}")
+       name=f"NightGlass {MOD} · Harmony-NG {v} · Stable",body=f"Hardware test confirmed by @{OWNER}.\n\nCommit {head}\n\n{RUN}")
     notify("Stable",ref,head)
 
 def notify(state,ref="",head=""):
     """Gleiche offene Fehlermeldungen nicht täglich wiederholen."""
-    title=f"NightGlas {MOD} · {state} · {ref or 'Harmony-NG'}"
+    title=f"NightGlass {MOD} · {state} · {ref or 'Harmony-NG'}"
     if any(i["title"]==title for i in gh("issues?state=open&per_page=100")):
         return
     url=f"https://github.com/{REPO}/releases/tag/{ref}" if ref else ""
