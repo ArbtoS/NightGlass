@@ -61,7 +61,7 @@ Thank you to **iranl**, the [Harmony-NG team](https://github.com/Harmony-NG/harm
 
 ## Sources and licenses
 
-**Developed with [OpenAI Codex](https://openai.com/codex/)** · Codex assisted with the grid and web editor, desktop installers, automated tests and bilingual documentation. NightGlass runs without an OpenAI account. [Terms of use](https://openai.com/policies/eu-terms-of-use/) · Desktop version 26.1218.14179.0 was used during beta 0.4 development.
+[OpenAI Codex](https://openai.com/codex/) assisted with development, testing and documentation.
 
 [Software · PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) · [Documentation and icons · CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en) · [License information including Harmony-NG](LICENSE.md)
 
@@ -130,6 +130,6 @@ Vielen Dank an **iranl**, das [Harmony-NG-Team](https://github.com/Harmony-NG/ha
 
 ## Quellen und Lizenzen
 
-**Entwicklung mit [OpenAI Codex](https://openai.com/codex/)** · Codex unterstützte die Umsetzung des Rasters und des Webeditors, die Entwicklung der Installer, die automatisierten Tests und die zweisprachige Dokumentation. Für den Betrieb von NightGlass ist kein OpenAI-Zugang erforderlich. [Nutzungsbedingungen](https://openai.com/policies/eu-terms-of-use/) · Bei der Arbeit an Beta 0.4 verwendete Desktop-Version 26.1218.14179.0.
+[OpenAI Codex](https://openai.com/codex/) unterstützte die Entwicklung, die Tests und die Dokumentation.
 
 [Software · PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) · [Dokumentation und Symbole · CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.de) · [Lizenzübersicht einschließlich Harmony-NG](LICENSE.md)
