@@ -59,6 +59,6 @@ Vielen Dank an **iranl**, das [Harmony-NG-Team](https://github.com/Harmony-NG/ha
 
 ## Quellen und Lizenzen
 
-[OpenAI Codex](https://openai.com/codex/) unterstützte die Entwicklung, die Tests und die Dokumentation.
+**Entwicklung mit Unterstützung von [OpenAI Codex](https://openai.com/codex/)**
 
 [Software · PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) · [Dokumentation und Symbole · CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.de) · [Lizenzübersicht einschließlich Harmony-NG](LICENSE.md)
