@@ -1,6 +1,6 @@
 [English](README.md) · [Deutsch](README.de.md)
 
-# NightGlass · Beta 0.23 · Harmony-NG 4.1.3
+# NightGlass · Beta 0.3 · Harmony-NG 4.1.3
 
 Ich wollte auf meiner Harmony Elite durch Räume und Geräte genauso flüssig wischen wie durch die Aktivitäten. Anfangs musste ich für jede Änderung am Raster den Quellcode anpassen. Heute übernimmt NightGlass die Geräte direkt aus Harmony-NG. Wie ich sie aufteile und wie die Seiten heißen, lege ich im Browser fest.
 
@@ -9,13 +9,11 @@ Ich wollte auf meiner Harmony Elite durch Räume und Geräte genauso flüssig wi
   <a href="media/NightGlas-Elite.mp4"><strong>▶ NightGlass auf der Harmony Elite · 18 Sekunden</strong></a>
 </p>
 
-## Verfügbarkeit
+## Windows und Linux
 
-**Private Testversion für Harmony Elite (v4) und Hub (v4-time64) mit Harmony-NG 4.1.3.** Eine offizielle Integration steht noch aus. Es gibt derzeit keine NightGlass-Adresse für die [Update-Quelle](HUB.de.md). Die offizielle Quelle beibehalten.
+**[Setup herunterladen und starten](INSTALL.de.md)** · Hub und Elite auswählen, Adressen korrigieren, Kompatibilität prüfen und Einstellungen sichern. Auf dem PC wird nur das Paket für das eigene Betriebssystem benötigt.
 
-Vor Änderungen unter **Einstellungen → Sicherung** die Konfiguration herunterladen und die Originaldateien beider Geräte separat sichern.
-
-**[Lokale Installation Schritt für Schritt](INSTALL.de.md)** · Sicherung, Build, Installation auf Hub und Elite, Funktionstest und Rückbau.
+**Beta 0.3** ist der Desktop-Assistent. Der [Gerätemod 0.23](VERSIONS.de.md) im Video bleibt unverändert. Die Installation des Rasters über ein offizielles Update steht noch aus. Die [Update-Quelle](HUB.de.md) beibehalten.
 
 ## Bedienung der installierten Testversion
 

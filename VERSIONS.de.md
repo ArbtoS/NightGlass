@@ -10,6 +10,9 @@
 | NightGlass 0.21 | Globaler Zugang, neun Editorsprachen, Rasterschalter je Slot und gespeicherte Seitentitel | Listenansicht ohne Verlust der Zuordnung. Der Standardtitel für Räume folgt der Elite-Sprache. |
 | NightGlass 0.22 | Globale Slotwahl, Zurücksetzen je Slot, originaler Gerätefilter | Elite-Programm unverändert gegenüber 0.21. |
 | NightGlass 0.23 · Harmony-NG 4.1.3 | Button und Editor zeigen nach der Mod-Version den beim Bau verwendeten Quellstand. | Elite-Programm unverändert gegenüber 0.21. |
+| NightGlass Setup 0.3 · Harmony-NG 4.1.3 | Windows und Linux, Geräteauswahl, Prüfung und Konfigurationsexport | Slotprüfung und lokale Sicherung. Kein Firmwarewechsel. |
+
+[Setup bauen und prüfen](setup/README.de.md)
 
 ## So funktioniert die Auswahl
 

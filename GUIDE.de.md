@@ -1,4 +1,4 @@
-[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlass](README.de.md) · [Lokale Installation Schritt für Schritt](INSTALL.de.md)
+[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlass](README.de.md) · [Lokale Installation Schritt für Schritt](LOCAL.de.md)
 
 # Vom Quellcode zur Elite
 

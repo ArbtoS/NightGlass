@@ -10,6 +10,9 @@
 | NightGlass 0.21 | Global shortcut, nine editor languages, per-slot switch and saved page titles | List mode without losing room assignments. Default room heading follows the Elite language. |
 | NightGlass 0.22 | Global slot picker, reset per slot, native device visibility | Same Elite executable as 0.21. |
 | NightGlass 0.23 · Harmony-NG 4.1.3 | The button and editor display the base source tag after the mod version. | Same Elite executable as 0.21. |
+| NightGlass Setup 0.3 · Harmony-NG 4.1.3 | Windows and Linux, device selection, checks and configuration export | Slot check and local backup. No firmware changes. |
+
+[Build and test Setup](setup/README.md)
 
 ## Selecting a theme
 

@@ -1,4 +1,4 @@
-[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlass](README.md) · [Step-by-step local installation](INSTALL.md)
+[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlass](README.md) · [Step-by-step local installation](LOCAL.md)
 
 # From source to the Elite
 
