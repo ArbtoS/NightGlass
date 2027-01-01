@@ -17,6 +17,11 @@ import devices as hw
 
 # Aus dem Harmony-NG-Tag v4.1.3. Kein Python-Code aus dem gewählten Geräteordner.
 TOOLS = {
+    # deploy_hub vergleicht auch beim Probelauf die vorhandenen Systemabbilder.
+    "tools/install_kernel6.py": "c89c83e89c0053615820d45207305db9bce84fc89cc6893b3c93b1ecbd563b81",
+    "tools/progress.py": "6717aff77aa137c62850f75ed1e3977bbf41fd47eeed45b48a0a5984a2a04478",
+    "tools/link_speed.py": "31890720f94861c9c22c97795decd20ca8fc89c7fdc9ec034cb86cdee35de22b",
+    "tools/uncut.py": "dece79efa7c4c14f0316cc4ad39de6171d1de4035eea8f72ab5684e2ac526768",
     "build/deploy_hub.py": "8128968da22cbdafc107c3b38a113d2664d9551ccc777365fab9b51ed4fa76b0",
     "remote/deploy_remote.py": "e5d234895197ae5a3e75af090173f7b2c659f847393b42cb3aef3040abd10e1d",
     "tools/ssh_hostkeys.py": "e2c47ca866f83a64e8b25f696254486008a10f0ced372fb87613512fc7bede01",
@@ -55,10 +60,12 @@ def test_tools():
         source=folder/"empty"
         source.mkdir()
         stage("Hub",source,folder)
-        for name in ("ssh_hostkeys","ssh_session","backup_location","backup_hub"):
+        for name in ("ssh_hostkeys","ssh_session","backup_location","backup_hub","install_kernel6"):
             sys.path.insert(0,str(folder/"tools"))
             try:
-                importlib.import_module(name)
+                module=importlib.import_module(name)
+                if name=="install_kernel6" and not module.hub_images_cmd(1024,2048):
+                    raise hw.Problem("tools")
             finally:
                 sys.path.pop(0)
         for role in PROGRAM:

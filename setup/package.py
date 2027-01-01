@@ -54,6 +54,7 @@ def main():
         script=(ROOT/'nightglass.js').read_text('utf8').replace('@HARMONY_BASE@','4.1.3')
         (reference/'nightglass.js').write_bytes(script.encode())
         run(sys.executable,'-m','PyInstaller','--add-data',str(reference)+':reference',
+            '--hidden-import','concurrent.futures.thread','--hidden-import','signal',
             '--hidden-import','getpass','--hidden-import','secrets','--hidden-import','shlex',
             '--hidden-import','hmac','--hidden-import','stat','--hidden-import','tarfile',
             '--hidden-import','argparse','--hidden-import','glob','--hidden-import','base64','--noconfirm','--clean','--onefile','--windowed',
