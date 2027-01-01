@@ -1,8 +1,10 @@
 [English](INSTALL.md) · [Deutsch](INSTALL.de.md)
 
-# NightGlass Setup · Beta 0.3 · Harmony-NG 4.1.3
+# NightGlass Setup · Beta 0.31 · Harmony-NG 4.1.3
 
-**Der Assistent prüft Hub und Elite und sichert ihre Einstellungen.** Die NightGlass-Firmware ist noch nicht über Harmony-NG verfügbar. Das Setup installiert kein Raster und ändert weder Firmware noch Update-Quelle.
+**Voraussetzung für die Installation** · Ein vollständiger, vertrauenswürdiger NightGlass-Entwicklerstand 0.23 für das jeweilige Gerät auf Basis von Harmony-NG 4.1.3. Das Setup enthält die offiziellen SSH-Werkzeuge. Ein gewöhnliches Harmony-NG-Release, das NightGlass-Quellarchiv oder einzelne Programmdateien reichen nicht aus.
+
+**Vor dem Start** · Den Gerätebestand und die zugehörigen Originalsicherungen prüfen. Nur bereits eingerichtete Geräte verwenden. Kein Werksreset, Kernelwechsel oder Wechsel der Update-Quelle. Die erste Version mit Installation ist eine ungetestete Hardware-Beta.
 
 ## 1. Herunterladen
 
@@ -33,7 +35,17 @@ Vorausgesetzt werden ein bereits eingerichteter Harmony-NG-Hub (v4-time64) oder 
 4. Neben dem gewünschten Gerät **Prüfen** anklicken. Bei Erfolg erscheinen Plattform und Version, bei der Elite auch der Slot. Nach jeder Adressänderung erneut prüfen.
 5. **Sichern** anklicken und einen privaten lokalen Ordner wählen. Die ZIP-Datei ist unverschlüsselt. Erst nach **ZIP gespeichert und geprüft** ist die Sicherung abgeschlossen. Für das zweite Gerät die Schritte wiederholen.
 
-## 4. Sicherung verwenden
+## 4. NightGlass installieren
+
+1. Beide Geräte prüfen. Der Hub benötigt `v4-time64` mit Kernel 6.18, die Elite `v4`. Die Plattform in `bin/platform` muss exakt zum Gerät passen. Bei fehlendem passenden Paket anhalten.
+2. Aktivitäten, laufende Updates und USB-Wächter beenden. Am Hub **Prüfen → Hub installieren** wählen. Im ersten Dialog den vollständigen Hub-Ordner mit `VERSION`, `bin` und `www` auswählen. Im zweiten Dialog einen privaten Sicherungsordner festlegen.
+3. Zieladresse und Version kontrollieren und bestätigen. Das Originalwerkzeug kann weitere Dienste und Startdateien ändern. Strom und Verbindung bis zur Abschlussmeldung halten. Nach **Programm geprüft** die Weboberfläche neu laden und NightGlass sowie die bisherigen Geräte prüfen.
+4. **Prüfen → Elite installieren** wählen. Den vollständigen Elite-Ordner mit `VERSION`, `bin` und den Startskripten auswählen. Sicherungsordner wählen und Ziel samt Slot bestätigen. Die Elite kann neu starten. USB angeschlossen lassen.
+5. Auf der Elite das Design **NightGlass** auswählen. Im Hub den belegten Slot öffnen, ein Gerät zuordnen und die Belegung senden. Unter **DEVICES** vor und zurück wischen.
+
+Bei fehlender Bestätigung weder neu starten noch den Vorgang wiederholen. Die Verbindung halten und den Zustand prüfen. Bei einer Teilinstallation wird das andere Gerät nicht automatisch verändert. Die Konfigurationssicherung allein macht einen Programmwechsel nicht rückgängig.
+
+## 5. Sicherung verwenden
 
 - **ZIP prüfen** prüft Dateistruktur und Prüfsummen. Nur eigene vertrauenswürdige Sicherungen verwenden.
 - **Hub** · Die Datei `hub.json` aus dem ZIP entpacken. In der Weboberfläche des ursprünglichen Hubs unter **Einstellungen → Sicherung → Wiederherstellen** auswählen. Vor der Bestätigung den aktuellen Stand sichern. Passwörter und Schlüssel sind im Standardexport nicht enthalten.

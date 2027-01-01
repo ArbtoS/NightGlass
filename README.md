@@ -1,6 +1,6 @@
 [English](README.md) · [Deutsch](README.de.md)
 
-# NightGlass · Beta 0.3 · Harmony-NG 4.1.3
+# NightGlass · Beta 0.31 · Harmony-NG 4.1.3
 
 I wanted to swipe through rooms and devices on my Harmony Elite as smoothly as I could through activities. At first, every change to the grid meant editing the source code. Now NightGlass reads my devices directly from Harmony-NG. I choose how to group them and name the pages in my browser.
 
@@ -13,7 +13,7 @@ I wanted to swipe through rooms and devices on my Harmony Elite as smoothly as I
 
 **[Download and run Setup](INSTALL.md)** · Select a hub and Elite, correct addresses, check compatibility and back up settings. Download only the package for your operating system.
 
-**Beta 0.3** is the desktop assistant. The [device mod 0.23](VERSIONS.md) shown in the video is unchanged. The grid is not yet available through official updates. Keep the [update source](HUB.md) unchanged.
+**Setup 0.31** deploys complete [NightGlass 0.23 developer builds](VERSIONS.md) with the original Harmony-NG tools. Separate device bundles are required. Keep the [update source](HUB.md) unchanged.
 
 ## Using the installed test build
 

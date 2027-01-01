@@ -8,10 +8,18 @@ import threading
 import tkinter as tk
 from tkinter import ttk, filedialog
 import devices as hw
+import deployment as deploy
+from tkinter import messagebox
 
 BG, PANEL, TEXT, MUTED, BLUE = "#09121e", "#122337", "#f4f8ff", "#b9cee2", "#6bdcff"
 LANG = "de" if (locale.getlocale()[0] or "").lower().startswith("de") else "en"
 ERRORS = {
+    "bundle": ("Kein vollständiger NightGlass-Entwicklerstand 0.23 für dieses Gerät. Ordner prüfen.", "Not a complete NightGlass 0.23 developer build for this device. Check the folder."),
+    "platform": ("Plattform oder Basis passt nicht. Kein Systemwechsel möglich.", "Platform or base mismatch. No system migration supported."),
+    "tools": ("Harmony-NG-Werkzeuge nicht verifiziert.", "Harmony-NG tools could not be verified."),
+    "preflight": ("Harmony-NG hat die Vorprüfung abgebrochen. Speicher und Verbindung prüfen.", "Harmony-NG preflight failed. Check free space and connection."),
+    "deploy": ("Installation abgebrochen. Zustand prüfen und Verbindung beibehalten.", "Deployment stopped. Keep connected and check device state."),
+    "restart": ("Neustart nicht bestätigt. Verbindung halten und Gerät prüfen.", "Restart not confirmed. Keep connected and check device."),
     "key": ("OpenSSH oder Schlüssel fehlt. Den eigenen Harmony-SSH-Schlüssel auswählen.", "OpenSSH or key missing. Select your Harmony SSH key."),
     "address": ("IPv4-Adresse oder Gerätenamen eingeben.", "Enter an IPv4 address or host name."),
     "version": ("Gerät, Version oder Slot passt nicht zu Harmony-NG " + hw.BASE + ".", "Unexpected device, version or slot for Harmony-NG " + hw.BASE + "."),
@@ -29,6 +37,7 @@ class Setup:
         root.resizable(True, True)
         self.lang = LANG
         self.busy = False
+        root.protocol('WM_DELETE_WINDOW',lambda: None if self.busy else root.destroy())
         self.events = queue.Queue()
         self.targets = {r: tk.StringVar() for r in hw.PROBE}
         self.key = tk.StringVar(value=str(hw.KEY))
@@ -98,10 +107,15 @@ class Setup:
         label(view,t("Private ZIP-Datei je Gerät. Hub ohne Passwörter und Schlüssel, Elite nur Einstellungen und Zuordnung. Kein Firmware-Backup.",
                      "Private ZIP per device. Hub excludes passwords and keys. Elite includes settings and mapping only. No firmware backup."),9,color=MUTED,span=2)
         button(view,t("ZIP prüfen","Verify ZIP"),self.verify,10,1)
-        label(view,t("3   Firmware","3   Firmware"),11,size=12)
-        label(view,t("NightGlass ist noch kein offizielles Harmony-NG-Update. Dieses Setup prüft und sichert. Es ändert keine Firmware.",
-                     "NightGlass is not yet an official Harmony-NG update. Setup checks and backs up devices. It does not change firmware."),12,color="#ffcc80",span=2)
-        self.feedback=label(view,"",13,color=BLUE,span=2)
+        label(view,t("3   NightGlass installieren","3   Install NightGlass"),11,size=12)
+        label(view,t("Vollständiger Entwicklerstand erforderlich. Vor der Installation wird automatisch gesichert.",
+                     "Requires a complete developer build. A backup is created before deployment."),12,color=MUTED,span=2)
+        actions=tk.Frame(view,bg=BG)
+        actions.grid(row=13,column=0,columnspan=2,sticky="w")
+        self.installers={}
+        for i,r in enumerate(self.targets):
+            self.installers[r]=button(actions,t(r+" installieren","Install on "+r),lambda role=r:self.install(role),0,i,True)
+        self.feedback=label(view,"",14,color=BLUE,span=2)
         self.feedback.configure(height=3)
         self.refresh()
 
@@ -123,6 +137,7 @@ class Setup:
             self.status[r].config(text=self.verified.get(r,self.t("Ausstehend","Not checked")))
             if r not in self.verified:
                 self.buttons[r].configure(state="disabled")
+                self.installers[r].configure(state="disabled")
 
     def run(self,fn,done):
         """Während SSH und Dateizugriff bleiben Auswahl und Schlüssel unverändert."""
@@ -178,6 +193,25 @@ class Setup:
             args=r,self.targets[r].get(),self.key.get(),self.verified.pop(r),folder
             self.run(lambda:hw.backup(*args),lambda p:self.t("ZIP gespeichert und geprüft · ","ZIP saved and verified · ")+p.name)
 
+    def install(self,r):
+        """Erst nach Prüfung und sichtbarer Bestätigung des konkreten Geräts starten."""
+        folder=filedialog.askdirectory(mustexist=True,title=self.t("NightGlass-Entwicklerpaket · ","NightGlass developer bundle · ")+r)
+        if not folder:
+            return
+        save=filedialog.askdirectory(mustexist=True,title=self.t("Privaten Sicherungsordner auswählen","Choose private backup folder"))
+        if not save:
+            return
+        host=self.targets[r].get()
+        info=self.verified[r]
+        details=f"{r} · {host}\n{info}\n{folder}\n\n"
+        warning=self.t("Nur eigene oder vertrauenswürdige vollständige Pakete verwenden. Harmony-NG aktualisiert auch Dienste und Startdateien. Ein Neustart ist möglich. Aktivitäten und Updates beenden. Stromversorgung und Verbindung halten. Jetzt sichern und installieren?",
+                       "Use only complete builds you own or trust. Harmony-NG also updates services and startup files. A restart is possible. End activities and updates. Keep power and connection available. Back up and install now?")
+        if not messagebox.askyesno("NightGlass",details+warning,default="no",icon="warning"):
+            return
+        args=r,host,self.key.get(),self.verified.pop(r),Path(folder),Path(save)
+        self.run(lambda:deploy.install(*args),lambda p:r+self.t(" · Programm geprüft. Sicherung: "," · Program verified. Backup: ")+p.name)
+        self.feedback.config(text=self.t("Vorprüfung, Sicherung und Installation laufen. Verbindung halten.","Checking, backing up and installing. Keep connected."))
+
     def verify(self):
         name=filedialog.askopenfilename(filetypes=[("ZIP","*.zip")])
         if name:
@@ -192,6 +226,7 @@ if __name__=="__main__":
     root=tk.Tk()
     if "--smoke" in sys.argv:
         root.withdraw()
+        deploy.test_tools()
         Setup.search=lambda self:None
         app=Setup(root)
         for _ in range(2):

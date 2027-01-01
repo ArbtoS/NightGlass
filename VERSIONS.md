@@ -11,6 +11,7 @@
 | NightGlass 0.22 | Global slot picker, reset per slot, native device visibility | Same Elite executable as 0.21. |
 | NightGlass 0.23 · Harmony-NG 4.1.3 | The button and editor display the base source tag after the mod version. | Same Elite executable as 0.21. |
 | NightGlass Setup 0.3 · Harmony-NG 4.1.3 | Windows and Linux, device selection, checks and configuration export | Slot check and local backup. No firmware changes. |
+| NightGlass Setup 0.31 · Harmony-NG 4.1.3 | Official SSH deployment with preflight and backup | Platform and slot checks. Complete developer build required. |
 
 [Build and test Setup](setup/README.md)
 

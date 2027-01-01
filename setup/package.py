@@ -1,4 +1,4 @@
-"""Erstellt nur den Desktop-Assistenten, ohne Geräteinhalte oder Zugangsdaten."""
+"""Bündelt die geprüften Originalwerkzeuge, ohne Nutzerdaten oder Geräteabbilder."""
 from pathlib import Path
 import hashlib
 import os
@@ -40,13 +40,23 @@ def linux(binary,work):
 
 
 def main():
-    run(sys.executable,'-B','-m','unittest','test_setup')
+    run(sys.executable,'-B','-m','unittest','test_setup','test_deployment')
     OUT.mkdir(exist_ok=True,parents=True)
     if any(OUT.iterdir()):
         raise FileExistsError('Use a clean output directory')
     with tempfile.TemporaryDirectory() as tmp:
         work=Path(tmp)
-        run(sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onefile','--windowed',
+        reference=work/'reference'
+        import deployment
+        deployment.prepare_tools(reference)
+        for f in ('theme.json','manifest.json'):
+            shutil.copyfile(ROOT/'theme'/f,reference/f)
+        script=(ROOT/'nightglass.js').read_text('utf8').replace('@HARMONY_BASE@','4.1.3')
+        (reference/'nightglass.js').write_bytes(script.encode())
+        run(sys.executable,'-m','PyInstaller','--add-data',str(reference)+':reference',
+            '--hidden-import','getpass','--hidden-import','secrets','--hidden-import','shlex',
+            '--hidden-import','hmac','--hidden-import','stat','--hidden-import','tarfile',
+            '--hidden-import','argparse','--hidden-import','glob','--hidden-import','base64','--noconfirm','--clean','--onefile','--windowed',
             '--name',NAME,'--distpath',work/'dist','--workpath',work/'build','--specpath',work,
             '--collect-all','zeroconf',HERE/'main.py')
         if os.name=='nt':

@@ -35,7 +35,7 @@ jobs:
         run: xvfb-run -a python -B setup/package.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: NightGlass-Setup-0.3-HNG-4.1.3-${{ matrix.system }}-x64
+          name: NightGlass-Setup-0.31-HNG-4.1.3-${{ matrix.system }}-x64
           path: out/setup/package/
           if-no-files-found: error
           retention-days: 30

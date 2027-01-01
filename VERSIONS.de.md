@@ -11,6 +11,7 @@
 | NightGlass 0.22 | Globale Slotwahl, Zurücksetzen je Slot, originaler Gerätefilter | Elite-Programm unverändert gegenüber 0.21. |
 | NightGlass 0.23 · Harmony-NG 4.1.3 | Button und Editor zeigen nach der Mod-Version den beim Bau verwendeten Quellstand. | Elite-Programm unverändert gegenüber 0.21. |
 | NightGlass Setup 0.3 · Harmony-NG 4.1.3 | Windows und Linux, Geräteauswahl, Prüfung und Konfigurationsexport | Slotprüfung und lokale Sicherung. Kein Firmwarewechsel. |
+| NightGlass Setup 0.31 · Harmony-NG 4.1.3 | Offizielles SSH-Deployment mit Vorprüfung und Sicherung | Prüfung von Plattform und Slot, vollständiger Entwicklerstand erforderlich. |
 
 [Setup bauen und prüfen](setup/README.de.md)
 
