@@ -35,3 +35,11 @@ The [Harmony-NG installer](https://github.com/Harmony-NG/harmony-ng/tree/v4.1.3/
 ## GitHub checks
 
 The daily [workflow](.github/workflows/nightglas.yml) compares the signed manifest with the stable release. It builds compatible newer 4.1.x versions for hub and Elite. New series, changed web clients or failed builds block release. **Untested** marks source after a successful build. For **Stable**, use Actions → NightGlas → Run workflow on main, select stable, enter the tag and full commit ID and confirm the successful hardware test. GitHub assigns an issue for each release or failure. No devices are updated.
+
+## Automated maintenance
+
+For new 4.1.x versions the [workflow](.github/workflows/nightglas.yml) checks both patchers first. For missing single-line anchors the [maintenance job](.github/updatepflege.py) can propose up to three unique replacements. The model selects existing source lines on an isolated GitHub runner. [Verified downloads](.github/inference.json) come from [llama.cpp](https://github.com/ggml-org/llama.cpp) and [Qwen](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF). Inference runs without an external AI service.
+
+A repair produces only a draft and separate test builds. **Actions → NightGlas → run → Artifacts → nightglas-review** holds the proposed changes and bilingual release notes for 14 days. After successful builds an issue reports checksums. An open draft pauses retries for that version. After review and integration, close the issue and run **scan** again. Ambiguous matches, broader changes, new web modules and signature failures need separate review.
+
+**repair-test** simulates an outdated declaration. On 4.1.3 all three reference checksums must match after repair. This test creates no release.

@@ -78,6 +78,10 @@ def scan():
         releases=json.loads(sp.check_output(["gh","api","--paginate","--slurp","repos/"+REPO+"/releases?per_page=100"]))
         if any(r["tag_name"]==tag(v) for page in releases for r in page):
             return
+        # Solange der Entwurf offen ist, weder das Modell erneut laden noch doppelte Builds starten.
+        if pending(v):
+            print("Waiting for review",v)
+            return
     digest=sha(get("https://codeload.github.com/Harmony-NG/harmony-ng/tar.gz/refs/tags/v"+v))
     emit(v=v,source=digest,stock=mips_hash(v))
 
@@ -159,11 +163,20 @@ def publish():
        prerelease=True,make_latest="false",body=f"NightGlas {MOD} · Harmony-NG {BASE} → {v}. Hub and Elite (DE/EN) built. Source only. Hardware test pending.\n\nCommit {head}\n\n{RUN}")
     notify("Untested",ref,head)
 
+def review_title(v):
+    return f"NightGlas {MOD} · Harmony-NG {v} · Entwurf prüfen"
+
+def pending(v):
+    """Offene Entwürfe der eigenen Automatik ermitteln, auch nach mehr als 100 Issues."""
+    pages=json.loads(sp.check_output(["gh","api","--paginate","--slurp",
+                   "repos/"+REPO+"/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100"]))
+    return any(item["title"]==review_title(v) for page in pages for item in page)
+
 def review():
     """Nur den Besitzer informieren. Das Artefakt bleibt im privaten Lauf."""
     v=os.environ["V"]
     version(v)
-    title=f"NightGlas {MOD} · Harmony-NG {v} · Entwurf prüfen"
+    title=review_title(v)
     if any(i["title"]==title for i in gh("issues?state=open&per_page=100")):
         return
     hashes="\n".join(f"- {k} {os.environ[k]}" for k in ("RF","DE","EN"))

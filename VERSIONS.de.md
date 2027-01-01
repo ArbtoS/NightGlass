@@ -35,3 +35,11 @@ Der [Harmony-NG-Installer](https://github.com/Harmony-NG/harmony-ng/tree/v4.1.3/
 ## GitHub-Prüfung
 
 Täglich gleicht der [Workflow](.github/workflows/nightglas.yml) das signierte Manifest mit dem stabilen Release ab. Kompatible neuere 4.1.x-Stände werden für Hub und Elite gebaut. Eine neue Versionsreihe, ein geänderter Webclient oder ein fehlgeschlagener Bau stoppen die Freigabe. **Untested** bezeichnet den Quellstand nach erfolgreichem Bau. Für **Stable** unter Actions → NightGlas → Run workflow auf main den Modus stable, den Tag und die vollständige Commit-ID angeben und den bestandenen Hardwaretest bestätigen. GitHub meldet beide Stände und Fehler als zugewiesenes Issue. Es erfolgt keine Geräteinstallation.
+
+## Automatische Updatepflege
+
+Bei neuen 4.1.x-Versionen prüft der [Workflow](.github/workflows/nightglas.yml) zunächst beide Patcher. Fehlt eine einzelne Suchzeile, kann die [Updatepflege](.github/updatepflege.py) bis zu drei eindeutige Ersetzungen vorschlagen. Das Modell wählt auf dem isolierten GitHub-Runner aus vorhandenen Quellzeilen. Die [geprüften Downloads](.github/inference.json) stammen von [llama.cpp](https://github.com/ggml-org/llama.cpp) und [Qwen](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF). Die Inferenz läuft ohne externen KI-Dienst.
+
+Nach einer Korrektur entstehen nur ein Entwurf und getrennte Prüfbauten. Unter **Actions → NightGlas → Lauf → Artifacts → nightglas-review** stehen Änderungsvorschlag und zweisprachige Release-Notizen 14 Tage bereit. Nach erfolgreichem Bau meldet ein Issue die Prüfsummen. Ein offener Entwurf pausiert weitere Versuche für diese Version. Nach Prüfung und Übernahme das Issue schließen und **scan** erneut starten. Mehrdeutige Treffer, größere Umbauten, neue Webmodule und Signaturfehler erfordern eine separate Prüfung.
+
+**repair-test** simuliert eine veraltete Deklaration. Auf Basis 4.1.3 müssen nach der Reparatur die drei Referenzprüfsummen übereinstimmen. Der Test erzeugt keinen Release.

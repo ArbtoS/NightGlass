@@ -29,6 +29,9 @@ env:
   GH_TOKEN: ${{ github.token }}
 jobs:
   scan:
+    permissions:
+      contents: read
+      issues: read
     if: github.event.repository.private && github.ref == 'refs/heads/main' && inputs.mode != 'stable'
     runs-on: ubuntu-latest
     timeout-minutes: 5
