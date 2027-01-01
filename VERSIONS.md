@@ -15,7 +15,9 @@
 
 [Build and test Setup](setup/README.md)
 
-[Build 53140909612](https://github.com/ArbtoS/NightGlass/actions/runs/53140909612) · Both x64 packages started in German and English with hidden windows. Archive and executable checksums verified. Windows package also started locally. A manually entered hub running 4.1.3 passed the backup round trip. Discovery did not find that hub. Elite and device changes used simulated data. Physical Elite USB and Linux hardware checks are pending.
+[Setup 0.31 · Build 53143035231](https://github.com/ArbtoS/NightGlass/actions/runs/53143035231) · Both x64 packages passed startup tests. The official SSH dry run succeeded on the hub with the upstream package. Setup rejects that package as a NightGlass build. Complete NightGlass device builds are missing. Installation on hardware remains untested. The test Elite requires `v4`, while the upstream Elite release contains `v4-time64`.
+
+[Setup 0.3 · Build 53140909612](https://github.com/ArbtoS/NightGlass/actions/runs/53140909612) · Both x64 packages started in German and English with hidden windows. Archive and executable checksums verified. Windows package also started locally. A manually entered hub running 4.1.3 passed the backup round trip. Discovery did not find that hub. Elite and device changes used simulated data. Physical Elite USB and Linux hardware checks are pending.
 
 ## Selecting a theme
 

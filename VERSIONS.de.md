@@ -15,7 +15,9 @@
 
 [Setup bauen und prüfen](setup/README.de.md)
 
-[Build 53140909612](https://github.com/ArbtoS/NightGlass/actions/runs/53140909612) · Beide x64-Pakete in Deutsch und Englisch verdeckt gestartet, Archive und Programmprüfsummen geprüft. Das Windows-Paket startete zusätzlich lokal. Hub 4.1.3 über manuelle Adresse geprüft und Sicherung zurückgelesen. Die automatische Suche fand diesen Hub nicht. Elite und Gerätewechsel mit Testdaten geprüft. Die USB-Prüfung an der Elite und der Linux-Gerätetest stehen aus.
+[Setup 0.31 · Build 53143035231](https://github.com/ArbtoS/NightGlass/actions/runs/53143035231) · Windows und Linux x64 gebaut und im Selbsttest geprüft. Der SSH-Probelauf mit dem Originalpaket auf dem Hub war erfolgreich. Das Setup lehnt dieses Paket als NightGlass-Stand ab. Vollständige NightGlass-Gerätepakete fehlen. Keine Installation mit dem neuen Setup auf Hardware geprüft. Die Elite benötigt hier `v4`, das geprüfte Elite-Release enthält `v4-time64`.
+
+[Setup 0.3 · Build 53140909612](https://github.com/ArbtoS/NightGlass/actions/runs/53140909612) · Beide x64-Pakete in Deutsch und Englisch verdeckt gestartet, Archive und Programmprüfsummen geprüft. Das Windows-Paket startete zusätzlich lokal. Hub 4.1.3 über manuelle Adresse geprüft und Sicherung zurückgelesen. Die automatische Suche fand diesen Hub nicht. Elite und Gerätewechsel mit Testdaten geprüft. Die USB-Prüfung an der Elite und der Linux-Gerätetest stehen aus.
 
 ## So funktioniert die Auswahl
 
