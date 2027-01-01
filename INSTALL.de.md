@@ -6,10 +6,16 @@
 
 **Voraussetzungen** · Eingerichteter Harmony-NG-Hub und Elite, eigener SSH-Schlüssel, OpenSSH und die ursprünglichen Gerätesicherungen. Das Setup enthält beide Anwendungspakete. Die Update-Quelle bleibt unverändert. Kein Wechsel von Kernel oder Geräteplattform. „Untested“ bedeutet, dass der Praxistest noch aussteht.
 
+## Was ändert sich?
+
+**Das zusätzliche Raster für Räume und Geräte funktioniert nur mit dem Theme NightGlass auf der Elite.** Der Schalter im Webeditor allein genügt nicht. Bei einem Wechsel zu einem anderen Theme erscheint wieder die normale Harmony-NG-Geräteansicht. Die Zuordnung bleibt gespeichert. Zum Zurückwechseln NightGlass auswählen und bei Bedarf das Raster im Editor wieder einschalten, speichern und an die Elite senden.
+
+NightGlass ergänzt die installierte Harmony-NG-Version. Die vorhandenen Funktionen wie Aktivitäten, Gerätebefehle, Tastenbelegungen und Synchronisierung bleiben verfügbar. Das Aktivitätenraster gehört bereits zu Harmony-NG. NightGlass wählt dafür automatisch die Rasteransicht, andere Themes verwenden die gespeicherte Layoutwahl. Im Alltagstest auf Hub und Elite sind seit dem letzten Test des Rasters keine weiteren Fehler aufgefallen. Die Kennzeichnung „Untested“ betrifft die Installation mit dem neuen Setup.
+
 ## 1. Herunterladen
 
-1. Bei GitHub anmelden und [NightGlass Setup](https://github.com/ArbtoS/NightGlass/actions/workflows/setup.yml) öffnen. Zugriff auf das private Repository ist erforderlich.
-2. Den erfolgreichen Lauf für die passende Basis öffnen. Unter **Artifacts** das ZIP **NightGlass-Setup** für Betriebssystem und Prozessor auswählen. Für Intel und AMD gilt **x64**, für Apple Silicon und ARM-PCs **arm64**.
+1. Bei GitHub anmelden und [Releases](https://github.com/ArbtoS/NightGlass/releases) öffnen. Zugriff auf das private Repository ist erforderlich.
+2. Die passende Harmony-NG-Basis auswählen und **Assets** aufklappen. Das ZIP **NightGlass-Setup** für Betriebssystem und Prozessor herunterladen. Für Intel und AMD gilt **x64**, für Apple Silicon und ARM-PCs **arm64**.
 3. Das ZIP vollständig entpacken. Es enthält die Anwendung, Prüfsummen und Anleitungen. Ein separater Gerätedownload ist nicht erforderlich.
 
 ## 2. Starten

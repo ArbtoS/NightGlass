@@ -14,6 +14,8 @@
 | NightGlass Setup 0.31 · Harmony-NG 4.1.3 | Official SSH deployment with preflight and backup | Platform and slot checks. Complete developer build required. |
 | NightGlass 0.4 · Harmony-NG 4.1.3 | Installer with the v4-time64 hub application and web editor | Includes the v4 Elite application in English and German. |
 
+**Field test** · The grid runs on the hub and Elite. No further issues have been observed in use since the last test. “Untested” applies to the installation process in beta 0.4.
+
 [Build 53144848377](https://github.com/ArbtoS/NightGlass/actions/runs/53144848377) · Six installers for Windows, Linux and macOS (x64 and ARM64) passed self-tests. Both device packages and the SSH dry run on the hub were checked. Installation and recovery on hardware are pending.
 
 [Build and test Setup](setup/README.md)

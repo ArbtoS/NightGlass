@@ -1,4 +1,4 @@
-"""Prüft die signierte Basis, baut isoliert und veröffentlicht ausschließlich Quellstände."""
+"""Prüft die signierte Basis, baut isoliert und veröffentlicht geprüfte Installationspakete im privaten Repository."""
 import hashlib, io, json, os, re, subprocess as sp, sys, tarfile, tempfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -12,7 +12,7 @@ OWNER = REPO.partition("/")[0]
 RUN = f"https://github.com/{REPO}/actions/runs/" + os.environ.get("GITHUB_RUN_ID", "")
 KEYS = ['8dc02c332477f77994e21e3bb4f6c4103c7a8c01d8e2ce49d27373109af71e06','de5a64f49b11994e1b9b0e5af35f8ce9fce81b60dba9af55817c480cf8159ff0']
 HASH = r"[0-9a-f]{64}"
-FILES = ["build.py", "build_hub.py", "hub.sh", "source.sha256", "remote_ui.sha256",
+FILES = ["setup/devices.py","setup/package.py","setup/deployment.py", ".github/devices.sh","build.py", "build_hub.py", "hub.sh", "source.sha256", "remote_ui.sha256",
          "remote_ui.en.sha256", *[n+s+".md" for n in ("BUILD","GUIDE","HUB") for s in ("",".de")]]
 
 def check(condition, message):
@@ -83,7 +83,10 @@ def scan():
             print("Waiting for review",v)
             return
     digest=sha(get("https://codeload.github.com/Harmony-NG/harmony-ng/tar.gz/refs/tags/v"+v))
-    emit(v=v,source=digest,stock=mips_hash(v))
+    asset=next(a for a in latest["assets"] if a["name"]==f"harmony-webui-v{v}.zip")
+    webzip=asset["digest"].removeprefix("sha256:")
+    check(re.fullmatch(HASH,webzip),"Web bundle digest")
+    emit(v=v,source=digest,stock=mips_hash(v),webzip=webzip)
 
 def mips_hash(v):
     m=manifest()
@@ -103,7 +106,7 @@ def adapt():
     for key in ("SOURCE","STOCK"):
         check(re.fullmatch(HASH,os.environ[key]),key)
     for name in FILES:
-        if not name.endswith(".sha256"):
+        if not name.endswith(".sha256") and name!=".github/devices.sh":
             replace(name,BASE,v)
     replace("source.sha256",Path("source.sha256").read_text().strip(),os.environ["SOURCE"])
     for name in ("hub.sh","build_hub.py"):
@@ -136,7 +139,12 @@ def finalize():
     adapt()
     for key in ("DE","EN","RF"):
         check(re.fullmatch(HASH,os.environ[key]),key)
+    # Nur die bereits separat gebauten und geprüften Geräteprogramme übernehmen.
+    check(re.fullmatch(HASH,os.environ["WEBZIP"]),"Web archive digest")
+    replace(".github/devices.sh","8ebfb092976bf4983dbdf60a474e412bf6957eac7e3d9874a81820d38e61bd49",os.environ["WEBZIP"])
+    replace("setup/deployment.py","efa623799d40a19e49b86b24a9d95a53565b0b4d74dbae18caa9cff23995584c",os.environ["RF"])
     for lang,name in (("DE","remote_ui.sha256"),("EN","remote_ui.en.sha256")):
+        replace("setup/deployment.py",Path(name).read_text().split()[0],os.environ[lang])
         replace(name,Path(name).read_text().split()[0],os.environ[lang])
     for name in ("hub.sh","build_hub.py"):
         replace(name,"efa623799d40a19e49b86b24a9d95a53565b0b4d74dbae18caa9cff23995584c",os.environ["RF"])
@@ -159,8 +167,8 @@ def publish():
         head=git("rev-parse","FETCH_HEAD")
     else:
         git("push","origin","HEAD:refs/tags/"+ref)
-    gh("releases","POST",tag_name=ref,name=f"NightGlass {MOD} · Harmony-NG {v} · Untested",
-       prerelease=True,make_latest="false",body=f"NightGlass {MOD} · Harmony-NG {BASE} → {v}. Hub and Elite (DE/EN) built. Source only. Hardware test pending.\n\nCommit {head}\n\n{RUN}")
+    from setup_release import publish as release_packages
+    release_packages(int(os.environ["GITHUB_RUN_ID"]),head,MOD,v)
     notify("Untested",ref,head)
 
 def review_title(v):
@@ -196,7 +204,7 @@ def stable():
           and r["author"]["login"]=="github-actions[bot]" and "Commit "+head in r["body"]
           and gh("git/ref/tags/"+ref)["object"]["sha"]==head,"Tag or commit mismatch")
     gh("releases/"+str(r["id"]),"PATCH",prerelease=False,make_latest="legacy",
-       name=f"NightGlass {MOD} · Harmony-NG {v} · Stable",body=f"Hardware test confirmed by @{OWNER}.\n\nCommit {head}\n\n{RUN}")
+       name=f"NightGlass {MOD} · Harmony-NG {v} · Stable",body=r["body"].replace("Hardware installation pending.","Hardware test confirmed.").replace("Installation auf Hardware noch ungeprüft.","Praxistest bestätigt."))
     notify("Stable",ref,head)
 
 def notify(state,ref="",head=""):
@@ -215,6 +223,10 @@ def test():
     print("Validated",os.environ["V"],os.environ["DE"],os.environ["EN"],os.environ["RF"])
 
 if __name__=="__main__":
+    if sys.argv[1]=="prepare":
+        # Nur im isolierten, lesenden Build. Keine GitHub-Schreibrechte.
+        finalize()
+        sys.exit(0)
     check(gh("")["private"] and os.environ["GITHUB_REF"]=="refs/heads/main","Private main only")
     {"review":review,"test":test,"scan":scan,"hub":hub,"elite":elite,"publish":publish,"stable":stable,
      "failure":lambda:notify("Prüfung fehlgeschlagen")}[sys.argv[1]]()

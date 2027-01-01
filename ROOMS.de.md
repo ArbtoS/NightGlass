@@ -6,6 +6,10 @@
 
 **Ein Raum mit Licht?** Lege ein Steuergerät mit der Bildschirmtaste Licht an, zum Beispiel per [MQTT](HA.de.md). Wähle das gewünschte Symbol in Harmony-NG. Speichere zuerst alle offenen Tastenänderungen.
 
+**Das zusätzliche Raster für Räume und Geräte funktioniert nur mit dem Theme NightGlass auf der Elite.** Der Schalter im Webeditor allein genügt nicht. Bei einem Wechsel zu einem anderen Theme erscheint wieder die normale Harmony-NG-Geräteansicht. Die Zuordnung bleibt gespeichert. Zum Zurückwechseln NightGlass auswählen und bei Bedarf das Raster im Editor wieder einschalten, speichern und an die Elite senden.
+
+NightGlass ergänzt die installierte Harmony-NG-Version. Die vorhandenen Funktionen wie Aktivitäten, Gerätebefehle, Tastenbelegungen und Synchronisierung bleiben verfügbar. Das Aktivitätenraster gehört bereits zu Harmony-NG. NightGlass wählt dafür automatisch die Rasteransicht, andere Themes verwenden die gespeicherte Layoutwahl. Im Alltagstest auf Hub und Elite sind seit dem letzten Test des Rasters keine weiteren Fehler aufgefallen. Die Kennzeichnung „Untested“ betrifft die Installation mit dem neuen Setup.
+
 ## NightGlass
 
 Öffne NightGlass unter Startbildschirm-Layout in den Anzeigeeinstellungen der Fernbedienung. Der globale Button öffnet auf jeder Seite den Editor. Wähle einen belegten Touchscreen-Slot. Leere Slots bleiben gesperrt. Automatisch entspricht Priorität 999 und folgt kleineren Zahlen. In Harmony-NG ausgeblendete Geräte bleiben verborgen. „NightGlass für diesen Slot löschen“ entfernt nach Bestätigung nur Zuordnung, Titel und Rastereinstellung dieses Slots einschließlich einer pausierten Zuordnung. Nach der Synchronisierung gilt das Standardraster. Für die normale Geräteliste reicht das Ausschalten des Rasters. Speichere vorher offene Änderungen. Schaltest du das Raster ab, bleibt die Zuordnung auf dem Hub erhalten. Nach dem Funkabgleich erscheint die normale Geräteliste. Das Aktivitätenraster bleibt davon unabhängig. Schließen ohne Speichern verwirft Änderungen. Der Editor übernimmt beim Öffnen automatisch die Sprache der Weboberfläche. Standardtitel folgen der Elite-Sprache, eigene Titel bleiben unverändert.

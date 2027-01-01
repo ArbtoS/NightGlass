@@ -2,9 +2,25 @@ name: NightGlass Setup
 on:
   push:
     branches: [main]
-    paths: ['setup/**', '.github/workflows/setup.yml', 'INSTALL*.md', 'LICENSE.md', '*.py', '*.inc', '*.c', '*.sha256', 'theme/**', 'nightglass.js', 'requirements.txt', '.github/devices.sh']
+    paths: ['setup/**', '.github/workflows/setup.yml', 'INSTALL*.md', '.github/navigation.py', 'LICENSE.md', '*.py', '*.inc', '*.c', '*.sha256', 'theme/**', 'nightglass.js', 'requirements.txt', '.github/devices.sh']
   workflow_dispatch:
   workflow_call:
+    inputs:
+      v: {type: string, required: true}
+      source: {type: string, required: true}
+      stock: {type: string, required: true}
+      rf: {type: string, required: true}
+      de: {type: string, required: true}
+      en: {type: string, required: true}
+      webzip: {type: string, required: true}
+env:
+  V: ${{ inputs.v }}
+  SOURCE: ${{ inputs.source }}
+  STOCK: ${{ inputs.stock }}
+  RF: ${{ inputs.rf }}
+  DE: ${{ inputs.de }}
+  EN: ${{ inputs.en }}
+  WEBZIP: ${{ inputs.webzip }}
 permissions:
   contents: read
 jobs:
@@ -15,6 +31,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - if: inputs.v != ''
+        run: python -B -X utf8 .github/nightglas.py prepare
       - run: python -m pip install -r requirements.txt
       - run: |
           python -B -X utf8 make.py en
@@ -32,6 +50,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - if: inputs.v != ''
+        run: python -B -X utf8 .github/nightglas.py prepare
       - run: |
           sudo apt-get update -qq
           sudo apt-get install -y libncurses-dev bison flex gperf
@@ -48,6 +68,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - if: inputs.v != ''
+        run: python -B -X utf8 .github/nightglas.py prepare
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: elite-ui
@@ -71,7 +93,7 @@ jobs:
           PYTHONPATH=setup python -c "import payload; payload.verify(payload.Path('out/devices'))"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: NightGlass-Devices-0.4-HNG-4.1.3
+          name: NightGlass-Devices-0.4-HNG-${{ inputs.v || '4.1.3' }}
           path: out/devices
           if-no-files-found: error
           retention-days: 30
@@ -93,9 +115,11 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - if: inputs.v != ''
+        run: python -B -X utf8 .github/nightglas.py prepare
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: NightGlass-Devices-0.4-HNG-4.1.3
+          name: NightGlass-Devices-0.4-HNG-${{ inputs.v || '4.1.3' }}
           path: out/devices
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -110,7 +134,7 @@ jobs:
         run: xvfb-run -a python -B setup/package.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: NightGlass-Setup-0.4-HNG-4.1.3-${{ matrix.system }}-${{ matrix.arch }}
+          name: NightGlass-Setup-0.4-HNG-${{ inputs.v || '4.1.3' }}-${{ matrix.system }}-${{ matrix.arch }}
           path: out/setup/package/
           if-no-files-found: error
           retention-days: 30

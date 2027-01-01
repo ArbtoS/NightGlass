@@ -39,6 +39,7 @@ jobs:
       v: ${{ steps.scan.outputs.v }}
       source: ${{ steps.scan.outputs.source }}
       stock: ${{ steps.scan.outputs.stock }}
+      webzip: ${{ steps.scan.outputs.webzip }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -128,15 +129,29 @@ jobs:
         run: python -B -X utf8 .github/updatepflege.py apply
       - id: build
         run: python -X utf8 .github/nightglas.py elite
-  publish:
+  installers:
     needs: [scan, updatepflege, hub, elite]
-    if: needs.updatepflege.outputs.draft == 'no' || inputs.mode == 'repair-test'
+    if: needs.updatepflege.outputs.draft == 'no'
+    uses: ./.github/workflows/setup.yml
+    with:
+      v: ${{ needs.scan.outputs.v }}
+      source: ${{ needs.scan.outputs.source }}
+      stock: ${{ needs.scan.outputs.stock }}
+      rf: ${{ needs.hub.outputs.rf }}
+      de: ${{ needs.elite.outputs.de }}
+      en: ${{ needs.elite.outputs.en }}
+      webzip: ${{ needs.scan.outputs.webzip }}
+  publish:
+    needs: [scan, updatepflege, hub, elite, installers]
+    if: "!cancelled() && (needs.installers.result == 'success' || (inputs.mode == 'repair-test' && needs.hub.result == 'success' && needs.elite.result == 'success'))"
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
       issues: write
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
+      WEBZIP: ${{ needs.scan.outputs.webzip }}
       V: ${{ needs.scan.outputs.v }}
       SOURCE: ${{ needs.scan.outputs.source }}
       STOCK: ${{ needs.scan.outputs.stock }}
@@ -183,7 +198,7 @@ jobs:
           DE: ${{ needs.elite.outputs.de }}
           EN: ${{ needs.elite.outputs.en }}
   report:
-    needs: [scan, updatepflege, hub, elite, publish, stable, review]
+    needs: [scan, updatepflege, hub, elite, installers, publish, stable, review]
     if: failure() && github.event.repository.private && github.ref == 'refs/heads/main' && inputs.mode != 'test' && inputs.mode != 'repair-test'
     runs-on: ubuntu-latest
     timeout-minutes: 3
@@ -195,7 +210,7 @@ jobs:
       - run: python3 .github/nightglas.py failure
 
   monitor:
-    needs: [scan, updatepflege, hub, elite, publish, review, report]
+    needs: [scan, updatepflege, hub, elite, installers, publish, review, report]
     if: always() && github.event.repository.private && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'scan')
     runs-on: ubuntu-latest
     timeout-minutes: 4

@@ -11,9 +11,13 @@ Ich wollte auf meiner Harmony Elite durch Räume und Geräte genauso flüssig wi
 
 ## Windows, Linux und macOS
 
-**[Setup herunterladen und starten](INSTALL.de.md)** · Hub und Elite auswählen, Adressen korrigieren, Kompatibilität prüfen und Einstellungen sichern. Auf dem PC wird nur das Paket für das eigene Betriebssystem benötigt.
+**[Downloads](https://github.com/ArbtoS/NightGlass/releases) · [Installationsanleitung](INSTALL.de.md)** · Hub und Elite auswählen, Adressen korrigieren, Kompatibilität prüfen und Einstellungen sichern. Auf dem PC wird nur das Paket für das eigene Betriebssystem benötigt.
 
 **Kompatibilität** · Die Basis hinter `HNG-` im Paketnamen muss zur installierten Harmony-NG-Version auf Hub und Elite passen. Beide Gerätepakete sind enthalten. Die [Update-Quelle](HUB.de.md) bleibt unverändert.
+
+**Das zusätzliche Raster für Räume und Geräte funktioniert nur mit dem Theme NightGlass auf der Elite.** Der Schalter im Webeditor allein genügt nicht. Bei einem Wechsel zu einem anderen Theme erscheint wieder die normale Harmony-NG-Geräteansicht. Die Zuordnung bleibt gespeichert. Zum Zurückwechseln NightGlass auswählen und bei Bedarf das Raster im Editor wieder einschalten, speichern und an die Elite senden.
+
+NightGlass ergänzt die installierte Harmony-NG-Version. Die vorhandenen Funktionen wie Aktivitäten, Gerätebefehle, Tastenbelegungen und Synchronisierung bleiben verfügbar. Das Aktivitätenraster gehört bereits zu Harmony-NG. NightGlass wählt dafür automatisch die Rasteransicht, andere Themes verwenden die gespeicherte Layoutwahl. Im Alltagstest auf Hub und Elite sind seit dem letzten Test des Rasters keine weiteren Fehler aufgefallen. Die Kennzeichnung „Untested“ betrifft die Installation mit dem neuen Setup.
 
 ## Wo finde ich NightGlass?
 
