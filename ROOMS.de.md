@@ -1,4 +1,4 @@
-[English](ROOMS.md) · [Deutsch](ROOMS.de.md) · [NightGlass](README.de.md)
+[English](ROOMS.md) · [Deutsch](ROOMS.de.md) · [NightGlass](https://github.com/ArbtoS/NightGlass/#deutsch)
 
 # Dein erstes Raster
 

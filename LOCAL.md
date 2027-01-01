@@ -1,4 +1,4 @@
-[English](LOCAL.md) · [Deutsch](LOCAL.de.md) · [NightGlass](README.md)
+[English](LOCAL.md) · [Deutsch](LOCAL.de.md) · [NightGlass](https://github.com/ArbtoS/NightGlass/#english)
 
 # Install NightGlass locally
 

@@ -15,18 +15,25 @@ Ich wollte auf meiner Harmony Elite durch Räume und Geräte genauso flüssig wi
 
 **Kompatibilität** · Die Basis hinter `HNG-` im Paketnamen muss zur installierten Harmony-NG-Version auf Hub und Elite passen. Beide Gerätepakete sind enthalten. Die [Update-Quelle](HUB.de.md) bleibt unverändert.
 
-## Bedienung der installierten Testversion
+## Wo finde ich NightGlass?
 
-Auf der Elite das Design **NightGlass** auswählen. In der Hub-Weboberfläche **Einstellungen → Fernbedienungen → Harmony Elite** öffnen. Unter **Startbildschirm-Layout** den Eintrag **NightGlass** auswählen. Alternativ die Schaltfläche **NightGlass** links unten auf einer beliebigen Seite verwenden.
-
-| Einstellung | Funktion |
+| Ort | Bedienung |
 | --- | --- |
-| Slot | Belegte Fernbedienung auswählen. Löschen entfernt nur deren NightGlass-Zuordnung. |
-| Raster | Zwischen Kacheln und Geräteliste wechseln. Die Zuordnung bleibt gespeichert. |
-| Seitentitel | „Räume“ und „Geräte“ umbenennen. Leere Felder verwenden die Systemsprache. |
-| Zuordnung | Geräte sortieren, ausblenden, auf Räume verteilen oder als Gruppe mit Untergeräten anzeigen. |
+| Elite | In der Designauswahl **NightGlass** aktivieren. Mit **DEVICES** die Übersicht öffnen. |
+| Hub im Browser | **Einstellungen → Fernbedienungen → Harmony Elite → NightGlass**. Der Eintrag steht unter **Startbildschirm-Layout**. |
+| Schnellzugriff | **NightGlass** unten links öffnet denselben Editor. Bei mehreren Fernbedienungen den **Slot** prüfen. |
 
-**Funktionsprüfung** · Ein vorhandenes Gerät zuordnen, **Zuordnung speichern** und **An Fernbedienung senden** wählen. Auf der Elite **DEVICES** öffnen und in beide Richtungen wischen. Die Kachel muss auf der zugewiesenen Seite erscheinen.
+## Vom Webeditor zur Elite
+
+1. **Raster für Räume und Geräte** einschalten. Unter **Seitentitel** eigene Namen eintragen oder beide Felder für die Standardtitel leer lassen.
+2. Den Pfeil neben einem Gerät anklicken. Als **Anzeige** beispielsweise **Raum** wählen, **Anzeigename** auf „Büro“ setzen und **Reihenfolge** auf 2. Beim Fernseher **Gerät** und 1 wählen.
+3. **Zuordnung speichern** anklicken. Nach der Bestätigung **Schließen** und **An Fernbedienung senden** wählen. Die Elite aufwecken.
+
+![Beispiel mit fünf Räumen und vier Geräten](media/layout.de.svg)
+
+„Büro“ erscheint auf der Raumseite oben rechts, „TV“ auf der nächsten Seite oben links. Kleinere Zahlen kommen je Bereich zuerst. Lücken in der Nummerierung erzeugen keine leeren Kacheln. Nach acht Räumen oder sechs Geräten beginnt eine weitere Seite. Unter **DEVICES** in beide Richtungen wischen.
+
+**Liste wiederherstellen** · Raster ausschalten, speichern und senden. Die Zuordnung bleibt erhalten. **NightGlass für diesen Slot löschen** entfernt dagegen nach Bestätigung auch die Seitentitel und die gespeicherte Zuordnung dieses Slots. Geräte und Aktivitäten bleiben erhalten.
 
 [Raumaufteilung und Grenzen](ROOMS.de.md) · [Home Assistant und MQTT](HA.de.md) · [Symbolübersicht](icons/README.de.md) · [37 PNG-Symbole als ZIP](https://github.com/ArbtoS/NightGlass/releases/download/v0.2-beta/NightGlas-Icons-0.2.zip) · [Symbolimport](ROOMS.de.md#symbole)
 

@@ -1,4 +1,4 @@
-[English](BUILD.md) · [Deutsch](BUILD.de.md) · [NightGlass](README.md) · [Step-by-step local installation](LOCAL.md)
+[English](BUILD.md) · [Deutsch](BUILD.de.md) · [NightGlass](https://github.com/ArbtoS/NightGlass/#english) · [Step-by-step local installation](LOCAL.md)
 
 # Hub developer guide
 

@@ -1,4 +1,4 @@
-[English](ROOMS.md) · [Deutsch](ROOMS.de.md) · [NightGlass](README.md)
+[English](ROOMS.md) · [Deutsch](ROOMS.de.md) · [NightGlass](https://github.com/ArbtoS/NightGlass/#english)
 
 # Your first grid
 

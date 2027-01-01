@@ -1,4 +1,4 @@
-[English](HA.md) · [Deutsch](HA.de.md) · [NightGlass](README.de.md)
+[English](HA.md) · [Deutsch](HA.de.md) · [NightGlass](https://github.com/ArbtoS/NightGlass/#deutsch)
 
 MQTT-Geräte, Topic-Vorlagen und Tastenbelegung gehören bereits zu Harmony-NG 4.1.3. Broker, konkrete Topics und Home-Assistant-Automationen gehören zur jeweiligen Einrichtung. NightGlass ergänzt die Darstellung.
 

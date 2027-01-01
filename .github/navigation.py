@@ -15,6 +15,14 @@ def verify():
             s=p.read_text("utf8")
             stem=p.name.split(".")[0]
             prefix=f"[English]({stem}.md) · [Deutsch]({stem}.de.md)"
+            if p==ROOT/"README.md":
+                # Sprachwechsel auf der Startseite ohne GitHubs Dateiansicht.
+                switch="[English](#english) · [Deutsch](#deutsch)"
+                first,second=s.split('<a name="deutsch"></a>\n\n'+switch+'\n')
+                if second != (ROOT/"README.de.md").read_text("utf8").split("\n",1)[1]:
+                    raise ValueError("German overview is out of sync")
+                prefix='<a name="english"></a>\n\n'+switch
+                s=first
             if not s.startswith(prefix):
                 raise ValueError(f"{p.name}: {prefix}")
             for link in re.findall(r"\]\(([^)]+)\)",s):

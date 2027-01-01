@@ -1,4 +1,4 @@
-[English](VERSIONS.md) · [Deutsch](VERSIONS.de.md) · [NightGlass](README.md)
+[English](VERSIONS.md) · [Deutsch](VERSIONS.de.md) · [NightGlass](https://github.com/ArbtoS/NightGlass/#english)
 
 # What changes?
 
@@ -12,6 +12,9 @@
 | NightGlass 0.23 · Harmony-NG 4.1.3 | The button and editor display the base source tag after the mod version. | Same Elite executable as 0.21. |
 | NightGlass Setup 0.3 · Harmony-NG 4.1.3 | Windows and Linux, device selection, checks and configuration export | Slot check and local backup. No firmware changes. |
 | NightGlass Setup 0.31 · Harmony-NG 4.1.3 | Official SSH deployment with preflight and backup | Platform and slot checks. Complete developer build required. |
+| NightGlass 0.4 · Harmony-NG 4.1.3 | Installer with the v4-time64 hub application and web editor | Includes the v4 Elite application in English and German. |
+
+[Build 53144848377](https://github.com/ArbtoS/NightGlass/actions/runs/53144848377) · Six installers for Windows, Linux and macOS (x64 and ARM64) passed self-tests. Both device packages and the SSH dry run on the hub were checked. Installation and recovery on hardware are pending.
 
 [Build and test Setup](setup/README.md)
 

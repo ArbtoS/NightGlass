@@ -1,4 +1,4 @@
-[English](HUB.md) · [Deutsch](HUB.de.md) · [NightGlass](README.md) · [Setup for Windows and Linux](INSTALL.md)
+[English](HUB.md) · [Deutsch](HUB.de.md) · [NightGlass](https://github.com/ArbtoS/NightGlass/#english) · [Setup for Windows and Linux](INSTALL.md)
 
 # Hub and web interface
 
