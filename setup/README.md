@@ -4,7 +4,7 @@
 
 Beta 0.4 · [User guide](../INSTALL.md)
 
-[GitHub Actions](../.github/workflows/setup.yml) builds the Elite interfaces, both SSH application packages and Windows, Linux and macOS installers for x64 and ARM64. Private artifacts are available for 30 days. For a local build, first extract the matching device artifact into `out/devices`. Builds never install on hardware.
+[GitHub Actions](../.github/workflows/setup.yml) builds the Elite interfaces, both SSH application packages and Windows, Linux and macOS installers for x64 and ARM64. Build artifacts are available for 30 days. For a local build, first extract the matching device artifact into `out/devices`. Builds never install on hardware.
 
 Build from a clean checkout with Python 3.14 in a virtual environment outside the project. Linux also requires squashfs-tools, Xvfb and xauth.
 

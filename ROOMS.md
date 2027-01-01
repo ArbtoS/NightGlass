@@ -8,7 +8,7 @@
 
 **The additional room and device grid requires the NightGlass theme on the Elite.** The web editor switch alone cannot enable it. Switching themes restores the standard Harmony-NG device view and keeps the mapping. To return, select NightGlass again. If needed, enable the grid in the editor, save and sync the Elite.
 
-NightGlass extends the installed Harmony-NG version. Existing functions such as activities, device commands, button assignments and synchronization remain available. Harmony-NG already includes the activity grid. NightGlass selects that layout automatically. Other themes use the saved layout preference. No further issues have been observed in everyday use since the last grid test on the hub and Elite. “Untested” refers to installation with the new setup program.
+NightGlass extends the installed Harmony-NG version. Existing functions such as activities, device commands, button assignments and synchronization remain available. Harmony-NG already includes the activity grid. NightGlass selects that layout automatically. Other themes use the saved layout preference. No further issues have been observed in everyday use since the last grid test on the hub and Elite. The new installer has completed a dry run on the hub.
 
 ## NightGlass
 

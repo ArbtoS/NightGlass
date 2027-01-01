@@ -1,4 +1,4 @@
-"""Aktualisiert die Installer eines privaten, noch unbestätigten NightGlass-Releases."""
+"""Aktualisiert die Installer eines passenden NightGlass-Releases."""
 import hashlib
 import json
 import os
@@ -75,7 +75,7 @@ def swap(release, files, body):
 
 
 def main():
-    check(REPO=="ArbtoS/NightGlass" and api("")["private"],"Private repository required")
+    check(REPO=="ArbtoS/NightGlass","Unexpected repository")
     run=int(os.environ["BUILD_ID"])
     build=api(f"/actions/runs/{run}")
     check(build["head_repository"]["full_name"]==REPO and build["head_branch"]=="main"
@@ -91,7 +91,7 @@ def main():
     if not release or not release["prerelease"] or release["draft"] or release.get("immutable"):
         print("No matching mutable pre-release")
         return
-    check(release["name"]==f"NightGlass {mod} · Harmony-NG {base} · Untested","Release identity")
+    check(release["name"] in (f"NightGlass Beta {mod} · Harmony-NG {base}", f"NightGlass {mod} · Harmony-NG {base} · Untested"),"Release identity")
     # Keine laufende oder ältere Geräteversion unter einer vorhandenen Nummer austauschen.
     paths=["setup","theme","*.c","*.py","*.inc","*.sha256","requirements.txt","nightglass.js",
            "LICENSE.md",".github/devices.sh",":(exclude).github/*.py",":(exclude)setup/*.md"]

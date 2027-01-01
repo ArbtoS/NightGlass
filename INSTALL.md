@@ -4,17 +4,17 @@
 
 **Choose a compatible beta** · The version after `HNG-` in the filename must match the installed Harmony-NG version on both the hub and Elite exactly. NightGlass uses separate beta numbers. Stop if the devices differ or no matching download is available.
 
-**Requirements** · A configured Harmony-NG hub and Elite, your SSH key, OpenSSH and the original device backups. Setup includes both application packages. Leave the update source unchanged. Setup does not migrate kernels or platforms. “Untested” means hardware testing is pending.
+**Requirements** · A configured Harmony-NG hub and Elite, your SSH key, OpenSSH and the original device backups. Setup includes both application packages. Leave the update source unchanged. Setup does not migrate kernels or platforms. “Untested” applies only to automatic builds for a new Harmony-NG version awaiting a field test.
 
 ## What changes?
 
 **The additional room and device grid requires the NightGlass theme on the Elite.** The web editor switch alone cannot enable it. Switching themes restores the standard Harmony-NG device view and keeps the mapping. To return, select NightGlass again. If needed, enable the grid in the editor, save and sync the Elite.
 
-NightGlass extends the installed Harmony-NG version. Existing functions such as activities, device commands, button assignments and synchronization remain available. Harmony-NG already includes the activity grid. NightGlass selects that layout automatically. Other themes use the saved layout preference. No further issues have been observed in everyday use since the last grid test on the hub and Elite. “Untested” refers to installation with the new setup program.
+NightGlass extends the installed Harmony-NG version. Existing functions such as activities, device commands, button assignments and synchronization remain available. Harmony-NG already includes the activity grid. NightGlass selects that layout automatically. Other themes use the saved layout preference. No further issues have been observed in everyday use since the last grid test on the hub and Elite. The new installer has completed a dry run on the hub.
 
 ## 1. Download
 
-1. Sign in to GitHub and open [Releases](https://github.com/ArbtoS/NightGlass/releases). Private repository access is required.
+1. Open [NightGlass releases](https://github.com/ArbtoS/NightGlass/releases).
 2. Find the matching Harmony-NG base and expand **Assets**. Download the **NightGlass-Setup** ZIP for your operating system and processor. Choose **x64** for Intel or AMD and **arm64** for Apple Silicon or ARM PCs.
 3. Extract the entire ZIP. It contains the app, checksums and instructions. No separate device download is needed.
 

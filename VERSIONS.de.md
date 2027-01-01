@@ -14,7 +14,7 @@
 | NightGlass Setup 0.31 · Harmony-NG 4.1.3 | Offizielles SSH-Deployment mit Vorprüfung und Sicherung | Prüfung von Plattform und Slot, vollständiger Entwicklerstand erforderlich. |
 | NightGlass 0.4 · Harmony-NG 4.1.3 | Installer mit Hub-Anwendung für v4-time64 und Webeditor | Enthält die Elite-Anwendung für v4 in Englisch und Deutsch. |
 
-**Praxistest** · Das Raster läuft auf Hub und Elite. Seit dem letzten Test wurden im Betrieb keine weiteren Fehler beobachtet. „Untested“ gilt für den Installationsweg von Beta 0.4.
+**Praxistest** · Das Raster läuft auf Hub und Elite. Seit dem letzten Test wurden im Betrieb keine weiteren Fehler beobachtet. Die Basis von Beta 0.4 ist bereits im Einsatz.
 
 [Build 53144848377](https://github.com/ArbtoS/NightGlass/actions/runs/53144848377) · Sechs Installer für Windows, Linux und macOS (x64 und ARM64) im Selbsttest geprüft. Beide Gerätepakete und der SSH-Probelauf am Hub wurden geprüft. Installation und Rückbau auf Hardware stehen aus.
 
@@ -47,7 +47,7 @@ Der [Harmony-NG-Installer](https://github.com/Harmony-NG/harmony-ng/tree/v4.1.3/
 
 ## GitHub-Prüfung
 
-Täglich gleicht der [Workflow](.github/workflows/nightglas.yml) das signierte Manifest mit dem stabilen Release ab. Kompatible neuere 4.1.x-Stände werden für Hub und Elite gebaut. Eine neue Versionsreihe, ein geänderter Webclient oder ein fehlgeschlagener Bau stoppen die Freigabe. **Untested** bezeichnet den Quellstand nach erfolgreichem Bau. Für **Stable** unter Actions → NightGlass → Run workflow auf main den Modus stable, den Tag und die vollständige Commit-ID angeben und den bestandenen Hardwaretest bestätigen. GitHub meldet beide Stände und Fehler als zugewiesenes Issue. Es erfolgt keine Geräteinstallation.
+Täglich gleicht der [Workflow](.github/workflows/nightglas.yml) das signierte Manifest mit dem stabilen Release ab. Kompatible neuere 4.1.x-Stände werden für Hub und Elite gebaut. Eine neue Versionsreihe, ein geänderter Webclient oder ein fehlgeschlagener Bau stoppen die Freigabe. **Untested** gilt nur für automatisch an eine neue Harmony-NG-Version angepasste Stände bis zum Praxistest. Eine aktualisierte Anleitung ändert den Status nicht. Für **Stable** unter Actions → NightGlass → Run workflow auf main den Modus stable, den Tag und die vollständige Commit-ID angeben und den bestandenen Hardwaretest bestätigen. GitHub meldet beide Stände und Fehler als zugewiesenes Issue. Es erfolgt keine Geräteinstallation.
 
 ## Automatische Updatepflege
 

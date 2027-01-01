@@ -1,4 +1,4 @@
-"""Privates Pre-Release aus den sieben geprüften ZIPs eines einzelnen Build-Laufs."""
+"""Pre-Release aus den sieben geprüften ZIPs eines einzelnen Build-Laufs."""
 import hashlib
 import json
 import os
@@ -66,7 +66,7 @@ def collect(directory, run, mod, base):
 
 def publish(run, head, mod, base):
     """Erst nach Digestvergleich aller hochgeladenen Dateien den Entwurf freigeben."""
-    check(REPO=="ArbtoS/NightGlass" and api("")["private"], "private repository required")
+    check(REPO=="ArbtoS/NightGlass", "Unexpected repository")
     check(re.fullmatch("[0-9a-f]{40}",head) and re.fullmatch(r"\d+\.\d+\.\d+",base), "version")
     tag=f"nightglas-{mod}-hng-{base}"
     title=f"NightGlass {mod} · Harmony-NG {base} · Untested"
@@ -94,12 +94,3 @@ Commit {head}
         sp.run(["gh","release","edit",tag,"--draft=false","--prerelease","--latest=false"],check=True)
         check(api("/git/ref/tags/"+tag)["object"]["sha"]==head,"tag")
         print(url+"/releases/tag/"+tag)
-
-
-if __name__=="__main__":
-    # Nur der ausdrücklich freigegebene, vollständig getestete Workflow-Lauf.
-    run=53144848377
-    result=api(f"/actions/runs/{run}")
-    head="ae818a0cb8cd9f850400f11a0750cd5caf80f8dd"
-    check(result["head_sha"]==head and result["conclusion"]=="success" and result["head_branch"]=="main","build")
-    publish(run,head,"0.4","4.1.3")

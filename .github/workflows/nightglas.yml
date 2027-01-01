@@ -10,7 +10,7 @@ on:
         default: test
         description: Test / Test repair / Check upstream / Confirm hardware test
       tag:
-        description: Untested tag
+        description: Release tag
         required: false
       tested:
         description: Full tested commit (40 characters)
@@ -32,7 +32,7 @@ jobs:
     permissions:
       contents: read
       issues: read
-    if: github.event.repository.private && github.ref == 'refs/heads/main' && inputs.mode != 'stable'
+    if: github.repository == 'ArbtoS/NightGlass' && github.ref == 'refs/heads/main' && inputs.mode != 'stable'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -166,7 +166,7 @@ jobs:
       - if: inputs.mode != 'test' && inputs.mode != 'repair-test' && needs.updatepflege.outputs.draft == 'no'
         run: python3 .github/nightglas.py publish
   stable:
-    if: github.event.repository.private && github.ref == 'refs/heads/main' && inputs.mode == 'stable'
+    if: github.repository == 'ArbtoS/NightGlass' && github.ref == 'refs/heads/main' && inputs.mode == 'stable'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -199,7 +199,7 @@ jobs:
           EN: ${{ needs.elite.outputs.en }}
   report:
     needs: [scan, updatepflege, hub, elite, installers, publish, stable, review]
-    if: failure() && github.event.repository.private && github.ref == 'refs/heads/main' && inputs.mode != 'test' && inputs.mode != 'repair-test'
+    if: failure() && github.repository == 'ArbtoS/NightGlass' && github.ref == 'refs/heads/main' && inputs.mode != 'test' && inputs.mode != 'repair-test'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -211,7 +211,7 @@ jobs:
 
   monitor:
     needs: [scan, updatepflege, hub, elite, installers, publish, review, report]
-    if: always() && github.event.repository.private && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'scan')
+    if: always() && github.repository == 'ArbtoS/NightGlass' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'scan')
     runs-on: ubuntu-latest
     timeout-minutes: 4
     permissions:

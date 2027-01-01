@@ -1,4 +1,4 @@
-"""Prüft die signierte Basis, baut isoliert und veröffentlicht geprüfte Installationspakete im privaten Repository."""
+"""Prüft die signierte Basis, baut isoliert und veröffentlicht geprüfte Installationspakete im NightGlass-Repository."""
 import hashlib, io, json, os, re, subprocess as sp, sys, tarfile, tempfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -181,7 +181,7 @@ def pending(v):
     return any(item["title"]==review_title(v) for page in pages for item in page)
 
 def review():
-    """Nur den Besitzer informieren. Das Artefakt bleibt im privaten Lauf."""
+    """Bei öffentlichem Repository nur veröffentlichungsfähige Entwürfe melden."""
     v=os.environ["V"]
     version(v)
     title=review_title(v)
@@ -200,7 +200,7 @@ def stable():
     v=ref.split("-hng-")[-1]
     check(ref==tag(v) and re.fullmatch("[0-9a-f]{40}",head),"Release identity")
     r=gh("releases/tags/"+ref)
-    check(r["prerelease"] and not r["draft"] and r["name"]==f"NightGlass {MOD} · Harmony-NG {v} · Untested"
+    check(r["prerelease"] and not r["draft"] and r["name"] in (f"NightGlass {MOD} · Harmony-NG {v} · Untested", f"NightGlass Beta {MOD} · Harmony-NG {v}")
           and r["author"]["login"]=="github-actions[bot]" and "Commit "+head in r["body"]
           and gh("git/ref/tags/"+ref)["object"]["sha"]==head,"Tag or commit mismatch")
     gh("releases/"+str(r["id"]),"PATCH",prerelease=False,make_latest="legacy",
@@ -227,6 +227,6 @@ if __name__=="__main__":
         # Nur im isolierten, lesenden Build. Keine GitHub-Schreibrechte.
         finalize()
         sys.exit(0)
-    check(gh("")["private"] and os.environ["GITHUB_REF"]=="refs/heads/main","Private main only")
+    check(REPO=="ArbtoS/NightGlass" and os.environ["GITHUB_REF"]=="refs/heads/main","NightGlass main only")
     {"review":review,"test":test,"scan":scan,"hub":hub,"elite":elite,"publish":publish,"stable":stable,
      "failure":lambda:notify("Prüfung fehlgeschlagen")}[sys.argv[1]]()

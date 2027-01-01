@@ -25,7 +25,7 @@ permissions:
   contents: read
 jobs:
   ui:
-    if: github.event.repository.private && github.ref == 'refs/heads/main'
+    if: github.repository == 'ArbtoS/NightGlass' && github.ref == 'refs/heads/main'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -43,7 +43,7 @@ jobs:
           path: out/reference/*/remote_ui
           retention-days: 1
   devices:
-    if: github.event.repository.private && github.ref == 'refs/heads/main'
+    if: github.repository == 'ArbtoS/NightGlass' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
