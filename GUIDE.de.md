@@ -6,7 +6,9 @@
 
 ## 1. Referenz bauen
 
-Getestet auf Windows x64 mit PowerShell, Python 3.14.10 und ziglang 0.14.1. Öffne PowerShell im entpackten Projektordner. Verwende einen kurzen lokalen Pfad und eine neue Python-Umgebung außerhalb des Projekts. Internetzugriff wird für das Python-Paket und das Quellarchiv benötigt. Die Befehle setzen den Windows-Python-Launcher voraus.
+- Windows x64 mit PowerShell, OpenSSH und Python 3.14 mit dem Launcher `py`. Getestet mit Python 3.14.10 und ziglang 0.14.1.
+- PowerShell im entpackten Ordner mit `make.py` öffnen. Einen kurzen lokalen Pfad wählen.
+- Die Befehle erstellen eine eigene Python-Umgebung außerhalb des Projekts und laden die benötigten Dateien aus dem Internet.
 
 ```powershell
 $envDir = Join-Path $env:LOCALAPPDATA 'AI_Projekte\Python\NachtglasReference02'
@@ -24,7 +26,7 @@ Jeder erfolgreiche Lauf erzeugt unter `out/reference/de/` bzw. `out/reference/en
 
 ## 2. Belegung prüfen
 
-Das Gerät muss bereits [Harmony-NG für die Elite](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/REMOTE.md) mit funktionierendem USB-Ethernet, verifiziertem SSH-Zugang und gekoppeltem Hub verwenden. Die folgenden Beispiele nutzen den selbst eingerichteten SSH-Alias `harmony-remote` und das Windows-OpenSSH-Programm. Bestätige vorab die Geräteidentität. Halte die Sicherung privat. Nutze für jeden Versuch einen neuen Ordner.
+Die [Elite](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/REMOTE.md) über USB-Ethernet verbinden. `harmony-remote` steht für die eigene Elite. Einen SSH-Alias einrichten oder den Namen in allen Befehlen durch `Benutzer@Adresse` ersetzen. Geräteidentität und SSH-Fingerabdruck prüfen. Für jeden Versuch einen neuen privaten Sicherungsordner verwenden.
 
 ```powershell
 $backup = Join-Path $env:LOCALAPPDATA ("Nachtglas-Backup-" + (Get-Date -Format yyyyMMdd-HHmmss))

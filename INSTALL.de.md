@@ -4,15 +4,24 @@
 
 **Beta 0.23 · Harmony-NG 4.1.3 · Hub v4-time64 · Elite v4**
 
-Der Hub erhält den Editor und den Funkdienst für die Zuordnung. Die Elite erhält die passende Oberfläche und das Design. Beide Programme werden lokal aus dem Quellcode gebaut. Die [Update-Quelle](HUB.de.md) und die Signaturprüfung bleiben unverändert. Das Verfahren setzt bereits eingerichteten, autorisierten SSH-Zugang zu beiden Geräten voraus.
+NightGlass ergänzt den Hub um den Editor und die Elite um das Kachelraster. Die [Update-Quelle](HUB.de.md) bleibt unverändert.
 
-## 1. Voraussetzungen prüfen
+## 1. Was wird benötigt?
 
-- **Noch Logitech-Firmware installiert?** Hier anhalten. Zuerst die Anleitungen für [Hub](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/FIRST_INSTALL_HUB.md) und [Elite](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/FIRST_INSTALL_REMOTE.md) lesen. Die Originale beider Geräte separat sichern. Erst mit funktionierender Kopplung und Synchronisierung unter Harmony-NG 4.1.3 fortfahren. Für andere Versionen ist dieser Ablauf ungeprüft.
-- **Bereits ein älteres NightGlass installiert?** Den [Versionswechsel](BUILD.de.md#frühere-teststände) prüfen. Diese Anleitung geht von unveränderten Harmony-NG-Dateien aus.
-- **Quellpaket** mit Leserechten im privaten Repository über **Code → Download ZIP** beziehen. Den Commit notieren und dasselbe Archiv unter Linux und Windows frisch entpacken. In beiden Fenstern muss der aktuelle Ordner unter anderem `build_hub.py`, `make.py` und `theme/` enthalten. Ohne Repository-Zugriff ist eine vom Betreiber freigegebene Kopie erforderlich.
-- **Hub** unter Linux x86-64 mit Bash, Python 3.13, OpenSSH, curl und xz vorbereiten. **Elite** unter Windows x64 mit PowerShell, Python 3.14 mit Launcher, OpenSSH und USB-Datenkabel vorbereiten. Beide Rechner benötigen Internetzugang für den Build.
-- `harmony-hub` und `harmony-remote` sind Platzhalter für die eigenen SSH-Ziele. Unter Linux den Hub im eigenen Netzwerk und unter Windows die Elite über USB-Ethernet verwenden. Die jeweiligen Aliasse in der SSH-Konfiguration hinterlegen oder in allen SSH- und SCP-Befehlen durch das passende `Benutzer@Adresse` ersetzen. Die Geräteidentität und den SSH-Fingerabdruck vorab prüfen.
+- Harmony Hub und Elite mit **Harmony-NG 4.1.3**. Beide Geräte müssen gekoppelt sein und sich synchronisieren lassen.
+- Internetzugang, ein USB-Datenkabel für die Elite und Zugriff auf beide Geräte per SSH.
+- Das NightGlass-Quellpaket aus **Code → Download ZIP** im privaten Repository oder eine freigegebene Kopie.
+
+**Reicht ein PC?** Der geprüfte Ablauf verwendet Windows für die Elite und Linux für den Hub. Linux kann auf einem separaten Rechner oder in einer virtuellen Maschine laufen. Auch [WSL unter Windows](https://learn.microsoft.com/de-de/windows/wsl/install) kommt dafür infrage. Der vollständige Ablauf mit WSL ist noch ungetestet.
+
+Das gleiche ZIP einmal unter Windows und einmal unter Linux entpacken. Die passenden Werkzeuge und Befehle stehen in den jeweiligen Geräteanleitungen.
+
+<details>
+<summary>Noch Logitech-Firmware oder eine ältere NightGlass-Version installiert?</summary>
+
+Bei Logitech-Firmware zuerst die Originale sichern und die Ersteinrichtung für [Hub](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/FIRST_INSTALL_HUB.md) und [Elite](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/FIRST_INSTALL_REMOTE.md) lesen. Für frühere NightGlass-Versionen gilt der [Versionswechsel](BUILD.de.md#frühere-teststände). Diese Anleitung setzt unveränderte Harmony-NG-Dateien der Version 4.1.3 voraus.
+
+</details>
 
 ## 2. Sichern und bauen
 

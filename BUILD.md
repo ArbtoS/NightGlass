@@ -2,7 +2,13 @@
 
 # Hub developer guide
 
-Only Harmony-NG 4.1.3 on v4-time64. Use Linux x86-64 with Bash, Python 3.13, OpenSSH, curl and xz. Start in the extracted project. Verify the `harmony-hub` SSH alias with administrative access. Privately export your configuration, credentials and icons. Keep recovery access available. Stop for active activities, updates, insufficient space or checksum mismatches. Run each line separately and compare backup hashes with the original before building.
+## Preparation
+
+- Linux x86-64 with Bash, Python 3.13, OpenSSH, curl and xz.
+- Open Bash in the extracted folder containing `build_hub.py`.
+- `harmony-hub` stands for the hub on your network. Configure an SSH alias or replace it with `user@address` in every command. Verify the device identity and SSH fingerprint. Administrative access is required.
+
+Only for a v4-time64 hub running Harmony-NG 4.1.3. Back up the configuration, icons and credentials privately. Keep recovery access available. Stop for active activities, updates, insufficient space or checksum mismatches. Run each line separately.
 
 ## 1. Back up and build
 

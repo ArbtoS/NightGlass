@@ -6,7 +6,9 @@
 
 ## 1. Build the reference
 
-Tested on Windows x64 with PowerShell, Python 3.14.10 and ziglang 0.14.1. Open PowerShell in the extracted project directory. Use a short path and a fresh environment outside the project. Network access is required for the Python package and source archive. These commands assume the Windows Python launcher.
+- Windows x64 with PowerShell, OpenSSH and Python 3.14 with the `py` launcher. Tested with Python 3.14.10 and ziglang 0.14.1.
+- Open PowerShell in the extracted folder containing `make.py`. Use a short local path.
+- The commands create a separate Python environment outside the project and download the required files from the internet.
 
 ```powershell
 $envDir = Join-Path $env:LOCALAPPDATA 'AI_Projekte\Python\NachtglasReference02'
@@ -24,7 +26,7 @@ Successful builds write `remote_ui`, `remote_ui.sha256`, `Nachtglas.patch` and `
 
 ## 2. Check the mapping
 
-Start with [Harmony-NG on the Elite](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/REMOTE.md), working USB Ethernet, verified SSH access and a paired hub. Examples assume a configured `harmony-remote` SSH alias and Windows OpenSSH. Verify the target identity first. Keep backups private. Use a fresh directory for each attempt.
+Connect the [Elite](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/REMOTE.md) over USB Ethernet. Set up `harmony-remote` as an SSH alias for the Elite or replace it with `user@address` in every command. Check the device identity and SSH fingerprint. Use a fresh private backup directory for each attempt.
 
 ```powershell
 $backup = Join-Path $env:LOCALAPPDATA ("Nachtglas-Backup-" + (Get-Date -Format yyyyMMdd-HHmmss))
