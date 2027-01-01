@@ -1,8 +1,10 @@
-[English](BUILD.md) · [Deutsch](BUILD.de.md) · [NightGlass](README.md)
+[English](BUILD.md) · [Deutsch](BUILD.de.md) · [NightGlass](README.md) · [Step-by-step local installation](INSTALL.md)
 
 # Hub developer guide
 
 Only Harmony-NG 4.1.3 on v4-time64. Use Linux x86-64 with Bash, Python 3.13, OpenSSH, curl and xz. Start in the extracted project. Verify the `harmony-hub` SSH alias with administrative access. Privately export your configuration, credentials and icons. Keep recovery access available. Stop for active activities, updates, insufficient space or checksum mismatches. Run each line separately and compare backup hashes with the original before building.
+
+## 1. Back up and build
 
 ```bash
 set -eu
@@ -12,12 +14,24 @@ ssh harmony-hub 'cd /data/harmony && cat VERSION platform && df -k /data && sha2
 scp -O harmony-hub:/data/harmony/bin/hub_rf backup/
 scp -O harmony-hub:/data/harmony/www/app/index.html.gz backup/
 sha256sum backup/*
+```
+
+Compare both SHA-256 hashes with the originals. Proceed only if both match.
+
+```bash
 curl --fail -L https://toolchains.bootlin.com/downloads/releases/toolchains/mips32/tarballs/mips32--uclibc--stable-2026.08-1.tar.xz -o tc.xz
 echo "bc4529aec62251d2dc59215944354b571dd8a66c4cfb17a552663f50a6d9e290  tc.xz" | sha256sum -c -
 tar xJf tc.xz --strip-components=1 -C tc
 python3 build_hub.py tc/bin/mips-linux-gcc backup/index.html.gz
 cp hub.sh out/hub/
 (cd out/hub && sha256sum hub.sh hub_rf index.html.gz nightglas-023.js.gz > SHA256SUMS)
+```
+
+## 2. Install on the hub
+
+Complete the [Elite backup](GUIDE.md#2-check-the-mapping) first. The last command changes the hub.
+
+```bash
 ssh harmony-hub 'umask 077 && mkdir /tmp/nightglas-02'
 scp -O out/hub/{SHA256SUMS,hub.sh,hub_rf,index.html.gz,nightglas-023.js.gz} harmony-hub:/tmp/nightglas-02/
 ssh harmony-hub 'cd /tmp/nightglas-02 && sha256sum -c SHA256SUMS && sh -n hub.sh && sh hub.sh install'

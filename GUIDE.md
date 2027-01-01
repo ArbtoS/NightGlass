@@ -1,4 +1,4 @@
-[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlass](README.md)
+[English](GUIDE.md) · [Deutsch](GUIDE.de.md) · [NightGlass](README.md) · [Step-by-step local installation](INSTALL.md)
 
 # From source to the Elite
 
@@ -39,7 +39,10 @@ foreach ($file in 'remote_ui','remote_settings.conf','remote_rf_config.json') {
 ```
 
 Match all three hashes to the Elite. Proceed only on platform v4, version 4.1.3, with matching files, at least 4096 KiB free and a working recovery path. Back up the hub configuration and custom icons before editing.
+
 ## 3. Theme and test
+
+Continue only after the [hub](BUILD.md#2-install-on-the-hub) reports `ACTIVE`. For the German build, select `out/reference/de` below.
 
 Install the [theme](https://github.com/Harmony-NG/harmony-ng/blob/v4.1.3/docs/REMOTE_THEMES.md) from the generated package. If the destination already exists, back it up and inspect it first. These commands stop at an existing directory. Run blocks individually and stop on every error. Disable concurrent updates, USB watchers and synchronization.
 
@@ -63,7 +66,7 @@ if ($LASTEXITCODE) { throw 'SCP' }
 ssh harmony-remote 'cd /tmp/nachtglas-usb && sha256sum ui apply.sh && sh -n apply.sh'
 ```
 
-Verify slot=1, theme=nachtglas and both hashes.
+Match the slot number to the selected Elite on the hub. The internal ID remains `theme=nachtglas`. Verify both hashes.
 
 ```powershell
 ssh harmony-remote 'cd /tmp/nachtglas-usb && chmod 700 ui && timeout 15 ./ui --check && timeout 25 ./ui --nachtglas-test > frames && wc -c frames'
@@ -81,7 +84,11 @@ $old = (Get-FileHash "$backup/remote_ui").Hash.ToLowerInvariant()
 $new = (Get-FileHash "$dir/remote_ui").Hash.ToLowerInvariant()
 $proc = ssh harmony-remote 'pidof remote_ui'
 if ($LASTEXITCODE -or "$proc" -notmatch '^[0-9]+$' -or $old -eq $new) { throw 'Check state' }
-ssh harmony-remote "cd /tmp/nachtglas-usb && sh apply.sh $old $new $proc && cat result"
+ssh harmony-remote "cd /tmp/nachtglas-usb && test ! -e result && sh apply.sh $old $new $proc"
+$applyExit = $LASTEXITCODE
+$result = ssh harmony-remote 'cat /tmp/nachtglas-usb/result'
+if ($LASTEXITCODE -or !(($applyExit -eq 0 -and $result -eq 'OK') -or ($applyExit -eq 1 -and $result -eq 'ROLLBACK'))) { throw 'Check result and remote_ui.log' }
+$result
 ssh harmony-remote 'sha256sum /data/remote_ui /proc/$(pidof remote_ui)/exe'
 ```
 

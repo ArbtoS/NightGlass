@@ -15,6 +15,8 @@ Ich wollte auf meiner Harmony Elite durch Räume und Geräte genauso flüssig wi
 
 Vor Änderungen unter **Einstellungen → Sicherung** die Konfiguration herunterladen und die Originaldateien beider Geräte separat sichern.
 
+**[Lokale Installation Schritt für Schritt](INSTALL.de.md)** · Sicherung, Build, Installation auf Hub und Elite, Funktionstest und Rückbau.
+
 ## Bedienung der installierten Testversion
 
 Auf der Elite das Design **NightGlass** auswählen. In der Hub-Weboberfläche **Einstellungen → Fernbedienungen → Harmony Elite** öffnen. Unter **Startbildschirm-Layout** den Eintrag **NightGlass** auswählen. Alternativ die Schaltfläche **NightGlass** links unten auf einer beliebigen Seite verwenden.

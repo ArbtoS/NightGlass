@@ -1,8 +1,10 @@
-[English](BUILD.md) · [Deutsch](BUILD.de.md) · [NightGlass](README.de.md)
+[English](BUILD.md) · [Deutsch](BUILD.de.md) · [NightGlass](README.de.md) · [Lokale Installation Schritt für Schritt](INSTALL.de.md)
 
 # Entwickleranleitung für den Hub
 
 Nur Harmony-NG 4.1.3, Plattform v4-time64. Verwende Linux x86-64 mit Bash, Python 3.13, OpenSSH, curl und xz. Starte im entpackten Projekt. Prüfe den SSH-Alias `harmony-hub` mit Administratorzugang. Sichere vorher Hub-Konfiguration, Symbole und Zugangsdaten privat. Halte den Wiederherstellungszugang bereit. Stoppe bei laufenden Aktivitäten, anderen Updates, fehlendem Speicher oder abweichenden Prüfsummen. Führe die Zeilen einzeln aus und vergleiche die Sicherung mit dem Original vor dem Build.
+
+## 1. Sichern und bauen
 
 ```bash
 set -eu
@@ -12,12 +14,24 @@ ssh harmony-hub 'cd /data/harmony && cat VERSION platform && df -k /data && sha2
 scp -O harmony-hub:/data/harmony/bin/hub_rf backup/
 scp -O harmony-hub:/data/harmony/www/app/index.html.gz backup/
 sha256sum backup/*
+```
+
+Die beiden SHA-256-Werte mit den Originalen vergleichen. Nur bei Übereinstimmung fortfahren.
+
+```bash
 curl --fail -L https://toolchains.bootlin.com/downloads/releases/toolchains/mips32/tarballs/mips32--uclibc--stable-2026.08-1.tar.xz -o tc.xz
 echo "bc4529aec62251d2dc59215944354b571dd8a66c4cfb17a552663f50a6d9e290  tc.xz" | sha256sum -c -
 tar xJf tc.xz --strip-components=1 -C tc
 python3 build_hub.py tc/bin/mips-linux-gcc backup/index.html.gz
 cp hub.sh out/hub/
 (cd out/hub && sha256sum hub.sh hub_rf index.html.gz nightglas-023.js.gz > SHA256SUMS)
+```
+
+## 2. Hub installieren
+
+Erst nach erfolgreicher [Sicherung der Elite](GUIDE.de.md#2-belegung-prüfen) fortfahren. Der letzte Befehl ändert den Hub.
+
+```bash
 ssh harmony-hub 'umask 077 && mkdir /tmp/nightglas-02'
 scp -O out/hub/{SHA256SUMS,hub.sh,hub_rf,index.html.gz,nightglas-023.js.gz} harmony-hub:/tmp/nightglas-02/
 ssh harmony-hub 'cd /tmp/nightglas-02 && sha256sum -c SHA256SUMS && sh -n hub.sh && sh hub.sh install'

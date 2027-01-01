@@ -15,6 +15,8 @@ I wanted to swipe through rooms and devices on my Harmony Elite as smoothly as I
 
 Before making changes, download the configuration under **Settings → Backup** and separately back up the original files on both devices.
 
+**[Step-by-step local installation](INSTALL.md)** · Backups, builds, hub and Elite installation, functional checks and recovery.
+
 ## Using the installed test build
 
 Select **NightGlass** on the Elite. Open **Settings → Remotes → Harmony Elite** in the hub web interface. Select **NightGlass** below **Home screen layout**. Alternatively, use the **NightGlass** button at the bottom left of any page.
