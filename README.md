@@ -53,9 +53,15 @@ NightGlass extends the installed Harmony-NG version. Existing functions such as 
 
 [Hub and web interface](BUILD.md) · [Elite](GUIDE.md) · [Versions](VERSIONS.md)
 
-## Credits and licenses
+## Acknowledgements
 
-Thanks to [iranl and the Harmony-NG team](https://github.com/Harmony-NG/harmony-ng) for the technical foundation. NightGlass is an independent project by ArbtoS.
+NightGlass is an independent project by **ArbtoS**. ArbtoS designed the room and device grid, defined its appearance and tested it on the hub and Elite.
+
+Thank you to **iranl**, the [Harmony-NG team](https://github.com/Harmony-NG/harmony-ng) and all [contributors](https://github.com/Harmony-NG/harmony-ng/graphs/contributors) for the web interface, radio synchronization and deployment tools.
+
+## Sources and licenses
+
+**Developed with [OpenAI Codex](https://openai.com/codex/)** · Codex assisted with the grid and web editor, desktop installers, automated tests and bilingual documentation. NightGlass runs without an OpenAI account. [Terms of use](https://openai.com/policies/eu-terms-of-use/) · Desktop version 26.1218.14179.0 was used during beta 0.4 development.
 
 [Software · PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) · [Documentation and icons · CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en) · [License information including Harmony-NG](LICENSE.md)
 
@@ -116,8 +122,14 @@ NightGlass ergänzt die installierte Harmony-NG-Version. Die vorhandenen Funktio
 
 [Hub und Weboberfläche](BUILD.de.md) · [Elite](GUIDE.de.md) · [Versionsstände](VERSIONS.de.md)
 
+## Danksagung
+
+NightGlass ist ein unabhängiges Projekt von **ArbtoS**. Die Idee für das Raum- und Geräteraster, die Gestaltungsvorgaben und die Praxistests auf Hub und Elite stammen von ArbtoS.
+
+Vielen Dank an **iranl**, das [Harmony-NG-Team](https://github.com/Harmony-NG/harmony-ng) und alle [Mitwirkenden](https://github.com/Harmony-NG/harmony-ng/graphs/contributors) für die Weboberfläche, die Funkübertragung und die Installationswerkzeuge.
+
 ## Quellen und Lizenzen
 
-Dank an [iranl und das Harmony-NG-Team](https://github.com/Harmony-NG/harmony-ng) für die technische Grundlage. NightGlass ist ein unabhängiges Projekt von ArbtoS.
+**Entwicklung mit [OpenAI Codex](https://openai.com/codex/)** · Codex unterstützte die Umsetzung des Rasters und des Webeditors, die Entwicklung der Installer, die automatisierten Tests und die zweisprachige Dokumentation. Für den Betrieb von NightGlass ist kein OpenAI-Zugang erforderlich. [Nutzungsbedingungen](https://openai.com/policies/eu-terms-of-use/) · Bei der Arbeit an Beta 0.4 verwendete Desktop-Version 26.1218.14179.0.
 
 [Software · PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) · [Dokumentation und Symbole · CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.de) · [Lizenzübersicht einschließlich Harmony-NG](LICENSE.md)
