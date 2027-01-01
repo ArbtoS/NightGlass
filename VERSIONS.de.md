@@ -14,6 +14,8 @@
 
 [Setup bauen und prüfen](setup/README.de.md)
 
+[Build 53140909612](https://github.com/ArbtoS/NightGlass/actions/runs/53140909612) · Beide x64-Pakete in Deutsch und Englisch verdeckt gestartet, Archive und Programmprüfsummen geprüft. Das Windows-Paket startete zusätzlich lokal. Hub 4.1.3 über manuelle Adresse geprüft und Sicherung zurückgelesen. Die automatische Suche fand diesen Hub nicht. Elite und Gerätewechsel mit Testdaten geprüft. Die USB-Prüfung an der Elite und der Linux-Gerätetest stehen aus.
+
 ## So funktioniert die Auswahl
 
 Wähle NightGlass direkt im Theme-Menü. Die normale Startansicht bleibt gespeichert. NightGlass nutzt automatisch das Aktivitätenraster, außer wenn die Navigationstasten eine Liste erzwingen. Ein anderes Theme stellt die normale Darstellung wieder her. Beim Zurückwechseln stehen die gespeicherten Zuordnungen wieder bereit. Der Editor bleibt unabhängig vom Theme verfügbar.

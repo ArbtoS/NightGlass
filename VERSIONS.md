@@ -14,6 +14,8 @@
 
 [Build and test Setup](setup/README.md)
 
+[Build 53140909612](https://github.com/ArbtoS/NightGlass/actions/runs/53140909612) · Both x64 packages started in German and English with hidden windows. Archive and executable checksums verified. Windows package also started locally. A manually entered hub running 4.1.3 passed the backup round trip. Discovery did not find that hub. Elite and device changes used simulated data. Physical Elite USB and Linux hardware checks are pending.
+
 ## Selecting a theme
 
 Select NightGlass in the theme menu. It uses the activity grid automatically unless navigation keys lock the list. Your saved layout remains unchanged. Another theme restores normal navigation. Return to NightGlass to reuse the mapping. The web editor remains available.
