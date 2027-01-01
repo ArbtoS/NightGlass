@@ -36,20 +36,29 @@ cp "$root/out/hub/nightglas-023.js.gz" "$dest/Hub/www/app/assets/"
 export TOOLCHAIN_VER=2017.05
 build/build_busybox.sh arm
 cp remote/bin/busybox_stock remote/bin/busybox
-build/compile_all.sh remote
+# Die NightGlass-Oberfläche wurde bereits separat mit Zig gebaut. Hier nur die
+# v4-Hilfsprogramme und mitgelieferten Designs aus compile_all.sh erzeugen.
+arm="$PWD/build/toolchains/armv5-eabi--uclibc--stable/bin/arm-buildroot-linux-uclibcgnueabi-gcc"
+sed -n '/^platform_of() {/,/^}/p' build/compile_all.sh > build/platform-check.sh
+source build/platform-check.sh
+platform_of "$arm" > remote/bin/platform
+"$arm" -static -Os -s -ffunction-sections -fdata-sections -Wl,--gc-sections -Ipayload/source payload/source/remote_text_support/remote_bidi_v1.c -o remote/bin/remote_bidi_v1
+"$arm" -static -Os -s -Wall payload/source/remote_sync.c -o remote/bin/remote_sync
+cc -Os -Ipayload/source tools/hebrew/export_font.c -o build/output/export_font
+build/output/export_font remote/bin/remote_fonts_v1.bin
+python3 tools/remote_render/build_theme.py
+mkdir -p remote/bin/themes
+for theme in build/tmp/remote-themes/*/; do
+  if [[ ! -f "$theme/manifest.json" ]] || grep -q '"bundled": *true' "$theme/manifest.json"; then
+    cp -R "$theme" remote/bin/themes/
+  fi
+done
 test "$(cat remote/bin/platform)" = v4
 cp remote/bin/{platform,remote_sync,remote_bidi_v1,remote_fonts_v1.bin,busybox,busybox_stock} "$dest/Elite/bin/"
 cp -r remote/bin/themes "$dest/Elite/bin/"
-cp -r "$root/theme" "$dest/Elite/bin/themes/nachtglas"
+mkdir -p "$dest/Elite/bin/themes/nachtglas"
+cp "$root/theme/"{theme,manifest}.json "$dest/Elite/bin/themes/nachtglas/"
 cp remote/{rcS.local,init.sh,remote_watchdog.sh,safe_reboot.sh,factory_reset.sh} "$dest/Elite/"
 for role in Hub Elite; do
   cp VERSION LICENSE "$dest/$role/"
 done
-# Die geprüften UI-Builds stammen aus dem Windows-Job.
-for lang in en de; do
-  cp "$root/ui/$lang/remote_ui" "$dest/Elite/bin/remote_ui.$lang"
-done
-cp "$dest/Elite/bin/remote_ui.en" "$dest/Elite/bin/remote_ui"
-cd "$dest"
-find Hub Elite -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
-sha256sum --quiet -c SHA256SUMS

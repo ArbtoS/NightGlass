@@ -2,9 +2,9 @@
 
 # Desktop-Assistent bauen
 
-Beta 0.31 · Harmony-NG 4.1.3 · [Bedienung](../INSTALL.de.md)
+Beta 0.4 · [Bedienung](../INSTALL.de.md)
 
-[GitHub Actions](../.github/workflows/setup.yml) erstellt beide x64-Varianten bei Änderungen an Setup und Anleitung sowie auf manuellen Start. Die privaten ZIP-Dateien stehen 30 Tage als Artefakte bereit. Danach bei Bedarf **Run workflow** wählen. Es erfolgt keine Geräteinstallation. Die getrennte Firmwareprüfung bleibt auf Mod 0.23.
+[GitHub Actions](../.github/workflows/setup.yml) baut die Elite-Oberflächen, die SSH-Anwendungspakete für beide Geräte und die Installer für Windows, Linux und macOS auf x64 und ARM64. Die privaten Artefakte bleiben 30 Tage verfügbar. Für einen lokalen Build zuerst das passende Geräteartefakt nach `out/devices` entpacken. Ein Build installiert nichts auf Geräten.
 
 Lokal mit Python 3.14 in einer virtuellen Umgebung außerhalb des Projekts aus einem frischen Checkout bauen. Unter Linux werden zusätzlich squashfs-tools, Xvfb und xauth benötigt.
 

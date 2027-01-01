@@ -1,5 +1,5 @@
 """Zweisprachiger Setup-Assistent. Gerätezugriffe laufen außerhalb des Tk-Hauptthreads."""
-import locale
+import payload
 import os
 from pathlib import Path
 import queue
@@ -12,9 +12,9 @@ import deployment as deploy
 from tkinter import messagebox
 
 BG, PANEL, TEXT, MUTED, BLUE = "#09121e", "#122337", "#f4f8ff", "#b9cee2", "#6bdcff"
-LANG = "de" if (locale.getlocale()[0] or "").lower().startswith("de") else "en"
+LANG = "en"
 ERRORS = {
-    "bundle": ("Kein vollständiger NightGlass-Entwicklerstand 0.23 für dieses Gerät. Ordner prüfen.", "Not a complete NightGlass 0.23 developer build for this device. Check the folder."),
+    "bundle": ("Gerätepaket fehlerhaft. Setup erneut herunterladen.", "Device package invalid. Download Setup again."),
     "platform": ("Plattform oder Basis passt nicht. Kein Systemwechsel möglich.", "Platform or base mismatch. No system migration supported."),
     "tools": ("Harmony-NG-Werkzeuge nicht verifiziert.", "Harmony-NG tools could not be verified."),
     "preflight": ("Harmony-NG hat die Vorprüfung abgebrochen. Speicher und Verbindung prüfen.", "Harmony-NG preflight failed. Check free space and connection."),
@@ -108,8 +108,8 @@ class Setup:
                      "Private ZIP per device. Hub excludes passwords and keys. Elite includes settings and mapping only. No firmware backup."),9,color=MUTED,span=2)
         button(view,t("ZIP prüfen","Verify ZIP"),self.verify,10,1)
         label(view,t("3   NightGlass installieren","3   Install NightGlass"),11,size=12)
-        label(view,t("Vollständiger Entwicklerstand erforderlich. Vor der Installation wird automatisch gesichert.",
-                     "Requires a complete developer build. A backup is created before deployment."),12,color=MUTED,span=2)
+        label(view,t("Beide Gerätepakete sind enthalten. Vor der Installation wird automatisch gesichert.",
+                     "Both device packages are included. A backup is created before deployment."),12,color=MUTED,span=2)
         actions=tk.Frame(view,bg=BG)
         actions.grid(row=13,column=0,columnspan=2,sticky="w")
         self.installers={}
@@ -175,7 +175,7 @@ class Setup:
         self.run(hw.discover,found)
 
     def choose(self):
-        name=filedialog.askopenfilename()
+        name=filedialog.askopenfilename(title=self.t("SSH-Schlüssel auswählen","Select SSH key"))
         if name:
             self.key.set(name)
 
@@ -188,32 +188,29 @@ class Setup:
         self.run(lambda:hw.probe(*args),checked)
 
     def save(self,r):
-        folder=filedialog.askdirectory(mustexist=True)
+        folder=filedialog.askdirectory(mustexist=True,title=self.t("Sicherungsordner auswählen","Choose backup folder"))
         if folder:
             args=r,self.targets[r].get(),self.key.get(),self.verified.pop(r),folder
             self.run(lambda:hw.backup(*args),lambda p:self.t("ZIP gespeichert und geprüft · ","ZIP saved and verified · ")+p.name)
 
     def install(self,r):
         """Erst nach Prüfung und sichtbarer Bestätigung des konkreten Geräts starten."""
-        folder=filedialog.askdirectory(mustexist=True,title=self.t("NightGlass-Entwicklerpaket · ","NightGlass developer bundle · ")+r)
-        if not folder:
-            return
         save=filedialog.askdirectory(mustexist=True,title=self.t("Privaten Sicherungsordner auswählen","Choose private backup folder"))
         if not save:
             return
         host=self.targets[r].get()
         info=self.verified[r]
-        details=f"{r} · {host}\n{info}\n{folder}\n\n"
-        warning=self.t("Nur eigene oder vertrauenswürdige vollständige Pakete verwenden. Harmony-NG aktualisiert auch Dienste und Startdateien. Ein Neustart ist möglich. Aktivitäten und Updates beenden. Stromversorgung und Verbindung halten. Jetzt sichern und installieren?",
-                       "Use only complete builds you own or trust. Harmony-NG also updates services and startup files. A restart is possible. End activities and updates. Keep power and connection available. Back up and install now?")
+        details=f"{r} · {host}\n{info}\nNightGlass {hw.VERSION} · {self.lang.upper()}\n\n"
+        warning=self.t("Harmony-NG aktualisiert auch Dienste und Startdateien. Ein Neustart ist möglich. Aktivitäten und Updates beenden. Stromversorgung und Verbindung halten. Jetzt sichern und installieren?",
+                       "Harmony-NG also updates services and startup files. A restart is possible. End activities and updates. Keep power and connection available. Back up and install now?")
         if not messagebox.askyesno("NightGlass",details+warning,default="no",icon="warning"):
             return
-        args=r,host,self.key.get(),self.verified.pop(r),Path(folder),Path(save)
-        self.run(lambda:deploy.install(*args),lambda p:r+self.t(" · Programm geprüft. Sicherung: "," · Program verified. Backup: ")+p.name)
+        args=r,host,self.key.get(),self.verified.pop(r),self.lang,Path(save)
+        self.run(lambda:payload.install(*args),lambda p:r+self.t(" · Programm geprüft. Sicherung: "," · Program verified. Backup: ")+p.name)
         self.feedback.config(text=self.t("Vorprüfung, Sicherung und Installation laufen. Verbindung halten.","Checking, backing up and installing. Keep connected."))
 
     def verify(self):
-        name=filedialog.askopenfilename(filetypes=[("ZIP","*.zip")])
+        name=filedialog.askopenfilename(title=self.t("Sicherung prüfen","Verify backup"),filetypes=[("ZIP","*.zip")])
         if name:
             self.run(lambda:hw.verify(name),lambda r:r+self.t(" · ZIP geprüft. "," · ZIP verified. ")+(
                 self.t("hub.json entpacken und am ursprünglichen Hub unter Einstellungen → Sicherung → Wiederherstellen auswählen.",
@@ -227,6 +224,7 @@ if __name__=="__main__":
     if "--smoke" in sys.argv:
         root.withdraw()
         deploy.test_tools()
+        payload.test_packages()
         Setup.search=lambda self:None
         app=Setup(root)
         for _ in range(2):

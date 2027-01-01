@@ -430,7 +430,7 @@ entry.style.cssText="display:flex;align-items:center;justify-content:space-betwe
 const arrow=document.createElement("span");arrow.textContent="›";arrow.setAttribute("aria-hidden","true");arrow.style.cssText="font-size:24px;opacity:.65";entry.append(arrow);
 entry.onclick=()=>launch.click();
 // Die Basis wird bei der Erstellung aus dem Harmony-NG-Quelltag übernommen.
-const version="NightGlass · β 0.23",base="Harmony-NG @HARMONY_BASE@";
+const version="NightGlass · β 0.4",base="Harmony-NG @HARMONY_BASE@";
 launch.textContent=version;
 const badge=document.createElement("span");badge.textContent=" · "+base;launch.append(badge);
 launch.style.cssText="margin-right:auto;min-height:48px;flex-shrink:0;background:#082339;color:#acf4ff;border:1px solid #4386a8;border-radius:22px;padding:10px 16px;cursor:pointer";

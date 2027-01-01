@@ -13,7 +13,7 @@ import time
 import zipfile
 
 BASE = "4.1.3"
-VERSION = "0.31"
+VERSION = "0.4"
 SERVICE = "_harmony-ng._tcp.local."
 USB_REMOTE = "192.168.2.1"
 TIMEOUT = 25  # Sekunden pro SSH-Aufruf
