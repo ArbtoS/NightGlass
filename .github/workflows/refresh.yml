@@ -1,0 +1,40 @@
+name: Refresh NightGlass downloads
+on:
+  workflow_run:
+    workflows: ["NightGlass Setup"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Successful NightGlass Setup run ID on main
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: nightglass-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: >-
+      github.event.repository.private && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 .github/refresh_downloads.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_ID: ${{ inputs.build || github.event.workflow_run.id }}
