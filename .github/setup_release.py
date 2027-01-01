@@ -85,6 +85,16 @@ Commit {head}
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
         hashes=collect(folder,run,mod,base)
+        from third_party import package
+        source=package(folder,mod,base)
+        sums=folder/"SHA256SUMS.txt"
+        del hashes[sums.name]
+        for item in (source,Path("INSTALL.md"),Path("INSTALL.de.md")):
+            if item!=source:
+                (folder/item.name).write_bytes(item.read_bytes())
+            hashes[item.name]=hashlib.sha256(item.read_bytes()).hexdigest()
+        sums.write_text("".join(f"{h}  {n}\n" for n,h in sorted(hashes.items())),encoding="utf8")
+        hashes[sums.name]=hashlib.sha256(sums.read_bytes()).hexdigest()
         sp.run(["gh","release","create",tag,"--target",head,"--draft","--prerelease","--title",title,
                 "--notes",notes,*map(str,sorted(folder.iterdir()))],check=True)
         release=next(r for r in api("/releases?per_page=100") if r["tag_name"]==tag and r["draft"])

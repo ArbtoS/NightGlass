@@ -99,7 +99,7 @@ def main():
         sp.run(["git","diff","--exit-code","--name-only",first,last,"--",*paths],check=True)
     match=re.search(r"\[Build\]\(https://github.com/ArbtoS/NightGlass/actions/runs/(\d+)\)",release["body"])
     check(match is not None,"Build link")
-    if run<=int(match[1]):
+    if run<int(match[1]):
         print("Already current or superseded")
         return
     with tempfile.TemporaryDirectory() as tmp:
@@ -112,8 +112,9 @@ def main():
                 for guide in GUIDES:
                     check(z.read(guide).replace(b"\r\n",b"\n")==Path(guide).read_bytes(),p.name+" "+guide)
         previous={a["name"]:a["digest"] for a in release["assets"]}
-        if all(previous.get(n)=="sha256:"+hashes[n] for n in files):
-            return
+        from third_party import package
+        source=package(folder,mod,base)
+        files[source.name]=source
         files.update({g:Path(g) for g in GUIDES})
         device=f"NightGlass-Devices-{mod}-HNG-{base}.zip"
         check(re.fullmatch("sha256:[0-9a-f]{64}",previous[device]),"Missing device digest")
@@ -121,6 +122,8 @@ def main():
         checks[device]=previous[device].split(":")[1]
         files[SUMS]=folder/SUMS
         files[SUMS].write_text("".join(f"{h}  {n}\n" for n,h in sorted(checks.items())))
+        if all(previous.get(n)=="sha256:"+hashlib.sha256(f.read_bytes()).hexdigest() for n,f in files.items()):
+            return
         body=release["body"].replace(match[0],f"[Build](https://github.com/{REPO}/actions/runs/{run})")
         body=re.sub(r"(?m)^Installer commit .*\n?", "",body).rstrip()+f"\n\nInstaller commit {head}"
         swap(release,files,body)

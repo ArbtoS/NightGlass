@@ -61,6 +61,8 @@ Thank you to **iranl**, the [Harmony-NG team](https://github.com/Harmony-NG/harm
 
 ## Sources and licenses
 
+**NightGlass-ThirdParty** under [Releases](https://github.com/ArbtoS/NightGlass/releases) contains third-party source archives and license texts. Only the matching **NightGlass-Setup** is needed for installation.
+
 **Developed with support from [OpenAI Codex](https://openai.com/codex/)**
 
 [Software · PolyForm Noncommercial](https://polyformproject.org/licenses/noncommercial/1.0.0) · [Documentation and icons · CC BY-NC-SA](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en) · [License information including Harmony-NG](LICENSE.md)
@@ -129,6 +131,8 @@ NightGlass ist ein unabhängiges Projekt von **ArbtoS**. Die Idee für das Raum-
 Vielen Dank an **iranl**, das [Harmony-NG-Team](https://github.com/Harmony-NG/harmony-ng) und alle [Mitwirkenden](https://github.com/Harmony-NG/harmony-ng/graphs/contributors) für die Weboberfläche, die Funkübertragung und die Installationswerkzeuge.
 
 ## Quellen und Lizenzen
+
+Unter [Releases](https://github.com/ArbtoS/NightGlass/releases) enthält **NightGlass-ThirdParty** Quellarchive und Lizenztexte der Fremdkomponenten. Für die Installation genügt das passende **NightGlass-Setup**.
 
 **Entwicklung mit Unterstützung von [OpenAI Codex](https://openai.com/codex/)**
 
