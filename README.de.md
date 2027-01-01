@@ -33,9 +33,14 @@ NightGlass ergänzt die installierte Harmony-NG-Version. Die vorhandenen Funktio
 2. Den Pfeil neben einem Gerät anklicken. Als **Anzeige** beispielsweise **Raum** wählen, **Anzeigename** auf „Büro“ setzen und **Reihenfolge** auf 2. Beim Fernseher **Gerät** und 1 wählen.
 3. **Zuordnung speichern** anklicken. Nach der Bestätigung **Schließen** und **An Fernbedienung senden** wählen. Die Elite aufwecken.
 
+<details>
+<summary>Beispiel für die Anordnung auf der Elite</summary>
+
 ![Beispiel mit fünf Räumen und vier Geräten](media/layout.de.svg)
 
 „Büro“ erscheint auf der Raumseite oben rechts, „TV“ auf der nächsten Seite oben links. Kleinere Zahlen kommen je Bereich zuerst. Lücken in der Nummerierung erzeugen keine leeren Kacheln. Nach acht Räumen oder sechs Geräten beginnt eine weitere Seite. Unter **DEVICES** in beide Richtungen wischen.
+
+</details>
 
 **Liste wiederherstellen** · Raster ausschalten, speichern und senden. Die Zuordnung bleibt erhalten. **NightGlass für diesen Slot löschen** entfernt dagegen nach Bestätigung auch die Seitentitel und die gespeicherte Zuordnung dieses Slots. Geräte und Aktivitäten bleiben erhalten.
 
