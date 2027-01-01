@@ -10,11 +10,9 @@ NightGlass ergänzt den Hub um den Editor und die Elite um das Kachelraster. Die
 
 - Harmony Hub und Elite mit **Harmony-NG 4.1.3**. Beide Geräte müssen gekoppelt sein und sich synchronisieren lassen.
 - Internetzugang, ein USB-Datenkabel für die Elite und Zugriff auf beide Geräte per SSH.
-- Das NightGlass-Quellpaket aus **Code → Download ZIP** im privaten Repository oder eine freigegebene Kopie.
+- **Windows x64 mit PowerShell** für die Elite und **Linux x86-64 mit Bash** für den Hub.
 
-**Reicht ein PC?** Der geprüfte Ablauf verwendet Windows für die Elite und Linux für den Hub. Linux kann auf einem separaten Rechner oder in einer virtuellen Maschine laufen. Auch [WSL unter Windows](https://learn.microsoft.com/de-de/windows/wsl/install) kommt dafür infrage. Der vollständige Ablauf mit WSL ist noch ungetestet.
-
-Das gleiche ZIP einmal unter Windows und einmal unter Linux entpacken. Die passenden Werkzeuge und Befehle stehen in den jeweiligen Geräteanleitungen.
+Im [NightGlass-Repository](https://github.com/ArbtoS/NightGlass) **Code → Download ZIP** wählen. Dieselbe ZIP-Datei unter Windows und Linux entpacken. In beiden Ordnern müssen `make.py` und `build_hub.py` liegen. Für das private Repository ist eine Zugriffsfreigabe erforderlich.
 
 <details>
 <summary>Noch Logitech-Firmware oder eine ältere NightGlass-Version installiert?</summary>
@@ -30,7 +28,7 @@ In der Hub-Weboberfläche unter **Einstellungen → Sicherung** die Konfiguratio
 | Reihenfolge | Arbeitsschritt | Erst weiter, wenn … |
 | --- | --- | --- |
 | 1 | [Elite, Abschnitte 1 und 2](GUIDE.de.md) in PowerShell ausführen. Vor Abschnitt 3 anhalten. | Beide Builds erfolgreich sind und die drei lokalen Dateien mit den Prüfsummen der Elite übereinstimmen. |
-| 2 | [Hub, Abschnitt 1](BUILD.de.md) in Bash ausführen. | Die Sicherung mit dem Hub übereinstimmt und der Build ohne Fehler endet. |
+| 2 | [Hub, Abschnitt 1](BUILD.de.md) in Bash ausführen. Vor Abschnitt 2 anhalten. | Die Sicherung mit dem Hub übereinstimmt und der Build ohne Fehler endet. |
 
 Beide Fenster geöffnet lassen. Die folgenden Schritte verwenden dieselben Verzeichnisse und Variablen. Sicherungen vor der Installation zusätzlich außerhalb der Arbeitsordner aufbewahren. Bei abweichenden Prüfsummen, unklarer Version oder fehlendem Wiederherstellungszugang abbrechen.
 

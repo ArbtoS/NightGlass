@@ -10,11 +10,9 @@ NightGlass adds an editor to the hub and a tile grid to the Elite. Keep the [upd
 
 - A Harmony hub and Elite running **Harmony-NG 4.1.3**, paired and able to sync.
 - Internet access, a USB data cable for the Elite and SSH access to both devices.
-- The NightGlass source package from **Code → Download ZIP** in the private repository or an authorized copy.
+- **Windows x64 with PowerShell** for the Elite and **Linux x86-64 with Bash** for the hub.
 
-**Can I use one PC?** The tested procedure uses Windows for the Elite and Linux for the hub. Linux can run on a separate computer or in a virtual machine. [WSL on Windows](https://learn.microsoft.com/en-us/windows/wsl/install) is another option. The full procedure with WSL remains untested.
-
-Extract the same ZIP once on Windows and once on Linux. Each device guide lists the tools and commands for that step.
+In the [NightGlass repository](https://github.com/ArbtoS/NightGlass), select **Code → Download ZIP**. Extract the same ZIP on Windows and Linux. Check that both folders contain `make.py` and `build_hub.py`. Access to the private repository requires permission.
 
 <details>
 <summary>Still using Logitech firmware or an earlier NightGlass build?</summary>
@@ -30,7 +28,7 @@ Download the configuration from **Settings → Backup** in the hub web interface
 | Order | Task | Continue only when |
 | --- | --- | --- |
 | 1 | Run [Elite sections 1 and 2](GUIDE.md) in PowerShell. Stop before section 3. | Both builds pass and all three local files match the hashes on the Elite. |
-| 2 | Run [hub section 1](BUILD.md) in Bash. | The backup matches the hub and the build succeeds. |
+| 2 | Run [hub section 1](BUILD.md) in Bash. Stop before section 2. | The backup matches the hub and the build succeeds. |
 
 Keep both windows open. The next steps reuse their directories and variables. Keep another copy of the backups outside the working directories. Stop if checksums differ, the version is unclear or recovery access is unavailable.
 

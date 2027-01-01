@@ -43,7 +43,7 @@ scp -O out/hub/{SHA256SUMS,hub.sh,hub_rf,index.html.gz,nightglas-023.js.gz} harm
 ssh harmony-hub 'cd /tmp/nightglas-02 && sha256sum -c SHA256SUMS && sh -n hub.sh && sh hub.sh install'
 ```
 
-[Build](build_hub.py) prüft den Originaldienst vor der Änderung. [Installation](hub.sh) ersetzt den Funkdienst und bindet den [Editor](nightglass.js) in die Weboberfläche ein. Die Belegung bleibt unangetastet. Warte auf ACTIVE, lade die Weboberfläche ohne Cache und prüfe den NightGlass-Button bei der Elite. Vergleiche die Geräte mit der Sicherung. Weiter zur [Elite](GUIDE.de.md), danach [Räume zuordnen](ROOMS.de.md).
+[Build](build_hub.py) prüft den Originaldienst vor der Änderung. [Installation](hub.sh) ersetzt den Funkdienst und bindet den [Editor](nightglass.js) in die Weboberfläche ein. Die Belegung bleibt unangetastet. Warte auf ACTIVE, lade die Weboberfläche ohne Cache und prüfe den NightGlass-Button bei der Elite. Vergleiche die Geräte mit der Sicherung. In PowerShell mit [Elite, Abschnitt 3](GUIDE.de.md#3-design-und-test) fortfahren, danach [Räume zuordnen](ROOMS.de.md).
 
 ## Rückbau
 

@@ -42,6 +42,8 @@ foreach ($file in 'remote_ui','remote_settings.conf','remote_rf_config.json') {
 
 Match all three hashes to the Elite. Proceed only on platform v4, version 4.1.3, with matching files, at least 4096 KiB free and a working recovery path. Back up the hub configuration and custom icons before editing.
 
+**Stop here.** Leave PowerShell open. Now [prepare the hub](BUILD.md) on Linux. Return to section 3 after the hub reports `ACTIVE`.
+
 ## 3. Theme and test
 
 Continue only after the [hub](BUILD.md#2-install-on-the-hub) reports `ACTIVE`. For the German build, select `out/reference/de` below.

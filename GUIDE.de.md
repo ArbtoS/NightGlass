@@ -42,6 +42,8 @@ foreach ($file in 'remote_ui','remote_settings.conf','remote_rf_config.json') {
 
 Vergleiche alle drei Hashes mit der Elite. Nur bei Übereinstimmung, Plattform v4, Version 4.1.3, mindestens 4096 KiB frei und funktionierendem Rückweg fortfahren. Sichere auch die Hub-Konfiguration und eigene Symbole vor Änderungen.
 
+**Hier anhalten.** PowerShell geöffnet lassen. Jetzt unter Linux den [Hub vorbereiten](BUILD.de.md). Nach der Meldung `ACTIVE` hier mit Abschnitt 3 fortfahren.
+
 ## 3. Design und Test
 
 Erst nach `ACTIVE` auf dem [Hub](BUILD.de.md#2-hub-installieren) fortfahren. Für die englische Variante unten `out/reference/en` wählen.

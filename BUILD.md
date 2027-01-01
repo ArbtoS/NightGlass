@@ -43,7 +43,7 @@ scp -O out/hub/{SHA256SUMS,hub.sh,hub_rf,index.html.gz,nightglas-023.js.gz} harm
 ssh harmony-hub 'cd /tmp/nightglas-02 && sha256sum -c SHA256SUMS && sh -n hub.sh && sh hub.sh install'
 ```
 
-The [build](build_hub.py) verifies the original service first. The [installer](hub.sh) replaces the radio service and adds the [editor](nightglass.js) to the web app. Mapping files remain untouched. Wait for ACTIVE, bypass browser cache and check the NightGlass button in Elite settings. Compare your devices with the backup. Continue with the [Elite](GUIDE.md), then [assign rooms](ROOMS.md).
+The [build](build_hub.py) verifies the original service first. The [installer](hub.sh) replaces the radio service and adds the [editor](nightglass.js) to the web app. Mapping files remain untouched. Wait for ACTIVE, bypass browser cache and check the NightGlass button in Elite settings. Compare your devices with the backup. Return to PowerShell for [Elite section 3](GUIDE.md#3-theme-and-test), then [assign rooms](ROOMS.md).
 
 ## Recovery
 
